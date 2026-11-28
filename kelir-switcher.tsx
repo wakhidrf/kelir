@@ -22,6 +22,7 @@ export function KelirSwitcher() {
   return (
     <Select
       size="sm"
+      width={240}
       value={theme}
       onChange={(v) => setTheme(v as Theme)}
       options={themes.map((t) => ({ value: t.slug, label: t.label }))}

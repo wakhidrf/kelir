@@ -27,6 +27,7 @@ export function Select({
   placeholder,
   disabled = false,
   size = "md",
+  width,
   id,
   "aria-label": ariaLabel,
 }: SelectProps) {
@@ -47,6 +48,7 @@ export function Select({
         id={id}
         aria-label={ariaLabel ?? label}
         input={<KelirSelectInput style={getControlSurfaceStyle(size)} />}
+        style={width ? { width } : undefined}
         renderValue={(v) =>
           v === "" ? (
             <span style={{ color: textSecondary }}>

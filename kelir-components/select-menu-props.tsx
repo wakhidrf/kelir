@@ -43,10 +43,13 @@ export function getMenuSlotProps(menuWidth: number | undefined) {
 const iconGutter = (small: boolean) => (small ? "32px" : "36px");
 
 export function getSelectSx(size: KitSize) {
-  const { small, paddingBlock, paddingInline } = getControlMetrics(size);
+  const { small, paddingBlock, paddingInline, fontSize } = getControlMetrics(size);
   return {
     "& .MuiSelect-select": {
       padding: `${paddingBlock} ${iconGutter(small)} ${paddingBlock} ${paddingInline}`,
+      fontSize,
+      lineHeight: 1.4375,
+      border: `1px solid ${css.border.light}`,
     },
     "& .MuiSelect-icon": {
       color: css.colors.textSecondary,
