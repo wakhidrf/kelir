@@ -50,6 +50,14 @@ export function useThemeInteractions(profile: MotionProfile) {
         element.contains(event.relatedTarget)
       )
         return;
+      if (element.matches(".MuiCard-root")) {
+        animate(element, {
+          filter: ["brightness(1)", "brightness(1.03)"],
+          duration,
+          ease,
+        });
+        return;
+      }
       animate(element, {
         scale: [1, hoverScale],
         translateY: [0, -lift],
@@ -60,6 +68,14 @@ export function useThemeInteractions(profile: MotionProfile) {
     const out = (event: PointerEvent) => {
       const element = closest(event.target);
       if (!element) return;
+      if (element.matches(".MuiCard-root")) {
+        animate(element, {
+          filter: ["brightness(1.03)", "brightness(1)"],
+          duration,
+          ease,
+        });
+        return;
+      }
       animate(element, {
         scale: [hoverScale, 1],
         translateY: [-lift, 0],
@@ -70,6 +86,7 @@ export function useThemeInteractions(profile: MotionProfile) {
     const down = (event: PointerEvent) => {
       const element = closest(event.target);
       if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
+      if (element.matches(".MuiCard-root")) return;
       animate(element, {
         scale: [hoverScale, pressScale],
         duration: 120,
@@ -78,7 +95,7 @@ export function useThemeInteractions(profile: MotionProfile) {
     };
     const up = (event: PointerEvent) => {
       const element = closest(event.target);
-      if (!element) return;
+      if (!element || element.matches(".MuiCard-root")) return;
       animate(element, {
         scale: [pressScale, hoverScale],
         duration: 120,
