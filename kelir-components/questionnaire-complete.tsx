@@ -1,4 +1,5 @@
 import CheckIcon from "@mui/icons-material/Check";
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { Button } from "./button";
 
@@ -27,8 +28,8 @@ export function QuestionnaireComplete({
   onRestart,
 }: QuestionnaireCompleteProps) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         flexDirection: "column",
         gap: spaceMd,
@@ -36,8 +37,8 @@ export function QuestionnaireComplete({
         textAlign: "center",
       }}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           width: 56,
           height: 56,
           borderRadius: "50%",
@@ -49,23 +50,23 @@ export function QuestionnaireComplete({
           boxShadow: convex,
         }}
       >
-        <CheckIcon style={{ fontSize: 28 }} />
-      </div>
-      <div
-        style={{
+        <CheckIcon sx={{ fontSize: 28 }} />
+      </Box>
+      <Box
+        sx={{
           fontSize: typeH2,
           fontWeight: 700,
           color: textPrimary,
         }}
       >
         {completedLabel ?? "Thank you!"}
-      </div>
-      <div style={{ fontSize: typeBody, color: textSecondary }}>
+      </Box>
+      <Box sx={{ fontSize: typeBody, color: textSecondary }}>
         {answeredCount} of {total} questions answered.
-      </div>
+      </Box>
       <Button variant="ghost" onClick={onRestart}>
         Restart
       </Button>
-    </div>
+    </Box>
   );
 }

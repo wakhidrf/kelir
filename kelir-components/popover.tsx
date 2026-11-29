@@ -1,6 +1,7 @@
 "use client";
 
 import MuiPopover from "@mui/material/Popover";
+import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
 import * as React from "react";
 import type { PopoverProps } from "../kelir-kit/kit-misc-overlay";
@@ -52,7 +53,7 @@ export function Popover({
     : trigger;
 
   return (
-    <div ref={wrapperRef} style={{ display: "inline-block" }}>
+    <Box ref={wrapperRef} sx={{ display: "inline-block" }}>
       {triggerNode}
       <MuiPopover
         open={open}
@@ -60,10 +61,10 @@ export function Popover({
         onClose={close}
         id={id}
         aria-label={ariaLabel}
-        style={{ zIndex: popoverZIndex }}
+        sx={{ zIndex: popoverZIndex }}
         slotProps={{
           paper: {
-            style: {
+            sx: {
               backgroundColor: css.colors.surface,
               borderRadius: css.radius.surface,
               boxShadow: css.shadows.convex,
@@ -78,6 +79,6 @@ export function Popover({
       >
         {children}
       </MuiPopover>
-    </div>
+    </Box>
   );
 }

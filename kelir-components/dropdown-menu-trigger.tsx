@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import { Button } from "./button";
@@ -30,11 +31,12 @@ export function DropdownMenuTrigger({
     );
   }
   return (
-    <button
+    <Box
+      component="button"
       type="button"
       onClick={onClick}
       title={truncate ? trigger : undefined}
-      style={{
+      sx={{
         border: "none",
         background: "none",
         cursor: "pointer",
@@ -55,6 +57,6 @@ export function DropdownMenuTrigger({
       }}
     >
       {trigger}
-    </button>
+    </Box>
   );
 }

@@ -27,7 +27,7 @@ export function TableBody({
             return (
               <MuiTableCell
                 key={col.accessorKey}
-                style={{
+                sx={{
                   color: textPrimary,
                   fontSize: "14px",
                   borderBottom: `1px solid ${css.divider}`,
@@ -45,7 +45,7 @@ export function TableBody({
           <MuiTableCell
             colSpan={columns.length}
             align="center"
-            style={{
+            sx={{
               color: textSecondary,
               fontSize: "14px",
               borderBottom: "none",

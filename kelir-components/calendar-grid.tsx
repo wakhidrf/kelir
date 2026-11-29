@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { WEEKDAYS, isSameDay } from "./calendar-utils";
 
@@ -18,8 +19,8 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "grid",
         gridTemplateColumns: "repeat(7, 1fr)",
         gap: css.layout.space.xs,
@@ -27,9 +28,9 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
       }}
     >
       {WEEKDAYS.map((day) => (
-        <div
+        <Box
           key={day}
-          style={{
+          sx={{
             fontSize: "11px",
             fontWeight: 700,
             color: textSecondary,
@@ -37,18 +38,19 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
           }}
         >
           {day}
-        </div>
+        </Box>
       ))}
       {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
         const date = new Date(year, month, day);
         const isToday = isSameDay(date, today);
         const isSelected = value ? isSameDay(date, value) : false;
         return (
-          <button
+          <Box
+            component="button"
             key={day}
             type="button"
             onClick={() => onChange(date)}
-            style={{
+            sx={{
               gridColumnStart: day === 1 ? firstDayOffset + 1 : undefined,
               aspectRatio: "1 / 1",
               display: "flex",
@@ -68,17 +70,17 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
             }}
           >
             {day}
-          </button>
+          </Box>
         );
       })}
-    </div>
+    </Box>
   );
 }
 
 export function CalendarContainer({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         backgroundColor: css.colors.surface,
         borderRadius: css.radius.card,
         boxShadow: css.shadows.convex,
@@ -89,6 +91,6 @@ export function CalendarContainer({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </div>
+    </Box>
   );
 }

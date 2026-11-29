@@ -25,8 +25,8 @@ export function SidebarDocked({
       component="nav"
       id={id}
       aria-label={ariaLabel}
-      style={{ padding: css.layout.space.sm }}
       sx={{
+        padding: css.layout.space.sm,
         display: "flex",
         flexDirection: "column",
         position: "sticky",

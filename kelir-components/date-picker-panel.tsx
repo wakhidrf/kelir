@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import {
@@ -42,8 +43,8 @@ export function DatePickerPanel({
   onSetMonthYear: (month: number, year: number) => void;
 }) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         width: "280px",
         padding: css.layout.space.md,
         backgroundColor: neumorphicBg,
@@ -87,6 +88,6 @@ export function DatePickerPanel({
           setPickerMode={setPickerMode}
         />
       )}
-    </div>
+    </Box>
   );
 }

@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import type { QuestionnaireQuestion } from "../kelir-kit/kit-questionnaire";
 import { css } from "../kelir-kit/kit-create-css";
 import { Checkbox } from "./checkbox";
@@ -21,7 +22,7 @@ export function QuestionnaireItemFields({
   onAnswer,
 }: QuestionnaireItemFieldsProps) {
   return (
-    <div>
+    <Box>
       {question.type === "single" && (
         <RadioGroup
           value={(typeof answer === "string" ? answer : "") as string}
@@ -30,8 +31,8 @@ export function QuestionnaireItemFields({
         />
       )}
       {question.type === "multiple" && (
-        <div
-          style={{
+        <Box
+          sx={{
             display: "flex",
             flexDirection: "column",
             gap: spaceSm,
@@ -54,7 +55,7 @@ export function QuestionnaireItemFields({
               />
             );
           })}
-        </div>
+        </Box>
       )}
       {question.type === "freeform" && (
         <Textarea
@@ -65,6 +66,6 @@ export function QuestionnaireItemFields({
           aria-label={question.title}
         />
       )}
-    </div>
+    </Box>
   );
 }

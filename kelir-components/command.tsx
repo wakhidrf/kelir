@@ -1,6 +1,7 @@
 "use client";
 
 import SearchIcon from "@mui/icons-material/Search";
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { CommandProps } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
@@ -21,8 +22,8 @@ export function Command({
   );
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         backgroundColor: css.colors.surface,
         borderRadius: css.radius.surface,
         boxShadow: css.shadows.convex,
@@ -32,8 +33,8 @@ export function Command({
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           display: "flex",
           alignItems: "center",
           gap: "10px",
@@ -41,15 +42,15 @@ export function Command({
           borderBottom: `1px solid ${css.divider}`,
         }}
       >
-        <SearchIcon style={{ color: textSecondary, fontSize: "18px" }} />
-        <input
+        <SearchIcon sx={{ color: textSecondary, fontSize: "18px" }} />
+        <Box component="input"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
           // Kit-owned a11y: placeholder is not a label (axe label rule).
           aria-label={placeholder ?? "Search commands"}
-          style={{
+          sx={{
             flex: 1,
             border: "none",
             outline: "none",
@@ -59,11 +60,11 @@ export function Command({
             color: textPrimary,
           }}
         />
-      </div>
-      <div style={{ padding: css.layout.space.sm }}>
+      </Box>
+      <Box sx={{ padding: css.layout.space.sm }}>
         {filteredGroups.length === 0 && (
-          <div
-            style={{
+          <Box
+            sx={{
               padding: `20px ${css.layout.space.md}`,
               textAlign: "center",
               fontSize: "13px",
@@ -71,12 +72,12 @@ export function Command({
             }}
           >
             No matching commands.
-          </div>
+          </Box>
         )}
         {filteredGroups.map((group) => (
           <CommandGroupItems key={group.heading} group={group} />
         ))}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

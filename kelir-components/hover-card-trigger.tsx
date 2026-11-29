@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import type * as React from "react";
 
 type HoverCardTriggerProps = {
@@ -22,7 +23,8 @@ export function HoverCardTrigger({
   onKeyDown,
 }: HoverCardTriggerProps) {
   return (
-    <button
+    <Box
+      component="button"
       ref={triggerRef}
       type="button"
       onMouseEnter={onMouseEnter}
@@ -30,7 +32,7 @@ export function HoverCardTrigger({
       onFocus={onFocus}
       onBlur={onBlur}
       onKeyDown={onKeyDown}
-      style={{
+      sx={{
         display: "inline-block",
         padding: 0,
         border: "none",
@@ -41,6 +43,6 @@ export function HoverCardTrigger({
       }}
     >
       {trigger}
-    </button>
+    </Box>
   );
 }

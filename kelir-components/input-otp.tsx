@@ -34,10 +34,11 @@ export function InputOtp({
       }}
     >
       {slots.map((slot) => (
-        <input
+        <MuiBox
+          component="input"
           key={`otp-${slot}`}
           ref={(el) => {
-            inputRefs.current[slot] = el;
+            inputRefs.current[slot] = el as HTMLInputElement | null;
           }}
           type="text"
           inputMode="numeric"
@@ -50,7 +51,7 @@ export function InputOtp({
           onChange={(e) => handleChange(slot, e)}
           onKeyDown={(e) => handleKeyDown(slot, e)}
           onPaste={(e) => handlePaste(slot, e)}
-          style={{
+          sx={{
             width: "48px",
             height: "52px",
             textAlign: "center",

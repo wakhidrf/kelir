@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { HoverCardProps } from "../kelir-kit/kit-misc-overlay";
 import { HoverCardPanel } from "./hover-card-panel";
@@ -31,8 +32,8 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
   );
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "inline-block",
         position: "relative",
       }}
@@ -67,6 +68,6 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
       >
         {children}
       </HoverCardPanel>
-    </div>
+    </Box>
   );
 }

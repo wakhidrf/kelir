@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import { MONTHS } from "./date-picker-constants";
 import { getModeButtonStyle, getNavButtonStyle } from "./date-picker-styles";
@@ -21,24 +22,24 @@ export function CalendarHeader({
   const navButtonStyle = getNavButtonStyle();
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: "10px",
       }}
     >
-      <button
+      <Box component="button"
         type="button"
         aria-label="Previous month"
         onClick={() => onChangeMonth(-1)}
         style={navButtonStyle}
       >
         ‹
-      </button>
-      <div style={{ display: "flex", alignItems: "center", gap: "2px" }}>
-        <button
+      </Box>
+      <Box sx={{ display: "flex", alignItems: "center", gap: "2px" }}>
+        <Box component="button"
           type="button"
           aria-label="Choose month"
           onClick={() =>
@@ -47,8 +48,8 @@ export function CalendarHeader({
           style={modeButtonStyle}
         >
           {MONTHS[month]} ▾
-        </button>
-        <button
+        </Box>
+        <Box component="button"
           type="button"
           aria-label="Choose year"
           onClick={() =>
@@ -57,16 +58,16 @@ export function CalendarHeader({
           style={modeButtonStyle}
         >
           {year} ▾
-        </button>
-      </div>
-      <button
+        </Box>
+      </Box>
+      <Box component="button"
         type="button"
         aria-label="Next month"
         onClick={() => onChangeMonth(1)}
         style={navButtonStyle}
       >
         ›
-      </button>
-    </div>
+      </Box>
+    </Box>
   );
 }
