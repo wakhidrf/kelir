@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Box from "@mui/material/Box";
 import type { CarouselProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
 import { CarouselDots, CarouselNav } from "./carousel-controls";
@@ -31,8 +32,8 @@ export function Carousel<TItem extends React.ReactNode = React.ReactNode>({
   const goTo = (target: number) => setIndex(((target % count) + count) % count);
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         backgroundColor: neumorphicBg,
         borderRadius: css.radius.card,
         boxShadow: convexShadow,
@@ -42,22 +43,22 @@ export function Carousel<TItem extends React.ReactNode = React.ReactNode>({
         fontFamily: "inherit",
       }}
     >
-      <div style={{ position: "relative" }}>
+      <Box sx={{ position: "relative" }}>
         {slides.map(({ item, slideIndex }) => (
-          <div
+          <Box
             key={`slide-${slideIndex}`}
-            style={{
+            sx={{
               display: slideIndex === index ? "block" : "none",
             }}
           >
             {item}
-          </div>
+          </Box>
         ))}
         <CarouselNav index={index} onGoTo={goTo} />
-      </div>
+      </Box>
       {count > 1 && (
         <CarouselDots index={index} count={count} onSelect={setIndex} />
       )}
-    </div>
+    </Box>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import {
@@ -24,10 +25,11 @@ export function DatePickerTrigger({
   // field, so its padding/type come from the kit token scale.
   const { paddingBlock, paddingInline, fontSize } = getControlMetrics("md");
   return (
-    <button
+    <Box
+      component="button"
       type="button"
       onClick={onOpen}
-      style={{
+      sx={{
         width: "100%",
         textAlign: "left",
         backgroundColor: neumorphicBg,
@@ -43,6 +45,6 @@ export function DatePickerTrigger({
       }}
     >
       {value ? formatDate(value) : placeholder || "Select date"}
-    </button>
+    </Box>
   );
 }

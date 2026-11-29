@@ -15,7 +15,7 @@ export function CardFlag({ flag }: { flag: NonNullable<CardProps["flag"]> }) {
   return (
     <MuiBox
       aria-hidden="true"
-      style={{
+      sx={{
         position: "absolute",
         top: 0,
         bottom: 0,

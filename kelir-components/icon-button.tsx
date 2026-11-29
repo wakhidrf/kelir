@@ -1,6 +1,8 @@
 import MuiButton from "@mui/material/Button";
 import type { IconButtonProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 import { getIconButtonStyles } from "./icon-button-styles";
 
 const concaveShadow = css.shadows.concave;
@@ -22,6 +24,8 @@ export function IconButton({
   "aria-describedby": ariaDescribedby,
   id,
 }: IconButtonProps) {
+  const profile = useKelirMotion();
+  const ref = useFeedbackMotion<HTMLButtonElement>(profile);
   const isPrimary = variant === "primary";
   const isSecondary = variant === "secondary";
   const isDestructive = variant === "destructive";
@@ -30,6 +34,8 @@ export function IconButton({
 
   return (
     <MuiButton
+      ref={ref}
+      data-kelir-no-motion
       variant="text"
       disabled={disabled}
       onClick={onClick}

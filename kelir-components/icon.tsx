@@ -39,8 +39,8 @@ export function Icon({
       id={id}
       aria-label={ariaLabel}
       aria-hidden={ariaLabel ? undefined : true}
-      sx={{ "& .MuiSvgIcon-root": { fontSize: "inherit" } }}
-      style={{
+      sx={{
+        "& .MuiSvgIcon-root": { fontSize: "inherit" },
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",

@@ -3,6 +3,8 @@ import type * as React from "react";
 import type { InputProps } from "../kelir-kit/kit-forms-input";
  import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
+import { useFocusMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 
 const concaveShadow = css.shadows.concave;
 const neumorphicBg = css.colors.surface;
@@ -83,8 +85,12 @@ export function Input({
   id,
   "aria-label": ariaLabel,
 }: InputProps) {
+  const profile = useKelirMotion();
+  const ref = useFocusMotion<HTMLInputElement>(profile);
   return (
     <MuiInputBase
+      ref={ref}
+      data-kelir-no-motion
       value={value}
       defaultValue={defaultValue}
       onChange={(e) => onChange?.(e.target.value)}

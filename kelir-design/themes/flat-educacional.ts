@@ -3,8 +3,8 @@ import { rounded, typography } from "./flat-educacional-scale";
 export { rounded, typography };
 
 // Flat Education Vibrant: shadow-free flat surfaces, saturated primaries and a
-// warm orange surface. DESIGN.md front matter (primary #007BFF / secondary
-// #FFD700 / tertiary #2ECC40 / neutral #FFFFFF / surface #FF8C00).
+// warm orange accent with a low-saturation surface tint. DESIGN.md front matter
+// (primary #007BFF / secondary #FFD700 / tertiary #2ECC40 / neutral #FFFFFF).
 // DESIGN accent (soft purple #9370DB) has no slot: accent tone aliases primary.
 export const variants = {
   // Core colors from DESIGN.md
@@ -22,7 +22,7 @@ export const variants = {
   // Derived colors (free per-theme values, fixed key names)
   background: "#FFFFFF", // Light canvas
   baseBackground: "#FFFFFF", // solid canvas base (same as background for flat themes)
-  surface: "#FF8C00", // Vibrant Orange (DESIGN surface)
+  surface: "#FFF4E6", // Low-saturation tint of the vibrant orange accent
   borderLight: "#F5F5F5", // Light grey (borders, muted elements)
   borderMedium: "#E0E0E0",
   borderStrong: "#C7C7C7",

@@ -12,7 +12,7 @@ type PageFrameBodyProps = {
 export function PageFrameBody({ header, footer, children }: PageFrameBodyProps) {
   return (
     <MuiBox
-      style={{
+      sx={{
         width: "100%",
         maxWidth: page.contentMax,
         marginLeft: "auto",
@@ -25,8 +25,8 @@ export function PageFrameBody({ header, footer, children }: PageFrameBodyProps) 
       {header ? (
         <MuiBox
           component="header"
-          sx={{ [MOBILE_MAX]: { gap: page.headerGapMobile } }}
-          style={{
+          sx={{
+            [MOBILE_MAX]: { gap: page.headerGapMobile },
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -40,7 +40,7 @@ export function PageFrameBody({ header, footer, children }: PageFrameBodyProps) 
       <MuiBox
         component="main"
         id="main"
-        style={{
+        sx={{
           minHeight: page.mainMinHeight,
           paddingTop: page.mainPaddingBlock,
           paddingBottom: page.mainPaddingBlock,
@@ -51,7 +51,7 @@ export function PageFrameBody({ header, footer, children }: PageFrameBodyProps) 
       {footer ? (
         <MuiBox
           component="footer"
-          style={{
+          sx={{
             textAlign: "center",
             paddingTop: page.footerPaddingTop,
             borderTop: `1px solid ${css.border.light}`,

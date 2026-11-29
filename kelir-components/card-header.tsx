@@ -28,14 +28,14 @@ export function CardHeaderBlock({
       slotProps={{
         title: {
           variant: "h6",
-          style: {
+          sx: {
             fontWeight: 700,
             color: textPrimary,
             textAlign: headerAlign,
           },
         },
         subheader: {
-          style: {
+          sx: {
             color: textSecondary,
             fontSize: "14px",
             textAlign: headerAlign,

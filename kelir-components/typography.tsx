@@ -39,8 +39,10 @@ export function Typography({
       id={id}
       aria-label={ariaLabel}
       {...headingSemantics}
-      sx={
-        responsiveVariant
+      sx={{
+        fontFamily: font === "brand" ? BRAND_FONT : "inherit",
+        margin: 0,
+        ...(responsiveVariant
           ? {
               ...styleFor(variant, tone, font),
               ...(variantMobile
@@ -50,22 +52,17 @@ export function Typography({
                 ? { [MD_QUERY]: styleFor(variantMd, tone, font) }
                 : null),
             }
-          : undefined
-      }
-      style={{
-        fontFamily: font === "brand" ? BRAND_FONT : "inherit",
-        margin: 0,
-        ...(responsiveVariant ? null : styleFor(variant, tone, font)),
+          : styleFor(variant, tone, font)),
         textAlign: align,
         ...(truncate
-          ? ({
+          ? {
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
-            } as const)
+            }
           : null),
-        ...(breakAll ? ({ wordBreak: "break-all" } as const) : null),
-        ...(tracking === "wide" ? ({ letterSpacing: "6px" } as const) : null),
+        ...(breakAll ? { wordBreak: "break-all" } : null),
+        ...(tracking === "wide" ? { letterSpacing: "6px" } : null),
       }}
     >
       {segments

@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { getValue } from "./chart-utils";
 
@@ -10,12 +11,13 @@ export function LineChart({ rows, seriesKeys, maxValue, type }: {
   type: string;
 }) {
   return (
-    <svg
+    <Box
+      component="svg"
       width="100%"
       height="100%"
       viewBox="0 0 100 50"
       preserveAspectRatio="none"
-      style={{ display: "block", overflow: "visible" }}
+      sx={{ display: "block", overflow: "visible" }}
     >
       <title>Data chart</title>
       {seriesKeys.map((key, s) => {
@@ -47,6 +49,6 @@ export function LineChart({ rows, seriesKeys, maxValue, type }: {
           </g>
         );
       })}
-    </svg>
+    </Box>
   );
 }

@@ -61,11 +61,35 @@
 
 ## ADR-008 — Static idle
 
-- **Status:** Accepted.
+- **Status:** Accepted; partially superseded by ADR-010.
 - **Context:** Decorative looping animation competes with interaction.
-- **Decision:** The page is still when idle; motion comes only from user actions.
+- **Decision:** The page is still when idle; motion comes only from user actions, except the aurora atmosphere layer (ADR-010).
 - **Alternatives:** subtle loop (rejected); no motion (rejected).
 - **Consequences:** calm page; hover/entry still give feedback; reduced motion respected.
+
+## ADR-009 — Token refinement for Material and anime.js
+
+- **Status:** Accepted.
+- **Context:** Several themes inherited saturated document surfaces (orange, gold) that fight Material's neutral surface model and make anime.js motion feel noisy. Large saturated fills also reduce text contrast and calm.
+- **Decision:** Theme tokens follow one baseline: `surface` is a low-saturation tint of the theme accent, never the accent itself; accents stay in `primary`/`secondary`/`tertiary`; text pairs meet AA; borders and dividers stay low contrast; shadows stay soft; motion durations come from the theme motion profiles. Large fills cap saturation at 80%.
+- **Alternatives:** keep document colors verbatim (rejected: harsh surfaces); per-component overrides (rejected: divergence); remove vibrancy (rejected: loses theme identity).
+- **Consequences:** themes keep identity through accents, typography, and atmosphere; Material surfaces stay readable; token changes remain data-only; design documents are updated to match.
+
+## ADR-010 — Aurora idle exception
+
+- **Status:** Accepted.
+- **Context:** ADR-008 removed idle loops, but aurora's identity is its moving atmosphere.
+- **Decision:** Only the aurora atmosphere layer may loop while idle; every other theme stays static. Pointer parallax is user-driven and allowed.
+- **Alternatives:** no idle motion (rejected: aurora loses identity); idle motion in all themes (rejected: distraction).
+- **Consequences:** calm default; aurora expressive; reduced motion disables the loop.
+
+## ADR-011 — Component motion ownership
+
+- **Status:** Accepted.
+- **Context:** Global delegation animates every MUI-like node, but it cannot express component-specific gestures (focus, drag, list stagger, exit) and it double-animates nodes that already own motion.
+- **Decision:** Components that can be changed without adding raw `style={{...}}` own their motion through `useKelirMotion`, `useFeedbackMotion`, `useFocusMotion`, `useStaggerMotion`, `usePresence`, and `animateFlip`. Those roots carry `data-kelir-no-motion` so the global delegate skips them. Legacy components that still contain raw style objects keep the global overlay/interaction fallback until their style migration. Reduced-motion and reduced-transparency listeners are reactive.
+- **Alternatives:** all motion in one global delegate (rejected: no exit/drag/list semantics); per-component CSS (rejected: manual CSS); editing legacy style files now (rejected: gate and migration risk).
+- **Consequences:** motion is theme-aware and testable per component; the global layer remains a safe fallback; reduced-motion uses `useSyncExternalStore` with a server snapshot; animations cancel on unmount; the CSS gate scans the submodule and ratchets the legacy style count; the legacy style migration is the remaining path to full component ownership.
 
 ## References
 

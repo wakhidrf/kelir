@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import { MONTHS } from "./date-picker-constants";
@@ -17,15 +18,15 @@ export function MonthsView({
   setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
 }) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "grid",
         gridTemplateColumns: "repeat(3, 1fr)",
         gap: css.layout.space.xs,
       }}
     >
       {MONTHS.map((name, index) => (
-        <button
+        <Box component="button"
           key={name}
           type="button"
           onClick={() => {
@@ -35,9 +36,9 @@ export function MonthsView({
           style={getOptionButtonStyle(index === month)}
         >
           {name.slice(0, 3)}
-        </button>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }
 
@@ -57,9 +58,9 @@ export function YearsView({
   setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
 }) {
   return (
-    <div
+    <Box
       ref={yearsListRef}
-      style={{
+      sx={{
         maxHeight: "210px",
         overflowY: "auto",
         display: "flex",
@@ -68,7 +69,7 @@ export function YearsView({
       }}
     >
       {yearOptions.map((y) => (
-        <button
+        <Box component="button"
           key={y}
           type="button"
           data-selected={y === year}
@@ -79,8 +80,8 @@ export function YearsView({
           style={getOptionButtonStyle(y === year)}
         >
           {y}
-        </button>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }

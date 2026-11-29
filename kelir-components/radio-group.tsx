@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import MuiRadio from "@mui/material/Radio";
 import MuiRadioGroup from "@mui/material/RadioGroup";
@@ -25,7 +26,7 @@ export function RadioGroup({
       onChange={(e) => onChange?.(e.target.value)}
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         display: "flex",
         flexDirection: "column",
         gap: css.layout.space.sm,
@@ -51,17 +52,18 @@ export function RadioGroup({
             />
           }
           label={
-            <span
-              style={{
+            <Box
+              component="span"
+              sx={{
                 color: textPrimary,
                 fontSize: "14px",
                 fontFamily: "inherit",
               }}
             >
               {option.label}
-            </span>
+            </Box>
           }
-          style={{ marginRight: 0 }}
+          sx={{ marginRight: 0 }}
         />
       ))}
     </MuiRadioGroup>

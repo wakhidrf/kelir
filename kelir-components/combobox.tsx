@@ -1,4 +1,5 @@
 import MuiAutocomplete from "@mui/material/Autocomplete";
+import Box from "@mui/material/Box";
 import MuiInputBase from "@mui/material/InputBase";
 import type { ComboboxProps } from "../kelir-kit/kit-forms-select";
 import { css } from "../kelir-kit/kit-create-css";
@@ -31,7 +32,7 @@ export function Combobox({
       renderInput={(params) => {
         const { ref, ...inputRootProps } = params.slotProps.input;
         return (
-          <div style={{ position: "relative", width: "100%" }}>
+          <Box sx={{ position: "relative", width: "100%" }}>
             {label && <Label htmlFor={params.id}>{label}</Label>}
             {/* Internal composite: render MuiInputBase directly (not the sealed
             Input) because Autocomplete REQUIRES wiring MUI's ref/inputProps/
@@ -46,7 +47,7 @@ export function Combobox({
               style={getInputStyle("md")}
               sx={inputRootSx}
             />
-          </div>
+          </Box>
         );
       }}
       sx={{

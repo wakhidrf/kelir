@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { Button } from "./button";
 
@@ -32,8 +33,8 @@ export function QuestionnaireNav({
 }: QuestionnaireNavProps) {
   const gap = css.layout.space.sm;
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
@@ -41,14 +42,14 @@ export function QuestionnaireNav({
         flexWrap: "wrap",
       }}
     >
-      <div>
+      <Box>
         {canGoBack && (
           <Button variant="ghost" onClick={onBack}>
             {backLabel}
           </Button>
         )}
-      </div>
-      <div style={{ display: "flex", gap, flexWrap: "wrap" }}>
+      </Box>
+      <Box sx={{ display: "flex", gap, flexWrap: "wrap" }}>
         {canSkip && (
           <Button variant="ghost" onClick={onSkip}>
             {skipLabel}
@@ -57,7 +58,7 @@ export function QuestionnaireNav({
         <Button variant="primary" disabled={!canProceed} onClick={onNext}>
           {isLast ? submitLabel : nextLabel}
         </Button>
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

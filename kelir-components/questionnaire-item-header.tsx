@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import type { QuestionnaireQuestion } from "../kelir-kit/kit-questionnaire";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -21,17 +22,18 @@ export function QuestionnaireItemHeader({
   question,
 }: QuestionnaireItemHeaderProps) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: spaceSm }}>
-      <div
-        style={{
+    <Box sx={{ display: "flex", flexDirection: "column", gap: spaceSm }}>
+      <Box
+        sx={{
           display: "flex",
           alignItems: "center",
           gap: spaceXs,
           flexWrap: "wrap",
         }}
       >
-        <h3
-          style={{
+        <Box
+          component="h3"
+          sx={{
             margin: 0,
             fontSize: typeH2,
             fontWeight: 700,
@@ -39,13 +41,13 @@ export function QuestionnaireItemHeader({
           }}
         >
           {question.title}
-        </h3>
+        </Box>
         {question.required && !question.skippable && (
-          <span style={{ color: primary, fontSize: "14px" }}>*</span>
+          <Box component="span" sx={{ color: primary, fontSize: "14px" }}>*</Box>
         )}
         {question.skippable && (
-          <span
-            style={{
+          <Box component="span"
+            sx={{
               fontSize: "11px",
               fontWeight: 600,
               color: textSecondary,
@@ -55,12 +57,13 @@ export function QuestionnaireItemHeader({
             }}
           >
             optional
-          </span>
+          </Box>
         )}
-      </div>
+      </Box>
       {question.description && (
-        <p
-          style={{
+        <Box
+          component="p"
+          sx={{
             margin: 0,
             fontSize: typeBody,
             color: textSecondary,
@@ -68,8 +71,8 @@ export function QuestionnaireItemHeader({
           }}
         >
           {question.description}
-        </p>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 }

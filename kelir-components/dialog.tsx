@@ -35,7 +35,7 @@ export function Dialog({
       disableScrollLock
       slotProps={{
         paper: {
-          style: {
+          sx: {
             backgroundColor: neumorphicBg,
             borderRadius: css.radius.prominent,
             boxShadow: convexShadow,
@@ -48,12 +48,12 @@ export function Dialog({
       }}
     >
       {title && (
-        <DialogTitle id={titleId} style={{ color: textPrimary, fontWeight: 700 }}>
+        <DialogTitle id={titleId} sx={{ color: textPrimary, fontWeight: 700 }}>
           {title}
         </DialogTitle>
       )}
       <DialogContent
-        style={{
+        sx={{
           color: textSecondary,
           fontSize: "14px",
           overflowX: "hidden",
@@ -63,7 +63,7 @@ export function Dialog({
       </DialogContent>
       {actions && (
         <DialogActions
-          style={{ padding: `${css.layout.space.lg} ${css.layout.space.xl}` }}
+          sx={{ padding: `${css.layout.space.lg} ${css.layout.space.xl}` }}
         >
           {actions}
         </DialogActions>

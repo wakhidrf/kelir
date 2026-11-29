@@ -1,4 +1,5 @@
 import MuiBreadcrumbs from "@mui/material/Breadcrumbs";
+import Box from "@mui/material/Box";
 import type { BreadcrumbProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -16,8 +17,9 @@ export function Breadcrumb({ items, id, "aria-label": ariaLabel }: BreadcrumbPro
       {items.map((item) => {
         const active = item.active ?? false;
         const label = (
-          <span
-            style={{
+          <Box
+            component="span"
+            sx={{
               color: active
                 ? css.colors.textPrimary
                 : css.colors.textSecondary,
@@ -26,20 +28,25 @@ export function Breadcrumb({ items, id, "aria-label": ariaLabel }: BreadcrumbPro
             }}
           >
             {item.label}
-          </span>
+          </Box>
         );
         if (item.href && !active) {
           return (
-            <a
+            <Box
+              component="a"
               key={item.href}
               href={item.href}
-              style={{ textDecoration: "none", color: "inherit" }}
+              sx={{ textDecoration: "none", color: "inherit" }}
             >
               {label}
-            </a>
+            </Box>
           );
         }
-        return <span key={item.label}>{label}</span>;
+        return (
+          <Box component="span" key={item.label}>
+            {label}
+          </Box>
+        );
       })}
     </MuiBreadcrumbs>
   );

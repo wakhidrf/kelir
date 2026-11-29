@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { carouselDotStyle, carouselNavButtonStyle } from "./carousel-styles";
 
@@ -10,22 +11,24 @@ interface CarouselNavProps {
 export function CarouselNav({ index, onGoTo }: CarouselNavProps) {
   return (
     <>
-      <button
+      <Box
+        component="button"
         type="button"
         aria-label="Previous slide"
         onClick={() => onGoTo(index - 1)}
-        style={{ ...carouselNavButtonStyle, left: "8px" }}
+        sx={{ ...carouselNavButtonStyle, left: "8px" }}
       >
         ‹
-      </button>
-      <button
+      </Box>
+      <Box
+        component="button"
         type="button"
         aria-label="Next slide"
         onClick={() => onGoTo(index + 1)}
-        style={{ ...carouselNavButtonStyle, right: "8px", left: "auto" }}
+        sx={{ ...carouselNavButtonStyle, right: "8px", left: "auto" }}
       >
         ›
-      </button>
+      </Box>
     </>
   );
 }
@@ -39,8 +42,8 @@ interface CarouselDotsProps {
 
 export function CarouselDots({ index, count, onSelect }: CarouselDotsProps) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         justifyContent: "center",
         gap: css.layout.space.sm,
@@ -48,14 +51,15 @@ export function CarouselDots({ index, count, onSelect }: CarouselDotsProps) {
       }}
     >
       {Array.from({ length: count }, (_, slideIndex) => (
-        <button
+        <Box
           key={`dot-${slideIndex}`}
+          component="button"
           type="button"
           aria-label={`Go to slide ${slideIndex + 1}`}
           onClick={() => onSelect(slideIndex)}
-          style={carouselDotStyle(slideIndex === index)}
+          sx={carouselDotStyle(slideIndex === index)}
         />
       ))}
-    </div>
+    </Box>
   );
 }

@@ -1,4 +1,5 @@
 import AttachFileIcon from "@mui/icons-material/AttachFile";
+import Box from "@mui/material/Box";
 import type * as React from "react";
 import type { AttachmentProps } from "../kelir-kit/kit-misc-misc";
 import { css } from "../kelir-kit/kit-create-css";
@@ -20,16 +21,16 @@ export function Attachment({
   onRemove,
 }: AttachmentProps) {
   const nameNode = url ? (
-    <a href={url} style={{ textDecoration: "none", color: "inherit" }}>
+    <Box component="a" href={url} sx={{ textDecoration: "none", color: "inherit" }}>
       {name}
-    </a>
+    </Box>
   ) : (
     name
   );
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         alignItems: "center",
         gap: css.layout.space.md,
@@ -43,8 +44,8 @@ export function Attachment({
         fontSize: "14px",
       }}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -57,18 +58,18 @@ export function Attachment({
           boxShadow: concaveShadow,
         }}
       >
-        <AttachFileIcon style={{ fontSize: 20 }} />
-      </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div
-          style={{
+        <AttachFileIcon sx={{ fontSize: 20 }} />
+      </Box>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box
+          sx={{
             display: "flex",
             alignItems: "center",
             gap: css.layout.space.sm,
           }}
         >
-          <span
-            style={{
+          <Box component="span"
+            sx={{
               fontWeight: 600,
               whiteSpace: "nowrap",
               overflow: "hidden",
@@ -76,15 +77,15 @@ export function Attachment({
             }}
           >
             {nameNode}
-          </span>
+          </Box>
           {status !== "idle" && (
             <AttachmentStatus status={status} progress={progress} />
           )}
-        </div>
+        </Box>
         <AttachmentFileInfo size={size} type={type} />
         {status === "uploading" && <AttachmentProgress progress={progress} />}
-      </div>
+      </Box>
       {onRemove && <AttachmentRemoveButton name={name} onRemove={onRemove} />}
-    </div>
+    </Box>
   );
 }

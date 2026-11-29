@@ -22,15 +22,13 @@ export function AspectRatio({
   const responsive = maxWidthMobileVw !== undefined;
   return (
     <MuiBox
-      sx={
-        responsive
+      sx={{
+        ...(responsive
           ? {
               ...(maxWidth !== undefined ? { maxWidth } : null),
               [MOBILE_QUERY]: { maxWidth: `${maxWidthMobileVw}vw` },
             }
-          : undefined
-      }
-      style={{
+          : null),
         position: "relative",
         width: "100%",
         aspectRatio: `${ratio}`,
@@ -46,7 +44,7 @@ export function AspectRatio({
         overflow: "hidden",
       }}
     >
-      <MuiBox style={{ position: "absolute", inset: 0 }}>{children}</MuiBox>
+      <MuiBox sx={{ position: "absolute", inset: 0 }}>{children}</MuiBox>
     </MuiBox>
   );
 }

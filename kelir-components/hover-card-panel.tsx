@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import Popper from "@mui/material/Popper";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
@@ -28,12 +29,12 @@ export function HoverCardPanel({
       open={open}
       anchorEl={anchorEl}
       placement="bottom-start"
-      style={{ zIndex: css.layout.zIndex.overlay }}
+      sx={{ zIndex: css.layout.zIndex.overlay }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           maxWidth: "280px",
           padding: `${css.layout.space.md} ${css.layout.space.lg}`,
           backgroundColor: neumorphicBg,
@@ -48,7 +49,7 @@ export function HoverCardPanel({
         }}
       >
         {children}
-      </div>
+      </Box>
     </Popper>
   );
 }

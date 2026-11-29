@@ -2,6 +2,7 @@ import type * as React from "react";
 
 // Global contexts & states
 export type Theme =
+  | "atlassian"
   | "aurora-ui"
   | "claymorphism"
   | "dimensional-layering"

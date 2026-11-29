@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import type { ChartProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
 import { getSeriesLabel, getValue } from "./chart-utils";
@@ -34,8 +35,8 @@ export function Chart<TDatum extends object = ChartRow>({
   const maxValue = Math.max(1, ...allValues);
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         flexDirection: "column",
         gap: css.layout.space.md,
@@ -49,8 +50,8 @@ export function Chart<TDatum extends object = ChartRow>({
       }}
     >
       {title && (
-        <div
-          style={{
+        <Box
+          sx={{
             fontWeight: 700,
             color: textPrimary,
             marginBottom: css.layout.space.sm,
@@ -58,20 +59,20 @@ export function Chart<TDatum extends object = ChartRow>({
           }}
         >
           {title}
-        </div>
+        </Box>
       )}
-      <div style={{ position: "relative", height: 180 }}>
+      <Box sx={{ position: "relative", height: 180 }}>
         {type === "bar" ? (
           <BarChart rows={rows} seriesKeys={seriesKeys} labels={labels} maxValue={maxValue} />
         ) : (
           <LineChart rows={rows} seriesKeys={seriesKeys} maxValue={maxValue} type={type} />
         )}
-      </div>
-      <div style={{ display: "flex", gap: css.layout.space.sm }}>
+      </Box>
+      <Box sx={{ display: "flex", gap: css.layout.space.sm }}>
         {labels.map((label) => (
-          <div
+          <Box
             key={`label-${String(label)}`}
-            style={{
+            sx={{
               flex: 1,
               textAlign: "center",
               fontSize: "11px",
@@ -82,9 +83,9 @@ export function Chart<TDatum extends object = ChartRow>({
             }}
           >
             {label}
-          </div>
+          </Box>
         ))}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Box from "@mui/material/Box";
 import type { BubbleProps } from "../kelir-kit/kit-data-display-text";
 import { BubbleReactions } from "./bubble-reactions";
 import { getBubbleStyle } from "./bubble-style";
@@ -18,8 +19,8 @@ export function Bubble({
   const bubbleStyle = getBubbleStyle(isSent, collapsible);
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         flexDirection: "column",
         alignItems: side === "end" ? "flex-end" : "flex-start",
@@ -27,9 +28,10 @@ export function Bubble({
       }}
     >
       {collapsible ? (
-        <button
+        <Box
+          component="button"
           type="button"
-          style={bubbleStyle}
+          sx={bubbleStyle}
           title={collapsed ? "Click to expand" : "Click to collapse"}
           onClick={() => setCollapsed((c) => !c)}
           onKeyDown={(event) => {
@@ -40,13 +42,13 @@ export function Bubble({
           }}
         >
           {collapsed ? "•••" : children}
-        </button>
+        </Box>
       ) : (
-        <div style={bubbleStyle}>{children}</div>
+        <Box sx={bubbleStyle}>{children}</Box>
       )}
       {reactions && reactions.length > 0 && (
         <BubbleReactions reactions={reactions} />
       )}
-    </div>
+    </Box>
   );
 }

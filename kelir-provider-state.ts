@@ -3,6 +3,7 @@
 // Behavior (hook order, effects, persistence) is unchanged.
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { persistThemeCookie } from "@/controllers/theme-actions";
 import { KELIR_THEMES } from "./kelir-design/kelir-theme-list";
 import { readStoredTheme, writeStoredTheme } from "./kelir-design/kelir-theme-storage";
@@ -44,9 +45,26 @@ export function useKelirThemeState(defaultTheme: Theme, themeMode: ThemeMode) {
   // mounted, so a page with no switcher keeps a shared origin clean.
   const setTheme = React.useCallback(
     (next: Theme) => {
-      setThemeName(next);
-      if (typeof document !== "undefined") {
-        document.documentElement.setAttribute(THEME_ATTRIBUTE, next);
+      const apply = () => {
+        setThemeName(next);
+        if (typeof document !== "undefined") {
+          document.documentElement.setAttribute(THEME_ATTRIBUTE, next);
+        }
+      };
+      const doc =
+        typeof document !== "undefined"
+          ? (document as Document & {
+              startViewTransition?: (callback: () => void) => unknown;
+            })
+          : null;
+      const reduced =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (doc?.startViewTransition && !reduced) {
+        doc.startViewTransition(() => flushSync(apply));
+      } else {
+        apply();
       }
       if (isClient) {
         writeStoredTheme(next);

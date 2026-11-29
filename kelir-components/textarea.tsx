@@ -28,7 +28,8 @@ export function Textarea({
   return (
     <MuiBox sx={{ width: "100%" }}>
       {label && <Typography variant="label-caps">{label}</Typography>}
-      <textarea
+      <MuiBox
+        component="textarea"
         value={value}
         defaultValue={defaultValue}
         onChange={(e) => onChange?.(e.target.value)}
@@ -40,7 +41,7 @@ export function Textarea({
         aria-invalid={error || undefined}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        style={{
+        sx={{
           width: "100%",
           boxSizing: "border-box",
           backgroundColor: css.colors.surface,

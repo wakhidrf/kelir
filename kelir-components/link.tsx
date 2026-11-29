@@ -30,7 +30,7 @@ export function Link({
       {...(external
         ? ({ target: "_blank", rel: "noopener noreferrer" } as const)
         : null)}
-      style={{
+      sx={{
         display: "inline-flex",
         alignItems: "center",
         gap: css.layout.space.xs,

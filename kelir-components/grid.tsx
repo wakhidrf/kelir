@@ -44,8 +44,9 @@ export function Grid({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      sx={
-        responsive && !autoFit
+      sx={{
+        display: "grid",
+        ...(responsive && !autoFit
           ? {
               gridTemplateColumns: columnsCss(columnsSm ?? columns),
               [MD_QUERY]: {
@@ -54,14 +55,8 @@ export function Grid({
                 ),
               },
             }
-          : undefined
-      }
-      style={{
-        display: "grid",
-        ...(autoFit
-          ? { gridTemplateColumns: autoFitCss(minItem) }
-          : responsive
-            ? null
+          : autoFit
+            ? { gridTemplateColumns: autoFitCss(minItem) }
             : { gridTemplateColumns: columnsCss(columns) }),
         gap: gaps[gap],
       }}

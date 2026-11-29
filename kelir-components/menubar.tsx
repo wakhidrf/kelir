@@ -2,6 +2,7 @@
 
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { MenubarProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
@@ -24,8 +25,8 @@ export function Menubar({ menus }: MenubarProps) {
   };
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         alignItems: "center",
         gap: css.layout.space.xs,
@@ -39,12 +40,13 @@ export function Menubar({ menus }: MenubarProps) {
     >
       {menus.map((menu, index) => (
         <React.Fragment key={menu.trigger}>
-          <button
+          <Box
+            component="button"
             type="button"
             onClick={(e) =>
               openIndex === index ? closeMenu() : openMenu(e, index)
             }
-            style={{
+            sx={{
               border: "none",
               background: "none",
               cursor: "pointer",
@@ -60,7 +62,7 @@ export function Menubar({ menus }: MenubarProps) {
             }}
           >
             {menu.trigger}
-          </button>
+          </Box>
           <Menu
             open={openIndex === index}
             anchorEl={anchorEl}
@@ -68,7 +70,7 @@ export function Menubar({ menus }: MenubarProps) {
             slotProps={{
               list: { sx: { py: 1 } },
               paper: {
-                style: {
+                sx: {
                   backgroundColor: css.colors.surface,
                   borderRadius: css.radius.surface,
                   boxShadow: css.shadows.convex,
@@ -87,7 +89,7 @@ export function Menubar({ menus }: MenubarProps) {
                   item.onClick?.();
                   closeMenu();
                 }}
-                style={{ fontFamily: "inherit", fontSize: "14px" }}
+                sx={{ fontFamily: "inherit", fontSize: "14px" }}
               >
                 {item.label}
               </MenuItem>
@@ -95,6 +97,6 @@ export function Menubar({ menus }: MenubarProps) {
           </Menu>
         </React.Fragment>
       ))}
-    </div>
+    </Box>
   );
 }

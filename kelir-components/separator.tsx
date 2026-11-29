@@ -18,7 +18,7 @@ export function Separator({
       orientation={orientation}
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         borderColor: css.divider,
         margin: `${css.layout.space.md} 0`,
         fontFamily: "inherit",

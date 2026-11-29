@@ -26,7 +26,7 @@ export function Banner({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         textAlign: "center",
         padding: css.layout.space.md,
         borderRadius: css.radius.sm,

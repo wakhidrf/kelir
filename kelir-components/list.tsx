@@ -1,6 +1,8 @@
 import MuiBox from "@mui/material/Box";
 import type { ListProps } from "../kelir-kit/kit-data-display-text";
 import { css } from "../kelir-kit/kit-create-css";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { useStaggerMotion } from "../kelir-kit/kit-use-motion-stagger";
 
 // Sealed semantic list (P2 STYLE.md 6): markers, spacing, and color belong to the kit.
 // MUI basis (MuiBox = ul/ol + emotion + theme in tree) for multi-platform.
@@ -11,8 +13,10 @@ export function List({
   id,
   "aria-label": ariaLabel,
 }: ListProps) {
+  const ref = useStaggerMotion<HTMLUListElement>(useKelirMotion());
   return (
     <MuiBox
+      ref={ref}
       component={ordered ? "ol" : "ul"}
       id={id}
       aria-label={ariaLabel}

@@ -22,7 +22,7 @@ export function TopBar({
       component="header"
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         display: "flex",
         alignItems: "center",
         gap: css.layout.space.md,
@@ -34,7 +34,7 @@ export function TopBar({
       }}
     >
       <MuiBox
-        style={{
+        sx={{
           display: "flex",
           alignItems: "center",
           gap: css.layout.space.sm,
@@ -44,7 +44,7 @@ export function TopBar({
         {left}
       </MuiBox>
       <MuiBox
-        style={{
+        sx={{
           display: "flex",
           alignItems: "center",
           gap: css.layout.space.sm,

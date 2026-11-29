@@ -17,7 +17,7 @@ export function Shell({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         display: "flex",
         flexDirection: stacked ? "column" : "row",
         height: "100dvh",

@@ -36,7 +36,7 @@ export function Tile({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",

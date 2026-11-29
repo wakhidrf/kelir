@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 
 // Questionnaire progress bar (internal, P2 split §8): step/total/pct
@@ -19,15 +20,15 @@ export function QuestionnaireProgress({
 }: QuestionnaireProgressProps) {
   const pct = total === 0 ? 0 : ((step + 1) / total) * 100;
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         flexDirection: "column",
         gap: spaceSm,
       }}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -38,21 +39,21 @@ export function QuestionnaireProgress({
           color: textSecondary,
         }}
       >
-        <span>
+        <Box component="span">
           Step {step + 1} of {total}
-        </span>
-        <span>{Math.round(pct)}%</span>
-      </div>
-      <div
-        style={{
+        </Box>
+        <Box component="span">{Math.round(pct)}%</Box>
+      </Box>
+      <Box
+        sx={{
           height: 6,
           borderRadius: radiusControl,
           backgroundColor: track,
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
+        <Box
+          sx={{
             height: "100%",
             width: `${pct}%`,
             backgroundColor: primary,
@@ -60,7 +61,7 @@ export function QuestionnaireProgress({
             transition: `width ${css.motion.duration.base} ${css.motion.easing.curve}`,
           }}
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
