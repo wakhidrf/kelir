@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import type { CommandGroup } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -11,9 +12,9 @@ interface CommandGroupItemsProps {
 
 export function CommandGroupItems({ group }: CommandGroupItemsProps) {
   return (
-    <div style={{ marginBottom: "6px" }}>
-      <div
-        style={{
+    <Box sx={{ marginBottom: "6px" }}>
+      <Box
+        sx={{
           fontSize: "11px",
           fontWeight: 700,
           textTransform: "uppercase",
@@ -23,13 +24,14 @@ export function CommandGroupItems({ group }: CommandGroupItemsProps) {
         }}
       >
         {group.heading}
-      </div>
+      </Box>
       {group.items.map((item) => (
-        <button
+        <Box
+          component="button"
           key={item.value}
           type="button"
           onClick={() => item.onSelect?.()}
-          style={{
+          sx={{
             display: "flex",
             alignItems: "center",
             gap: "10px",
@@ -47,11 +49,11 @@ export function CommandGroupItems({ group }: CommandGroupItemsProps) {
           }}
         >
           {item.icon && (
-            <span style={{ color: css.colors.primary }}>{item.icon}</span>
+            <Box component="span" sx={{ color: css.colors.primary }}>{item.icon}</Box>
           )}
-          <span>{item.label}</span>
-        </button>
+          <Box component="span">{item.label}</Box>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }

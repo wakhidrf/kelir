@@ -1,4 +1,5 @@
 import MuiCheckbox from "@mui/material/Checkbox";
+import Box from "@mui/material/Box";
 import type { CheckboxProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -18,9 +19,10 @@ export function Checkbox({
   "aria-label": ariaLabel,
 }: CheckboxProps) {
   return (
-    <label
+    <Box
+      component="label"
       htmlFor={id}
-      style={{
+      sx={{
         display: "inline-flex",
         alignItems: "center",
         cursor: disabled ? "default" : "pointer",
@@ -46,8 +48,8 @@ export function Checkbox({
         }}
       />
       {label && (
-        <span style={{ color: textPrimary, fontSize: "14px" }}>{label}</span>
+        <Box component="span" sx={{ color: textPrimary, fontSize: "14px" }}>{label}</Box>
       )}
-    </label>
+    </Box>
   );
 }

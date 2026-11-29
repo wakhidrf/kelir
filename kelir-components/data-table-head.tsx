@@ -19,7 +19,7 @@ export function TableHead({
         {columns.map((col) => (
           <MuiTableCell
             key={col.accessorKey}
-            style={{
+            sx={{
               color: textSecondary,
               fontWeight: 700,
               fontSize: "12px",

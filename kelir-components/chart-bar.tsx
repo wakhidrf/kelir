@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import { getValue } from "./chart-utils";
 
@@ -11,8 +12,8 @@ export function BarChart({ rows, seriesKeys, labels, maxValue }: {
   maxValue: number;
 }) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         alignItems: "flex-end",
         gap: css.layout.space.sm,
@@ -20,9 +21,9 @@ export function BarChart({ rows, seriesKeys, labels, maxValue }: {
       }}
     >
       {rows.map((row, i) => (
-        <div
+        <Box
           key={`bar-${labels[i]}`}
-          style={{
+          sx={{
             flex: 1,
             display: "flex",
             alignItems: "flex-end",
@@ -34,10 +35,10 @@ export function BarChart({ rows, seriesKeys, labels, maxValue }: {
           {seriesKeys.map((key, s) => {
             const value = getValue(row, key);
             return (
-              <div
+              <Box
                 key={key}
                 title={`${labels[i]}: ${value}`}
-                style={{
+                sx={{
                   width: "60%",
                   maxWidth: "24px",
                   height: `${(value / maxValue) * 100}%`,
@@ -50,8 +51,8 @@ export function BarChart({ rows, seriesKeys, labels, maxValue }: {
               />
             );
           })}
-        </div>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }
