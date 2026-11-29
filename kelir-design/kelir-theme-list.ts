@@ -1,6 +1,7 @@
 import type { Theme } from "../kelir-kit/kit-provider";
 
 export const KELIR_THEMES: { slug: Theme; label: string }[] = [
+  { slug: "atlassian", label: "Atlassian Design System" },
   { slug: "aurora-ui", label: "Aurora UI" },
   { slug: "neumorphism", label: "Neumorphism" },
   { slug: "glassmorphism", label: "Glassmorphism" },

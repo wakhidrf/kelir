@@ -1,3 +1,4 @@
+import { tokens as atlassianTokens } from "./themes/atlassian";
 import { tokens as auroraUiTokens } from "./themes/aurora-ui";
 import { tokens as claymorphismTokens } from "./themes/claymorphism";
 import { tokens as dimensionalLayeringTokens } from "./themes/dimensional-layering";
@@ -12,6 +13,11 @@ import { tokens as skeuomorphismTokens } from "./themes/skeuomorphism";
 import { tokens as spatialUiTokens } from "./themes/spatial-ui";
 
 export const themeRegistry = {
+  atlassian: {
+    slug: "atlassian",
+    label: "Atlassian Design System",
+    tokens: atlassianTokens,
+  },
   "aurora-ui": {
     slug: "aurora-ui",
     label: "Aurora UI",

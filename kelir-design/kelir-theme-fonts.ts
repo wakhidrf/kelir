@@ -21,6 +21,7 @@ const MONO = '"JetBrains Mono", monospace';
 const MONO_ONLY: FontKey[] = ["jetbrains-mono"];
 
 export const FONTS: Record<Theme, ThemeFonts> = {
+  atlassian: { active: SYSTEM, mono: MONO, faces: MONO_ONLY },
   "aurora-ui": { active: SYSTEM, mono: MONO, faces: MONO_ONLY },
   neumorphism: { active: SYSTEM, mono: MONO, faces: MONO_ONLY },
   glassmorphism: { active: SYSTEM, mono: MONO, faces: MONO_ONLY },
@@ -55,6 +56,7 @@ export const FONTS: Record<Theme, ThemeFonts> = {
 // OS-rendered surfaces (native <select> dropdown, scrollbars, overlays) get the
 // correct panel color and don't render white-on-white / dark-on-dark.
 export const SCHEMES: Record<Theme, "light" | "dark"> = {
+  atlassian: "light",
   "aurora-ui": "dark",
   neumorphism: "light",
   glassmorphism: "dark",
