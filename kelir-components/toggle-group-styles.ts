@@ -1,5 +1,6 @@
 import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
+import { getControlMetrics } from "./input";
 
 export function groupSx(joined: boolean) {
   return {
@@ -20,6 +21,10 @@ export function groupSx(joined: boolean) {
 export function buttonSx(joined: boolean, size: KitSize) {
   const small = size === "xs" || size === "sm";
   const large = size === "lg" || size === "xl" || size === "2xl" || size === "3xl";
+  // Joined buttons share the control metrics (block/inline padding, font size,
+  // line box) with Button/Select of the same size, so a joined group is exactly
+  // as tall as the neighbouring controls instead of a bespoke 6px/14px frame.
+  const metrics = getControlMetrics(size);
   return {
     display: "inline-flex",
     alignItems: "center",
@@ -33,7 +38,10 @@ export function buttonSx(joined: boolean, size: KitSize) {
     ...(joined
       ? {
           fontWeight: 600,
-          padding: small ? "6px 12px" : large ? "12px 18px" : "9px 14px",
+          padding: `${metrics.paddingBlock} ${metrics.paddingInline}`,
+          fontSize: metrics.fontSize,
+          lineHeight: 1.4375,
+          border: "1px solid transparent",
         }
       : {
           border: `1px solid ${css.border.light}`,

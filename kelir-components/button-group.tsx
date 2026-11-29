@@ -16,8 +16,10 @@ export function ButtonGroup({
       sx={{
         backgroundColor: css.colors.surface,
         borderRadius: css.radius.button,
-        boxShadow: css.shadows.convex,
-        border: `1px solid ${css.border.light}`,
+        // Inset ring instead of a border so the group frame adds no layout
+        // height: the group is exactly as tall as the buttons it holds, keeping
+        // it level with the neighbouring Select/ToggleGroup header controls.
+        boxShadow: `${css.shadows.convex}, inset 0 0 0 1px ${css.border.light}`,
         color: css.colors.textPrimary,
         fontFamily: "inherit",
         gap: css.layout.space.sm,
