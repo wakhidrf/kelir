@@ -9,7 +9,7 @@ const INTERACTIVE = [
   ".MuiButton-root",
   ".MuiIconButton-root",
   ".MuiCard-root",
-  ".MuiPaper-root",
+  "[data-kelir-motion]",
   ".MuiAccordionSummary-root",
   ".MuiTab-root",
   ".MuiToggleButton-root",

@@ -4,6 +4,7 @@ import * as React from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 const TRANSPARENCY_QUERY = "(prefers-reduced-transparency: reduce)";
+const SERVER_FALSE = () => false;
 
 function matches(query: string): boolean {
   return (
@@ -11,6 +12,19 @@ function matches(query: string): boolean {
     typeof window.matchMedia === "function" &&
     window.matchMedia(query).matches
   );
+}
+
+function subscribeTo(query: string, listener: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const media = window.matchMedia(query);
+  if (typeof media.addEventListener === "function") {
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }
+  media.addListener(listener);
+  return () => media.removeListener(listener);
 }
 
 export function prefersReducedMotion(): boolean {
@@ -22,38 +36,25 @@ export function prefersReducedTransparency(): boolean {
 }
 
 export function subscribeReducedMotion(listener: () => void): () => void {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return () => {};
-  }
-  const media = window.matchMedia(QUERY);
-  if (typeof media.addEventListener === "function") {
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }
-  media.addListener(listener);
-  return () => media.removeListener(listener);
+  return subscribeTo(QUERY, listener);
+}
+
+export function subscribeReducedTransparency(listener: () => void): () => void {
+  return subscribeTo(TRANSPARENCY_QUERY, listener);
 }
 
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(prefersReducedMotion);
-  React.useEffect(() => subscribeReducedMotion(() => setReduced(prefersReducedMotion())), []);
-  return reduced;
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    prefersReducedMotion,
+    SERVER_FALSE,
+  );
 }
 
 export function useReducedTransparency(): boolean {
-  const [reduced, setReduced] = React.useState(prefersReducedTransparency);
-  React.useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return;
-    }
-    const media = window.matchMedia(TRANSPARENCY_QUERY);
-    const update = () => setReduced(media.matches);
-    if (typeof media.addEventListener === "function") {
-      media.addEventListener("change", update);
-      return () => media.removeEventListener("change", update);
-    }
-    media.addListener(update);
-    return () => media.removeListener(update);
-  }, []);
-  return reduced;
+  return React.useSyncExternalStore(
+    subscribeReducedTransparency,
+    prefersReducedTransparency,
+    SERVER_FALSE,
+  );
 }

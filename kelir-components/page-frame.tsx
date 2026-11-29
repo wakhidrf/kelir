@@ -23,12 +23,6 @@ export function PageFrame({
       aria-label={ariaLabel}
       data-kelir-signature
       sx={{
-        [MOBILE_MAX]: {
-          paddingLeft: page.paddingInlineMobile,
-          paddingRight: page.paddingInlineMobile,
-        },
-      }}
-      style={{
         position: "relative",
         minHeight: "100dvh",
         paddingTop: page.paddingTop,
@@ -39,6 +33,10 @@ export function PageFrame({
         fontFamily: "var(--kelir-font-active, sans-serif)",
         color: css.colors.textPrimary,
         transition: "background-color 0.3s ease, color 0.3s ease",
+        [MOBILE_MAX]: {
+          paddingLeft: page.paddingInlineMobile,
+          paddingRight: page.paddingInlineMobile,
+        },
       }}
     >
       {overlays}

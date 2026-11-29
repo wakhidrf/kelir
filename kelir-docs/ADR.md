@@ -89,7 +89,7 @@
 - **Context:** Global delegation animates every MUI-like node, but it cannot express component-specific gestures (focus, drag, list stagger, exit) and it double-animates nodes that already own motion.
 - **Decision:** Components that can be changed without adding raw `style={{...}}` own their motion through `useKelirMotion`, `useFeedbackMotion`, `useFocusMotion`, `useStaggerMotion`, `usePresence`, and `animateFlip`. Those roots carry `data-kelir-no-motion` so the global delegate skips them. Legacy components that still contain raw style objects keep the global overlay/interaction fallback until their style migration. Reduced-motion and reduced-transparency listeners are reactive.
 - **Alternatives:** all motion in one global delegate (rejected: no exit/drag/list semantics); per-component CSS (rejected: manual CSS); editing legacy style files now (rejected: gate and migration risk).
-- **Consequences:** motion is theme-aware and testable per component; the global layer remains a safe fallback; the legacy style migration is the remaining path to full component ownership.
+- **Consequences:** motion is theme-aware and testable per component; the global layer remains a safe fallback; reduced-motion uses `useSyncExternalStore` with a server snapshot; animations cancel on unmount; the CSS gate scans the submodule and ratchets the legacy style count; the legacy style migration is the remaining path to full component ownership.
 
 ## References
 
