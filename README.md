@@ -1,11 +1,11 @@
 <!-- kelir-doc: intro -->
 # Project Kelir
 
-Project Kelir is a multi-theme design system for Next.js and TypeScript: one set of accessible components that re-skins itself into eleven different design languages, so you ship a polished, consistent interface without writing CSS.
+Project Kelir is a multi-theme design system for Next.js and TypeScript: one set of accessible components that re-skins itself into twelve different design languages, so you ship a polished, consistent interface without writing CSS.
 
 ## Why teams pick Kelir
 
-- **One codebase, eleven looks.** Move the whole app between eleven design languages - glassmorphism, neumorphism, spatial UI, and more - with a single choice. No forks, no duplicate components.
+- **One codebase, twelve looks.** Move the whole app between twelve design languages - glassmorphism, neumorphism, spatial UI, and more - with a single choice. No forks, no duplicate components.
 - **Accessible from day one.** Keyboard navigation, focus traps, screen-reader announcements, and labelled controls are built into every component, so you never retrofit accessibility later.
 - **Nothing to style by hand.** You pass content and behaviour; colours, spacing, radius, shadows, and fonts come from the active theme, so the interface stays consistent as it grows.
 - **Fonts that stay fast.** Theme fonts are hosted with the kit and preloaded only when a theme uses them - no third-party font CDN and no render-blocking request on a cold visit.
@@ -17,7 +17,7 @@ Project Kelir is a multi-theme design system for Next.js and TypeScript: one set
 
 **Will it fit an existing app?** Kelir is built for Next.js with TypeScript and works best on a clean slate. Start by removing any other UI kit, such as Tailwind, so the two do not clash.
 
-**Can I add my own branding?** The eleven themes are the supported set. You can set a brand font and two brand colours without touching component code.
+**Can I add my own branding?** The twelve themes are the supported set. You can set a brand font and two brand colours without touching component code.
 
 ## Support the project
 
@@ -134,7 +134,7 @@ Kelir ships static checks that run from your project with `npm run kelir`: a con
 
 ### Per-theme fonts
 
-Each design language carries its own typography, and the fonts ship with the kit - never a third-party stylesheet. Four families cover all eleven themes: JetBrains Mono everywhere as the monospace face, plus Playfair Display, Poppins, and Exo 2 as the text face for one theme each. All four are under the SIL Open Font License 1.1; the licence text ships in `fonts/LICENSE.md`.
+Each design language carries its own typography, and the fonts ship with the kit - never a third-party stylesheet. Four families cover all twelve themes: JetBrains Mono everywhere as the monospace face, plus Playfair Display, Poppins, and Exo 2 as the text face for one theme each. All four are under the SIL Open Font License 1.1; the licence text ships in `fonts/LICENSE.md`.
 
 ---
 
