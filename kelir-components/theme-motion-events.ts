@@ -42,66 +42,68 @@ export function useThemeInteractions(profile: MotionProfile) {
       if (!element || element.closest(SKIP)) return null;
       return element;
     };
-    const over = (event: PointerEvent) => {
-      const element = closest(event.target);
-      if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
-      if (
-        event.relatedTarget instanceof Node &&
-        element.contains(event.relatedTarget)
-      )
-        return;
-      if (element.matches(".MuiCard-root")) {
+const isStableSurface = (element: HTMLElement) =>
+        element.matches(".MuiCard-root, .MuiDialog-paper");
+      const over = (event: PointerEvent) => {
+        const element = closest(event.target);
+        if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
+        if (
+          event.relatedTarget instanceof Node &&
+          element.contains(event.relatedTarget)
+        )
+          return;
+        if (isStableSurface(element)) {
+          animate(element, {
+            filter: ["brightness(1)", "brightness(1.03)"],
+            duration,
+            ease,
+          });
+          return;
+        }
         animate(element, {
-          filter: ["brightness(1)", "brightness(1.03)"],
+          scale: [1, hoverScale],
+          translateY: [0, -lift],
           duration,
           ease,
         });
-        return;
-      }
-      animate(element, {
-        scale: [1, hoverScale],
-        translateY: [0, -lift],
-        duration,
-        ease,
-      });
-    };
-    const out = (event: PointerEvent) => {
-      const element = closest(event.target);
-      if (!element) return;
-      if (element.matches(".MuiCard-root")) {
+      };
+      const out = (event: PointerEvent) => {
+        const element = closest(event.target);
+        if (!element) return;
+        if (isStableSurface(element)) {
+          animate(element, {
+            filter: ["brightness(1.03)", "brightness(1)"],
+            duration,
+            ease,
+          });
+          return;
+        }
         animate(element, {
-          filter: ["brightness(1.03)", "brightness(1)"],
+          scale: [hoverScale, 1],
+          translateY: [-lift, 0],
           duration,
           ease,
         });
-        return;
-      }
-      animate(element, {
-        scale: [hoverScale, 1],
-        translateY: [-lift, 0],
-        duration,
-        ease,
-      });
-    };
-    const down = (event: PointerEvent) => {
-      const element = closest(event.target);
-      if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
-      if (element.matches(".MuiCard-root")) return;
-      animate(element, {
-        scale: [hoverScale, pressScale],
-        duration: 120,
-        ease: "outQuad",
-      });
-    };
-    const up = (event: PointerEvent) => {
-      const element = closest(event.target);
-      if (!element || element.matches(".MuiCard-root")) return;
-      animate(element, {
-        scale: [pressScale, hoverScale],
-        duration: 120,
-        ease: "outQuad",
-      });
-    };
+      };
+      const down = (event: PointerEvent) => {
+        const element = closest(event.target);
+        if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
+        if (isStableSurface(element)) return;
+        animate(element, {
+          scale: [hoverScale, pressScale],
+          duration: 120,
+          ease: "outQuad",
+        });
+      };
+      const up = (event: PointerEvent) => {
+        const element = closest(event.target);
+        if (!element || isStableSurface(element)) return;
+        animate(element, {
+          scale: [pressScale, hoverScale],
+          duration: 120,
+          ease: "outQuad",
+        });
+      };
 
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);

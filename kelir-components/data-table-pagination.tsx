@@ -1,29 +1,22 @@
 "use client";
 
-import * as React from "react";
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 
-const convexShadow = css.shadows.convex;
-const neumorphicBg = css.colors.surface;
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
-
-export function pageButtonStyle(disabled: boolean): React.CSSProperties {
-  return {
-    padding: "6px 14px",
-    border: `1px solid ${css.border.light}`,
-    borderRadius: css.radius.button,
-    backgroundColor: neumorphicBg,
-    color: textPrimary,
-    boxShadow: convexShadow,
-    cursor: disabled ? "not-allowed" : "pointer",
-    opacity: disabled ? 0.5 : 1,
-    fontFamily: "inherit",
-    fontSize: "12px",
-    fontWeight: 600,
-    transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
-  };
-}
+const pageButtonSx = (disabled: boolean) => ({
+  padding: "6px 14px",
+  border: `1px solid ${css.border.light}`,
+  borderRadius: css.radius.button,
+  backgroundColor: css.colors.surface,
+  color: css.colors.textPrimary,
+  boxShadow: css.shadows.convex,
+  cursor: disabled ? "not-allowed" : "pointer",
+  opacity: disabled ? 0.5 : 1,
+  fontFamily: "inherit",
+  fontSize: "12px",
+  fontWeight: 600,
+  transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
+});
 
 export function DataTablePagination({
   page,
@@ -41,8 +34,8 @@ export function DataTablePagination({
   const isLast = safePage >= pageCount - 1;
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -50,27 +43,29 @@ export function DataTablePagination({
         borderTop: `1px solid ${css.divider}`,
       }}
     >
-      <span style={{ fontSize: "12px", color: textSecondary }}>
+      <Box component="span" sx={{ fontSize: "12px", color: css.colors.textSecondary }}>
         Page {safePage + 1} of {pageCount}
-      </span>
-      <div style={{ display: "flex", gap: css.layout.space.sm }}>
-        <button
+      </Box>
+      <Box sx={{ display: "flex", gap: css.layout.space.sm }}>
+        <Box
+          component="button"
           type="button"
           disabled={isFirst}
           onClick={() => onPageChange(Math.max(0, safePage - 1))}
-          style={pageButtonStyle(isFirst)}
+          sx={pageButtonSx(isFirst)}
         >
           Previous
-        </button>
-        <button
+        </Box>
+        <Box
+          component="button"
           type="button"
           disabled={isLast}
           onClick={() => onPageChange(Math.min(pageCount - 1, safePage + 1))}
-          style={pageButtonStyle(isLast)}
+          sx={pageButtonSx(isLast)}
         >
           Next
-        </button>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

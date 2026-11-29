@@ -1,4 +1,4 @@
-import type * as React from "react";
+import Box from "@mui/material/Box";
 import type { NavigationMenuProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -6,8 +6,9 @@ const textSecondary = css.colors.textSecondary;
 
 export function NavigationMenu({ items }: NavigationMenuProps) {
   return (
-    <nav
-      style={{
+    <Box
+      component="nav"
+      sx={{
         display: "flex",
         flexDirection: "column",
         gap: css.layout.space.xs,
@@ -17,10 +18,11 @@ export function NavigationMenu({ items }: NavigationMenuProps) {
       {items.map((item) => {
         const content = (
           <>
-            <span>{item.label}</span>
+            <Box component="span">{item.label}</Box>
             {item.active && (
-              <span
-                style={{
+              <Box
+                component="span"
+                sx={{
                   width: "8px",
                   height: "8px",
                   borderRadius: "999px",
@@ -31,7 +33,7 @@ export function NavigationMenu({ items }: NavigationMenuProps) {
           </>
         );
 
-        const itemStyle: React.CSSProperties = {
+        const itemSx = {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -53,30 +55,32 @@ export function NavigationMenu({ items }: NavigationMenuProps) {
 
         if (item.href) {
           return (
-            <a
+            <Box
+              component="a"
               key={item.label}
               href={item.href}
               // Zero-arg adapter: kit contract without events.
               onClick={() => item.onClick?.()}
-              style={{ ...itemStyle, textDecoration: "none" }}
+              sx={{ ...itemSx, textDecoration: "none" }}
             >
               {content}
-            </a>
+            </Box>
           );
         }
 
         return (
-          <button
+          <Box
+            component="button"
             key={item.label}
             type="button"
             // Zero-arg adapter: kit contract without events.
             onClick={() => item.onClick?.()}
-            style={itemStyle}
+            sx={itemSx}
           >
             {content}
-          </button>
+          </Box>
         );
       })}
-    </nav>
+    </Box>
   );
 }
