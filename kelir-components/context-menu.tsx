@@ -59,7 +59,7 @@ export function ContextMenu({
         anchorPosition={anchorPosition ?? undefined}
         slotProps={{
           paper: {
-            style: {
+            sx: {
               backgroundColor: neumorphicBg,
               borderRadius: css.radius.surface,
               boxShadow: convexShadow,

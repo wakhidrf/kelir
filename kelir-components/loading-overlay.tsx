@@ -33,7 +33,7 @@ export function LoadingOverlay({
       slotProps={{
         paper: {
           "aria-label": name,
-          style: {
+          sx: {
             backgroundColor: css.colors.surface,
             borderRadius: css.radius.prominent,
             boxShadow: css.shadows.convex,

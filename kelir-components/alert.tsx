@@ -25,7 +25,7 @@ export function Alert({
       onClose={onClose ? () => onClose() : undefined}
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         backgroundColor: neumorphicBg,
         borderRadius: css.radius.card,
         boxShadow: cardShadow,
@@ -37,7 +37,7 @@ export function Alert({
       }}
     >
       {title && (
-        <AlertTitle style={{ fontWeight: 700, color: textPrimary }}>
+        <AlertTitle sx={{ fontWeight: 700, color: textPrimary }}>
           {title}
         </AlertTitle>
       )}

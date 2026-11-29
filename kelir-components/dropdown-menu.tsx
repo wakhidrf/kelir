@@ -44,7 +44,7 @@ export function DropdownMenu({
         anchorEl={anchorEl}
         slotProps={{
           paper: {
-            style: {
+            sx: {
               backgroundColor: neumorphicBg,
               borderRadius: css.radius.surface,
               boxShadow: convexShadow,

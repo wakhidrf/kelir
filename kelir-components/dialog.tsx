@@ -35,7 +35,7 @@ export function Dialog({
       disableScrollLock
       slotProps={{
         paper: {
-          style: {
+          sx: {
             backgroundColor: neumorphicBg,
             borderRadius: css.radius.prominent,
             boxShadow: convexShadow,

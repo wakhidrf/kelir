@@ -1,13 +1,13 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlined";
 import Box from "@mui/material/Box";
-import type * as React from "react";
+
 import { css } from "../kelir-kit/kit-create-css";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
 
-export const statusStyle: React.CSSProperties = {
+export const statusSx = {
   display: "inline-flex",
   alignItems: "center",
   gap: css.layout.space.xs,
@@ -24,21 +24,21 @@ export function AttachmentStatus({ status, progress }: {
 
   if (status === "uploading") {
     return (
-      <Box component="span" sx={{ ...statusStyle, color: textSecondary }}>
+      <Box component="span" sx={{ ...statusSx, color: textSecondary }}>
         Uploading {safeProgress}%
       </Box>
     );
   }
   if (status === "success") {
     return (
-      <Box component="span" sx={{ ...statusStyle, color: textPrimary }}>
+      <Box component="span" sx={{ ...statusSx, color: textPrimary }}>
         <CheckCircleIcon sx={{ fontSize: 14 }} /> Saved
       </Box>
     );
   }
   if (status === "error") {
     return (
-      <Box component="span" sx={{ ...statusStyle, color: css.destructive }}>
+      <Box component="span" sx={{ ...statusSx, color: css.destructive }}>
         <ErrorOutlineIcon sx={{ fontSize: 14 }} /> Failed
       </Box>
     );
