@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
 import MuiMenu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -60,7 +61,7 @@ export function DropdownMenu({
           <React.Fragment key={`dropdown-${item.label}`}>
             {item.divider && (
               <Divider
-                style={{
+                sx={{
                   backgroundColor: css.divider,
                   margin: `${css.layout.space.xs} 0`,
                 }}
@@ -71,7 +72,7 @@ export function DropdownMenu({
                 setAnchorEl(null);
                 item.onClick?.();
               }}
-              style={{
+              sx={{
                 color: textPrimary,
                 fontSize: "14px",
                 borderRadius: css.radius.button,
@@ -79,9 +80,9 @@ export function DropdownMenu({
               }}
             >
               {item.icon && (
-                <span style={{ color: textSecondary, display: "inline-flex" }}>
+                <Box component="span" sx={{ color: textSecondary, display: "inline-flex" }}>
                   {item.icon}
-                </span>
+                </Box>
               )}
               {item.label}
             </MenuItem>

@@ -1,4 +1,5 @@
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Box from "@mui/material/Box";
 import MuiAccordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -39,7 +40,7 @@ export function Accordion({
     >
       <AccordionSummary
         expandIcon={
-          <ExpandMoreIcon style={{ color: active ? onPrimary : textPrimary }} />
+          <ExpandMoreIcon sx={{ color: active ? onPrimary : textPrimary }} />
         }
         aria-current={active ? "true" : undefined}
         sx={{
@@ -49,10 +50,12 @@ export function Accordion({
           transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
         }}
       >
-        <div style={{ fontWeight: 600, color: "inherit" }}>{summary}</div>
+        <Box component="div" sx={{ fontWeight: 600, color: "inherit" }}>
+          {summary}
+        </Box>
       </AccordionSummary>
       <AccordionDetails
-        style={{
+        sx={{
           borderTop: `1px solid ${css.divider}`,
           color: css.colors.textSecondary,
         }}

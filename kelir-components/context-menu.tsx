@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import MuiMenu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import * as React from "react";
@@ -33,10 +34,11 @@ export function ContextMenu({
   return (
     <>
       {/* Kit-owned right-click area: TEXT trigger, event handled by the kit. */}
-      <div
+      <Box
+        component="div"
         onContextMenu={handleContextMenu}
         title={truncate ? trigger : undefined}
-        style={{
+        sx={{
           display: "inline-block",
           ...(truncate
             ? {
@@ -49,7 +51,7 @@ export function ContextMenu({
         }}
       >
         {trigger}
-      </div>
+      </Box>
       <MuiMenu
         open={open}
         onClose={() => setAnchorPosition(null)}
@@ -77,7 +79,7 @@ export function ContextMenu({
               setAnchorPosition(null);
               item.onClick?.();
             }}
-            style={{
+            sx={{
               color: textPrimary,
               fontSize: "14px",
               borderRadius: css.radius.button,
@@ -85,9 +87,9 @@ export function ContextMenu({
             }}
           >
             {item.icon && (
-              <span style={{ color: textSecondary, display: "inline-flex" }}>
+              <Box component="span" sx={{ color: textSecondary, display: "inline-flex" }}>
                 {item.icon}
-              </span>
+              </Box>
             )}
             {item.label}
           </MenuItem>

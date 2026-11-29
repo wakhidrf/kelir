@@ -36,7 +36,7 @@ export function Card({
     <MuiCard
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         backgroundColor: neumorphicBg,
         borderRadius: css.radius.card,
         boxShadow: cardShadow,
@@ -69,7 +69,7 @@ export function Card({
         />
       )}
       <CardContent
-        style={{
+        sx={{
           color: textPrimary,
           ...(scrollable
             ? { flex: 1, minHeight: 0, overflowY: "auto" }
@@ -80,7 +80,7 @@ export function Card({
       </CardContent>
       {footer && (
         <CardActions
-          style={{
+          sx={{
             borderTop: `1px solid ${css.divider}`,
             padding: `${css.layout.space.md} ${css.layout.space.lg}`,
           }}

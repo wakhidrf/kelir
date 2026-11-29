@@ -1,4 +1,5 @@
 import MuiDialog from "@mui/material/Dialog";
+import Box from "@mui/material/Box";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -53,20 +54,21 @@ export function AlertDialog({
     >
       <DialogTitle
         id={titleId}
-        style={{ color: textPrimary, fontWeight: 700 }}
+        sx={{ color: textPrimary, fontWeight: 700 }}
       >
         {title}
       </DialogTitle>
       <DialogContent>
-        <div
+        <Box
+          component="div"
           id={descId}
-          style={{ color: textSecondary, fontSize: "14px", lineHeight: "1.6" }}
+          sx={{ color: textSecondary, fontSize: "14px", lineHeight: "1.6" }}
         >
           {description}
-        </div>
+        </Box>
       </DialogContent>
       <DialogActions
-        style={{ padding: `${css.layout.space.lg} ${css.layout.space.xl}` }}
+        sx={{ padding: `${css.layout.space.lg} ${css.layout.space.xl}` }}
       >
         <Button variant="ghost" onClick={onCancel}>
           {cancelText}

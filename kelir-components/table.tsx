@@ -26,7 +26,7 @@ export function Table<TCell extends React.ReactNode = React.ReactNode>({
   const sizes = DENSITY[density];
   return (
     <TableContainer
-      style={{
+      sx={{
         borderRadius: css.radius.card,
         boxShadow: css.shadows.convex,
         border: `1px solid ${css.border.light}`,
@@ -51,7 +51,7 @@ export function Table<TCell extends React.ReactNode = React.ReactNode>({
             {headers.map((header) => (
               <TableCell
                 key={header}
-                style={{
+                sx={{
                   fontWeight: 700,
                   color: textSecondary,
                   fontSize: sizes.head,
@@ -68,7 +68,7 @@ export function Table<TCell extends React.ReactNode = React.ReactNode>({
               {row.map((cell, cellIndex) => (
                 <TableCell
                   key={`cell-${rowIndex}-${cellIndex}`}
-                  style={{ fontSize: sizes.cell }}
+                  sx={{ fontSize: sizes.cell }}
                 >
                   {cell}
                 </TableCell>
