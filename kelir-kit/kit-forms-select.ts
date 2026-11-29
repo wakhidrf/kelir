@@ -55,8 +55,9 @@ export interface RadioGroupProps {
 // CONTENT (`options` label/value strings, `value`/`defaultValue`/`placeholder`),
 // BEHAVIOR (`onChange` semantic accepting a string; `disabled`), MEANING (`label`).
 // Menu/paper/scrollbar/menu width = kit-owned behavior. `size?` is the shared
-// KitSize scale (sm/md default; xs behaves as sm, lg..3xl as md). No style/sx/
-// className/raw MenuProps/onOpen.
+// KitSize scale (sm/md default; xs behaves as sm, lg..3xl as md). `width?` pins
+// the trigger width so a picker whose labels differ in length does not resize as
+// the value changes. No style/sx/className/raw MenuProps/onOpen.
 export interface SelectOption {
   label: string;
   value: string;
@@ -70,6 +71,7 @@ export interface SelectProps {
   placeholder?: string;
   disabled?: boolean;
   size?: KitSize;
+  width?: number | string;
   id?: string;
   "aria-label"?: string;
 }
