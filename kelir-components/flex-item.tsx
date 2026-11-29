@@ -31,7 +31,7 @@ export function FlexItem({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         ...(grow ? ({ flex: 1, minWidth: 0 } as const) : null),
         ...(shrink ? null : ({ flexShrink: 0 } as const)),
         ...(clip ? ({ overflow: "hidden" } as const) : null),

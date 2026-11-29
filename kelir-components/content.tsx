@@ -30,7 +30,7 @@ export function Content({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         flex: 1,
         minWidth: 0,
         minHeight: 0,

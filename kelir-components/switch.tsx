@@ -1,4 +1,5 @@
 import MuiSwitch from "@mui/material/Switch";
+import Box from "@mui/material/Box";
 import type { SwitchProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -16,9 +17,10 @@ export function Switch({
   "aria-label": ariaLabel,
 }: SwitchProps) {
   return (
-    <label
+    <Box
+      component="label"
       htmlFor={id}
-      style={{
+      sx={{
         display: "inline-flex",
         alignItems: "center",
         cursor: disabled ? "default" : "pointer",
@@ -35,16 +37,17 @@ export function Switch({
         slotProps={{ input: { "aria-label": ariaLabel ?? label } }}
       />
       {label && (
-        <span
-          style={{
+        <Box
+          component="span"
+          sx={{
             color: textPrimary,
             fontSize: "14px",
             marginLeft: css.layout.space.xs,
           }}
         >
           {label}
-        </span>
+        </Box>
       )}
-    </label>
+    </Box>
   );
 }

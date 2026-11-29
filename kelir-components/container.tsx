@@ -47,8 +47,14 @@ export function Container({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      sx={
-        responsiveBlock
+      sx={{
+        width: "100%",
+        maxWidth: maxWidths[maxWidth],
+        marginLeft: "auto",
+        marginRight: "auto",
+        paddingLeft: paddings[padding],
+        paddingRight: paddings[padding],
+        ...(responsiveBlock
           ? {
               paddingTop: paddingBlocks[paddingBlock],
               paddingBottom: paddingBlocks[paddingBlock],
@@ -57,22 +63,11 @@ export function Container({
                 paddingBottom: paddingBlocks[paddingBlockMd],
               },
             }
-          : undefined
-      }
-      style={{
-        width: "100%",
-        maxWidth: maxWidths[maxWidth],
-        marginLeft: "auto",
-        marginRight: "auto",
-        paddingLeft: paddings[padding],
-        paddingRight: paddings[padding],
-        ...(responsiveBlock
-          ? null
-          : ({
+          : {
               paddingTop: paddingBlocks[paddingBlock],
               paddingBottom: paddingBlocks[paddingBlock],
-            } as const)),
-        ...(clip ? ({ overflow: "hidden" } as const) : null),
+            }),
+        ...(clip ? { overflow: "hidden" } : null),
       }}
     >
       {children}

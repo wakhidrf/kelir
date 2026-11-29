@@ -1,6 +1,7 @@
 "use client";
 
 import MuiPopover from "@mui/material/Popover";
+import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
 import * as React from "react";
 import type { DatePickerProps } from "../kelir-kit/kit-forms-choice";
@@ -63,18 +64,18 @@ export function DatePicker({
   };
 
   return (
-    <div style={{ width: "100%", fontFamily: "inherit" }}>
+    <Box sx={{ width: "100%", fontFamily: "inherit" }}>
       <DatePickerTrigger value={value ?? null} placeholder={placeholder} onOpen={openCalendar} />
       <MuiPopover
         open={open}
         anchorEl={anchorEl}
         onClose={closeCalendar}
-        style={{ zIndex: popoverZIndex }}
+        sx={{ zIndex: popoverZIndex }}
         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
         transformOrigin={{ vertical: "top", horizontal: "left" }}
         slotProps={{
           paper: {
-            style: { backgroundColor: "transparent", boxShadow: "none" },
+            sx: { backgroundColor: "transparent", boxShadow: "none" },
           },
         }}
       >
@@ -93,6 +94,6 @@ export function DatePicker({
           onSetMonthYear={setMonthYear}
         />
       </MuiPopover>
-    </div>
+    </Box>
   );
 }

@@ -1,4 +1,5 @@
 import MuiTooltip from "@mui/material/Tooltip";
+import Box from "@mui/material/Box";
 import type { TooltipProps } from "../kelir-kit/kit-typography-props";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -17,7 +18,7 @@ export function Tooltip({
     typeof children.type === "string" ? (
       children
     ) : (
-      <span style={{ display: "inline-flex" }}>{children}</span>
+      <Box component="span" sx={{ display: "inline-flex" }}>{children}</Box>
     );
   return (
     <MuiTooltip
@@ -27,7 +28,7 @@ export function Tooltip({
       aria-label={ariaLabel}
       slotProps={{
         tooltip: {
-          style: {
+          sx: {
             backgroundColor: css.colors.surface,
             borderRadius: css.radius.surface,
             boxShadow: css.shadows.convex,
@@ -40,7 +41,7 @@ export function Tooltip({
           },
         },
         arrow: {
-          style: {
+          sx: {
             color: css.colors.surface,
           },
         },

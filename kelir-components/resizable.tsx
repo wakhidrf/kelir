@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { ResizableProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
@@ -21,9 +22,9 @@ export function Resizable<TPanel extends React.ReactNode = React.ReactNode>({
   const getPanelKey = usePanelKey<TPanel>();
 
   return (
-    <div
+    <Box
       ref={containerRef}
-      style={{
+      sx={{
         display: "flex",
         flexDirection: isVertical ? "column" : "row",
         width: "100%",
@@ -34,18 +35,19 @@ export function Resizable<TPanel extends React.ReactNode = React.ReactNode>({
     >
       {panels.map((panel, index) => (
         <React.Fragment key={getPanelKey(panel)}>
-          <div
-            style={{
+          <Box
+            sx={{
               flex: `${sizes[index] ?? 0} 1 0%`,
               overflow: "hidden",
             }}
           >
             {panel}
-          </div>
+          </Box>
           {index < panels.length - 1 && (
-            <hr
+            <Box
+              component="hr"
               onMouseDown={handleMouseDown(index)}
-              style={{
+              sx={{
                 flex: "0 0 10px",
                 border: "none",
                 margin: 0,
@@ -58,6 +60,6 @@ export function Resizable<TPanel extends React.ReactNode = React.ReactNode>({
           )}
         </React.Fragment>
       ))}
-    </div>
+    </Box>
   );
 }

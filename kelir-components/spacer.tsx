@@ -20,7 +20,7 @@ export function Spacer({ size = "md", id }: SpacerProps) {
     <MuiBox
       id={id}
       aria-hidden="true"
-      style={{
+      sx={{
         display: "block",
         width: "100%",
         height: sizes[size],

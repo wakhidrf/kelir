@@ -1,6 +1,7 @@
 "use client";
 
 import MenuItem from "@mui/material/MenuItem";
+import Box from "@mui/material/Box";
 import MuiSelect from "@mui/material/Select";
 import { useRef, useState } from "react";
 import type { SelectProps } from "../kelir-kit/kit-forms-select";
@@ -51,9 +52,9 @@ export function Select({
         style={width ? { width } : undefined}
         renderValue={(v) =>
           v === "" ? (
-            <span style={{ color: textSecondary }}>
+            <Box component="span" sx={{ color: textSecondary }}>
               {placeholder ?? selectedLabel ?? ""}
-            </span>
+            </Box>
           ) : (
             (selectedLabel ?? v) as string
           )

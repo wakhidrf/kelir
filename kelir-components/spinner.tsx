@@ -26,7 +26,7 @@ export function Spinner({
       size={sizes[size]}
       id={id}
       aria-label={ariaLabel}
-      style={{
+      sx={{
         color: css.colors.primary,
       }}
     />

@@ -1,6 +1,7 @@
 "use client";
 
 import Portal from "@mui/material/Portal";
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { ToastApi, ToasterProps } from "../kelir-kit/kit-feedback";
 import { css } from "../kelir-kit/kit-create-css";
@@ -45,9 +46,9 @@ export function Toaster({
 
   return (
     <Portal>
-      <div
+      <Box
         id={id}
-        style={{
+        sx={{
           position: "fixed",
           top: isTop ? css.layout.space.lg : "auto",
           bottom: isTop ? "auto" : css.layout.space.lg,
@@ -76,7 +77,7 @@ export function Toaster({
             />
           ))}
         </ToastStackContext.Provider>
-      </div>
+      </Box>
     </Portal>
   );
 }

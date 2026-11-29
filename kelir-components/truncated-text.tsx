@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import Box from "@mui/material/Box";
 import type { TruncatedTextProps } from "../kelir-kit/kit-data-display-text";
 
 export function TruncatedText({
@@ -10,11 +10,12 @@ export function TruncatedText({
   "aria-label": ariaLabel,
 }: TruncatedTextProps) {
   return (
-    <span
+    <Box
+      component="span"
       id={id}
       aria-label={ariaLabel}
       title={text}
-      style={{
+      sx={{
         display: "block",
         maxWidth: maxWidth === undefined ? "100%" : `${maxWidth}px`,
         whiteSpace: "nowrap",
@@ -23,6 +24,6 @@ export function TruncatedText({
       }}
     >
       {text}
-    </span>
+    </Box>
   );
 }

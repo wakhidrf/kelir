@@ -1,6 +1,7 @@
 "use client";
 
 import MuiSnackbar from "@mui/material/Snackbar";
+import Box from "@mui/material/Box";
 import SnackbarContent from "@mui/material/SnackbarContent";
 import * as React from "react";
 import type { ToastProps } from "../kelir-kit/kit-feedback";
@@ -64,16 +65,17 @@ export function Toast({
         message={
           // Kit-owned a11y (P2 PLAN.md): message = polite live region so
           // screen readers announce the notification without stealing focus.
-          <span
+          <Box
+            component="span"
             role="status"
             aria-live="polite"
-            style={{ color: textPrimary, fontSize: "14px" }}
+            sx={{ color: textPrimary, fontSize: "14px" }}
           >
             {message}
-          </span>
+          </Box>
         }
         action={actionButton}
-        style={{
+        sx={{
           backgroundColor: neumorphicBg,
           borderRadius: css.radius.surface,
           boxShadow: convexShadow,

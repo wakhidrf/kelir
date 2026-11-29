@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { MessageScrollerProps } from "../kelir-kit/kit-data-display-text";
 import { scrollbarClass, scrollbarCss } from "../kelir-kit/kit-scrollbar";
@@ -35,11 +36,11 @@ export function MessageScroller({
   };
 
   return (
-    <div
+    <Box
       ref={containerRef}
       className={scrollbarClass}
       onScroll={handleScroll}
-      style={{
+      sx={{
         overflowY: "auto",
         maxHeight: maxHeight,
         fontFamily: "inherit",
@@ -48,6 +49,6 @@ export function MessageScroller({
     >
       <style>{scrollbarCss}</style>
       {children}
-    </div>
+    </Box>
   );
 }

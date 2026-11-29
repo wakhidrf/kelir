@@ -58,17 +58,15 @@ export function Positioned({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      sx={
-        visibility === "always"
-          ? undefined
-          : visibility === "mobile"
-            ? { [DESKTOP_MIN]: { display: "none" } }
-            : { [MOBILE_MAX]: { display: "none" } }
-      }
-      style={{
+      sx={{
         position: "fixed",
         ...anchors[anchor],
         ...(elevate ? { zIndex: Number(css.layout.zIndex.overlay) } : null),
+        ...(visibility === "always"
+          ? null
+          : visibility === "mobile"
+            ? { [DESKTOP_MIN]: { display: "none" } }
+            : { [MOBILE_MAX]: { display: "none" } }),
       }}
     >
       {children}

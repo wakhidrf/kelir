@@ -42,33 +42,26 @@ export function Stack({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
-      sx={
-        responsiveDirection || responsiveGap
+      sx={{
+        display: "flex",
+        ...(responsiveDirection
           ? {
-              ...(responsiveDirection
-                ? { flexDirection: direction }
-                : null),
+              flexDirection: direction,
               [MD_QUERY]: {
-                ...(responsiveDirection
-                  ? { flexDirection: mdDirection }
-                  : null),
+                flexDirection: mdDirection,
                 ...(responsiveGap ? { gap: gaps[gapMd] } : null),
               },
             }
-          : undefined
-      }
-      style={{
-        display: "flex",
-        // Base direction stays inline (legacy behavior); when responsive direction
-        // is used, direction moves to `sx` so the media query can take over.
-        ...(responsiveDirection ? null : ({ flexDirection: direction } as const)),
-        ...(responsiveGap ? null : ({ gap: gaps[gap] } as const)),
+          : {
+              flexDirection: direction,
+              ...(responsiveGap
+                ? { [MD_QUERY]: { gap: gaps[gapMd] } }
+                : { gap: gaps[gap] }),
+            }),
         alignItems: align,
         justifyContent: justify,
-        ...(minHeight
-          ? ({ minHeight: minHeightValue(minHeight) } as const)
-          : null),
-        ...(wrap ? ({ flexWrap: "wrap" } as const) : null),
+        ...(minHeight ? { minHeight: minHeightValue(minHeight) } : null),
+        ...(wrap ? { flexWrap: "wrap" } : null),
       }}
     >
       {children}
