@@ -34,6 +34,21 @@ export const easeMotion: KelirMotionTokens = {
   blur: { backdrop: "blur(12px)" },
 } as const;
 
+// Atlassian (minimal / fast, 150-200ms).
+export const minimalMotion: KelirMotionTokens = {
+  duration: {
+    base: "180ms",
+    hover: "150ms",
+    entry: "200ms",
+    stagger: "60ms",
+    page: "150ms",
+  },
+  easing: { curve: "ease-out" },
+  entry: { translateY: "8px", opacity: "0" },
+  hover: { scale: "1" },
+  blur: { backdrop: "blur(12px)" },
+} as const;
+
 // Claymorphism + Skeuomorphism (weighted / springy).
 export const springMotion: KelirMotionTokens = {
   duration: {

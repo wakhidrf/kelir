@@ -1,3 +1,4 @@
+import { minimalMotion } from "../../kelir-kit/kit-motion-tokens";
 import { createCss } from "../../kelir-kit/kit-create-css";
 import { rounded, typography } from "./atlassian-scale";
 export { rounded, typography };
@@ -37,7 +38,7 @@ export const shadows = {
   concave: "inset 0 1px 2px rgba(23, 43, 77, 0.12)",
 } as const;
 
-export const css = createCss(variants, shadows, rounded);
+export const css = createCss(variants, shadows, rounded, minimalMotion);
 
 export const tokens = {
   version: "alpha",
