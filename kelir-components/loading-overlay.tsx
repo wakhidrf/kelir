@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import MuiDialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import type { LoadingOverlayProps } from "../kelir-kit/kit-misc-overlay";
@@ -46,7 +47,7 @@ export function LoadingOverlay({
       }}
     >
       <DialogContent
-        style={{
+        sx={{
           color: css.colors.textSecondary,
           fontSize: "14px",
           overflowX: "hidden",
@@ -55,11 +56,11 @@ export function LoadingOverlay({
       >
         {children}
         {label && (
-          <div style={{ color: css.colors.textPrimary, fontWeight: 700 }}>
+          <Box sx={{ color: css.colors.textPrimary, fontWeight: 700 }}>
             {label}
-          </div>
+          </Box>
         )}
-        {progress && <div>{progress}</div>}
+        {progress && <Box>{progress}</Box>}
       </DialogContent>
     </MuiDialog>
   );

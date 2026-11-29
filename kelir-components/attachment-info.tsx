@@ -1,4 +1,5 @@
 import CloseIcon from "@mui/icons-material/Close";
+import Box from "@mui/material/Box";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -10,15 +11,15 @@ export function AttachmentFileInfo({ size, type }: {
 }) {
   const info = [size, type].filter(Boolean).join(" • ") || "Attached file";
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         color: textSecondary,
         fontSize: "12px",
         marginTop: "2px",
       }}
     >
       {info}
-    </div>
+    </Box>
   );
 }
 
@@ -31,11 +32,12 @@ export function AttachmentRemoveButton({ name, onRemove }: {
   const textSecondary = css.colors.textSecondary;
 
   return (
-    <button
+    <Box
+      component="button"
       type="button"
       onClick={() => onRemove()}
       aria-label={`Delete ${name}`}
-      style={{
+      sx={{
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -51,7 +53,7 @@ export function AttachmentRemoveButton({ name, onRemove }: {
         transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
       }}
     >
-      <CloseIcon style={{ fontSize: 16 }} />
-    </button>
+      <CloseIcon sx={{ fontSize: 16 }} />
+    </Box>
   );
 }

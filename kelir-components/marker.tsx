@@ -24,8 +24,8 @@ export function Marker({
   return (
     <MuiBox id={id} aria-label={ariaLabel} style={container}>
       {variant === "status" && (
-        <span
-          style={{
+        <MuiBox component="span"
+          sx={{
             display: "inline-block",
             width: "10px",
             height: "10px",
@@ -36,8 +36,8 @@ export function Marker({
         />
       )}
       {variant === "note" && (
-        <span
-          style={{
+        <MuiBox component="span"
+          sx={{
             display: "inline-block",
             width: "10px",
             height: "10px",
@@ -47,18 +47,18 @@ export function Marker({
         />
       )}
       {variant === "separator" && (
-        <span
-          style={{
+        <MuiBox component="span"
+          sx={{
             flex: 1,
             height: "1px",
             backgroundColor: css.divider,
           }}
         />
       )}
-      <span>{children}</span>
+      <MuiBox component="span">{children}</MuiBox>
       {variant === "separator" && (
-        <span
-          style={{
+        <MuiBox component="span"
+          sx={{
             flex: 1,
             height: "1px",
             backgroundColor: css.divider,

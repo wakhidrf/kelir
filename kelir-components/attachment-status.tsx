@@ -1,5 +1,6 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlined";
+import Box from "@mui/material/Box";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -23,23 +24,23 @@ export function AttachmentStatus({ status, progress }: {
 
   if (status === "uploading") {
     return (
-      <span style={{ ...statusStyle, color: textSecondary }}>
+      <Box component="span" sx={{ ...statusStyle, color: textSecondary }}>
         Uploading {safeProgress}%
-      </span>
+      </Box>
     );
   }
   if (status === "success") {
     return (
-      <span style={{ ...statusStyle, color: textPrimary }}>
-        <CheckCircleIcon style={{ fontSize: 14 }} /> Saved
-      </span>
+      <Box component="span" sx={{ ...statusStyle, color: textPrimary }}>
+        <CheckCircleIcon sx={{ fontSize: 14 }} /> Saved
+      </Box>
     );
   }
   if (status === "error") {
     return (
-      <span style={{ ...statusStyle, color: css.destructive }}>
-        <ErrorOutlineIcon style={{ fontSize: 14 }} /> Failed
-      </span>
+      <Box component="span" sx={{ ...statusStyle, color: css.destructive }}>
+        <ErrorOutlineIcon sx={{ fontSize: 14 }} /> Failed
+      </Box>
     );
   }
   return null;
@@ -48,8 +49,8 @@ export function AttachmentStatus({ status, progress }: {
 export function AttachmentProgress({ progress }: { progress: number }) {
   const safeProgress = Math.min(100, Math.max(0, progress));
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         marginTop: css.layout.space.sm,
         height: "6px",
         borderRadius: "999px",
@@ -57,8 +58,8 @@ export function AttachmentProgress({ progress }: { progress: number }) {
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
+      <Box
+        sx={{
           height: "100%",
           width: `${safeProgress}%`,
           borderRadius: "999px",
@@ -66,6 +67,6 @@ export function AttachmentProgress({ progress }: { progress: number }) {
           transition: `width ${css.motion.duration.hover} ${css.motion.easing.curve}`,
         }}
       />
-    </div>
+    </Box>
   );
 }
