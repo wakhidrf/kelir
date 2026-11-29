@@ -3,7 +3,7 @@ import { rounded, typography } from "./editorial-contemporaneo-scale";
 export { rounded, typography };
 // Contemporary Editorial: artistic editorial / magazine design. DESIGN.md
 // front matter (primary white, secondary black, tertiary wine-red, neutral
-// dark grey) plus gold surface and navy accent. Light scheme, serif Display
+// dark grey) plus a gold accent and navy accent. Light scheme, serif Display
 // (Playfair), ease-out motion (entry 420ms, stagger 80ms) = easeMotion default.
 // DESIGN accent (navy #000080) has no slot: Kelir's accent tone aliases primary.
 export const variants = {
@@ -22,7 +22,7 @@ export const variants = {
   // Derived colors (free per-theme values, fixed key names)
   background: "#FAF8F2", // warm paper canvas
   baseBackground: "#FAF8F2", // solid canvas base (same as background for flat themes)
-  surface: "#FFD700", // DESIGN surface (gold editorial card)
+  surface: "#FFF8E1", // Low-saturation tint of the gold accent
   borderLight: "rgba(0, 0, 0, 0.1)",
   borderMedium: "rgba(0, 0, 0, 0.16)",
   borderStrong: "rgba(0, 0, 0, 0.28)",
