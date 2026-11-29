@@ -14,7 +14,10 @@ const INTERACTIVE = [
   ".MuiTab-root",
   ".MuiToggleButton-root",
   ".MuiChip-root",
+  ".MuiSwitch-root",
+  ".MuiCheckbox-root",
 ].join(",");
+const SKIP = "[data-kelir-no-motion]";
 
 export function useThemeInteractions(profile: MotionProfile) {
   const [hoverScale, pressScale, lift, duration, ease] = profile;
@@ -22,13 +25,15 @@ export function useThemeInteractions(profile: MotionProfile) {
   React.useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const closest = (target: EventTarget | null) =>
-      target instanceof Element
-        ? target.closest<HTMLElement>(INTERACTIVE)
-        : null;
+    const closest = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return null;
+      const element = target.closest<HTMLElement>(INTERACTIVE);
+      if (!element || element.closest(SKIP)) return null;
+      return element;
+    };
     const over = (event: PointerEvent) => {
       const element = closest(event.target);
-      if (!element || element.matches(":disabled")) return;
+      if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
       if (
         event.relatedTarget instanceof Node &&
         element.contains(event.relatedTarget)
@@ -53,7 +58,7 @@ export function useThemeInteractions(profile: MotionProfile) {
     };
     const down = (event: PointerEvent) => {
       const element = closest(event.target);
-      if (!element || element.matches(":disabled")) return;
+      if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
       animate(element, {
         scale: [hoverScale, pressScale],
         duration: 120,

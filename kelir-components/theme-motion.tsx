@@ -1,11 +1,13 @@
 "use client";
 
-import { animate } from "animejs";
+import { animate, stagger } from "animejs";
 import * as React from "react";
 import { KELIR_MOTION_PROFILES } from "../kelir-design/kelir-motion-profiles";
+import { KELIR_MOTION_ROLES } from "../kelir-design/kelir-motion-tokens";
 import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
 import { useKelir } from "../kelir-provider";
 import { useThemeInteractions } from "./theme-motion-events";
+import { usePointerSignature } from "./theme-motion-pointer";
 
 export function ThemeMotion() {
   const { theme } = useKelir();
@@ -13,6 +15,30 @@ export function ThemeMotion() {
   const [, , , duration, ease, signature] = profile;
 
   useThemeInteractions(profile);
+  usePointerSignature(true);
+
+  React.useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const container = document.querySelector<HTMLElement>(
+      "[data-kelir-stagger]",
+    );
+    if (!container) return;
+    const children = Array.from(container.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement,
+    );
+    if (children.length === 0) return;
+
+    const animation = animate(children, {
+      opacity: [0, 1],
+      translateY: [12, 0],
+      delay: stagger(KELIR_MOTION_ROLES.stagger),
+      duration: KELIR_MOTION_ROLES.page.duration,
+      ease: KELIR_MOTION_ROLES.page.ease,
+    });
+    return () => {
+      animation.cancel();
+    };
+  }, [theme]);
 
   React.useEffect(() => {
     if (prefersReducedMotion()) return;

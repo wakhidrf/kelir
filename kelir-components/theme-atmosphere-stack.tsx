@@ -8,9 +8,14 @@ import { useIdleLayers, useParallax } from "./theme-atmosphere-motion";
 interface AtmosphereStackProps {
   config: AtmosphereConfig;
   parallax: boolean;
+  signature: string;
 }
 
-export function AtmosphereStack({ config, parallax }: AtmosphereStackProps) {
+export function AtmosphereStack({
+  config,
+  parallax,
+  signature,
+}: AtmosphereStackProps) {
   const layerRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const parallaxRef = React.useRef<HTMLDivElement>(null);
 
@@ -36,6 +41,13 @@ export function AtmosphereStack({ config, parallax }: AtmosphereStackProps) {
           }}
         />
       ))}
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: signature,
+        }}
+      />
     </Box>
   );
 }

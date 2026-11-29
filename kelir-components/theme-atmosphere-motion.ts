@@ -41,7 +41,14 @@ export function useIdleLayers(
       ease: "inOutSine",
     });
 
+    const visibility = () => {
+      if (document.hidden) animation.pause();
+      else animation.play();
+    };
+    document.addEventListener("visibilitychange", visibility);
+
     return () => {
+      document.removeEventListener("visibilitychange", visibility);
       animation.cancel();
     };
   }, [config, refs]);
