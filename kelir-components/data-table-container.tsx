@@ -1,6 +1,7 @@
 "use client";
 
 import MuiTable from "@mui/material/Table";
+import Box from "@mui/material/Box";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 
@@ -11,8 +12,8 @@ export function TableContainer({ children, title }: {
   title?: string;
 }) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         backgroundColor: css.colors.surface,
         borderRadius: css.radius.card,
         boxShadow: css.shadows.convex,
@@ -22,8 +23,8 @@ export function TableContainer({ children, title }: {
       }}
     >
       {title && (
-        <div
-          style={{
+        <Box
+          sx={{
             fontWeight: 700,
             color: textPrimary,
             padding: `${css.layout.space.md} ${css.layout.space.md} 0`,
@@ -32,9 +33,9 @@ export function TableContainer({ children, title }: {
           }}
         >
           {title}
-        </div>
+        </Box>
       )}
       <MuiTable>{children}</MuiTable>
-    </div>
+    </Box>
   );
 }

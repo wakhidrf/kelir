@@ -1,6 +1,7 @@
 "use client";
 
 import MuiCollapse from "@mui/material/Collapse";
+import Box from "@mui/material/Box";
 import * as React from "react";
 import type { CollapsibleProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";
@@ -25,8 +26,8 @@ export function Collapsible({
   }
 
   return (
-    <div style={{ fontFamily: "inherit", color: css.colors.textPrimary }}>
-      <div
+    <Box sx={{ fontFamily: "inherit", color: css.colors.textPrimary }}>
+      <Box
         role="button"
         tabIndex={0}
         onClick={toggle}
@@ -36,11 +37,11 @@ export function Collapsible({
             toggle();
           }
         }}
-        style={{ cursor: "pointer", display: "inline-block", fontWeight: 600 }}
+        sx={{ cursor: "pointer", display: "inline-block", fontWeight: 600 }}
       >
         {trigger}
-      </div>
+      </Box>
       <MuiCollapse in={isOpen}>{children}</MuiCollapse>
-    </div>
+    </Box>
   );
 }

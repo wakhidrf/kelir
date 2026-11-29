@@ -1,4 +1,4 @@
-import type * as React from "react";
+import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 
 const convexShadow = css.shadows.convex;
@@ -9,8 +9,8 @@ type BubbleReactionsProps = {
 
 export function BubbleReactions({ reactions }: BubbleReactionsProps) {
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: "flex",
         gap: "6px",
         marginTop: "6px",
@@ -20,9 +20,10 @@ export function BubbleReactions({ reactions }: BubbleReactionsProps) {
           without React duplicate-key warnings; display stays as-is (no silent
           dedup). */}
       {reactions.map((reaction, index) => (
-        <span
+        <Box
+          component="span"
           key={`${reaction}-${index}`}
-          style={{
+          sx={{
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
@@ -37,8 +38,8 @@ export function BubbleReactions({ reactions }: BubbleReactionsProps) {
           }}
         >
           {reaction}
-        </span>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }
