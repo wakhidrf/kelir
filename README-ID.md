@@ -1,11 +1,11 @@
 <!-- kelir-doc: intro -->
 # Project Kelir
 
-Project Kelir adalah sistem desain multi-tema untuk Next.js dan TypeScript: satu rangkaian komponen aksesibel yang berubah wajah menjadi sebelas bahasa desain berbeda, sehingga Anda membangun antarmuka yang rapi dan konsisten tanpa menulis CSS.
+Project Kelir adalah sistem desain multi-tema untuk Next.js dan TypeScript: satu rangkaian komponen aksesibel yang berubah wajah menjadi dua belas bahasa desain berbeda, sehingga Anda membangun antarmuka yang rapi dan konsisten tanpa menulis CSS.
 
 ## Kenapa memilih Kelir
 
-- **Satu basis kode, sebelas tampilan.** Pindahkan seluruh aplikasi antar sebelas bahasa desain - glassmorphism, neumorphism, spatial UI, dan lainnya - dengan satu pilihan. Tanpa fork, tanpa komponen ganda.
+- **Satu basis kode, dua belas tampilan.** Pindahkan seluruh aplikasi antar dua belas bahasa desain - glassmorphism, neumorphism, spatial UI, dan lainnya - dengan satu pilihan. Tanpa fork, tanpa komponen ganda.
 - **Aksesibel sejak hari pertama.** Navigasi keyboard, focus trap, pengumuman pembaca layar, dan kontrol berlabel sudah tertanam di tiap komponen, jadi aksesibilitas tak perlu dirombak belakangan.
 - **Tak ada yang perlu di-style manual.** Anda mengisi konten dan perilaku; warna, jarak, radius, bayangan, dan font datang dari tema aktif, sehingga antarmuka tetap konsisten saat aplikasi tumbuh.
 - **Font yang tetap cepat.** Font tema di-host bersama kit dan hanya dipreload saat sebuah tema memakainya - tanpa CDN font pihak ketiga dan tanpa permintaan yang memblokir render pada kunjungan pertama.
@@ -17,7 +17,7 @@ Project Kelir adalah sistem desain multi-tema untuk Next.js dan TypeScript: satu
 
 **Apakah cocok untuk aplikasi yang sudah ada?** Kelir dibangun untuk Next.js dengan TypeScript dan paling pas di proyek baru. Mulailah dengan menghapus UI kit lain, seperti Tailwind, agar keduanya tidak bentrok.
 
-**Bisakah saya menambah branding sendiri?** Sebelas tema adalah set yang didukung. Anda bisa mengatur font merek dan dua warna merek tanpa menyentuh kode komponen.
+**Bisakah saya menambah branding sendiri?** Dua belas tema adalah set yang didukung. Anda bisa mengatur font merek dan dua warna merek tanpa menyentuh kode komponen.
 
 ## Dukung proyek ini
 
@@ -134,7 +134,7 @@ Kelir membawa pemeriksaan statis yang dijalankan dari proyek Anda dengan `npm ru
 
 ### Font per tema
 
-Tiap bahasa desain membawa tipografinya sendiri, dan fontnya menyertai kit - bukan stylesheet pihak ketiga. Empat keluarga mencakup sebelas tema: JetBrains Mono sebagai wajah monospace di semua tema, plus Playfair Display, Poppins, dan Exo 2 sebagai wajah teks untuk masing-masing satu tema. Keempatnya berlisensi SIL Open Font License 1.1; teks lisensinya menyertai berkas di `fonts/LICENSE.md`.
+Tiap bahasa desain membawa tipografinya sendiri, dan fontnya menyertai kit - bukan stylesheet pihak ketiga. Empat keluarga mencakup dua belas tema: JetBrains Mono sebagai wajah monospace di semua tema, plus Playfair Display, Poppins, dan Exo 2 sebagai wajah teks untuk masing-masing satu tema. Keempatnya berlisensi SIL Open Font License 1.1; teks lisensinya menyertai berkas di `fonts/LICENSE.md`.
 
 ---
 
