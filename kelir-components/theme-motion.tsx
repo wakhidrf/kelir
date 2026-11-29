@@ -7,6 +7,7 @@ import { KELIR_MOTION_ROLES } from "../kelir-design/kelir-motion-tokens";
 import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
 import { useKelir } from "../kelir-provider";
 import { useThemeInteractions } from "./theme-motion-events";
+import { useOverlayMotion } from "./theme-motion-overlays";
 import { usePointerSignature } from "./theme-motion-pointer";
 
 export function ThemeMotion() {
@@ -15,6 +16,7 @@ export function ThemeMotion() {
   const [, , , duration, ease, signature] = profile;
 
   useThemeInteractions(profile);
+  useOverlayMotion();
   usePointerSignature(true);
 
   React.useEffect(() => {

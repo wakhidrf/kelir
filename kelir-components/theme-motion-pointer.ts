@@ -32,9 +32,24 @@ export function usePointerSignature(enabled: boolean) {
           ease: "outQuad",
         });
       }
+      const liquid = document.querySelector<HTMLElement>(
+        "[data-kelir-liquid-highlight]",
+      );
+      if (liquid) {
+        animate(liquid, {
+          translateX: x * 40,
+          translateY: y * 24,
+          duration: 400,
+          ease: "outQuad",
+        });
+      }
     };
     const reset = () => {
-      for (const selector of ["[data-kelir-tilt]", "[data-kelir-magnetic]"]) {
+      for (const selector of [
+        "[data-kelir-tilt]",
+        "[data-kelir-magnetic]",
+        "[data-kelir-liquid-highlight]",
+      ]) {
         const node = document.querySelector<HTMLElement>(selector);
         if (!node) continue;
         animate(node, {

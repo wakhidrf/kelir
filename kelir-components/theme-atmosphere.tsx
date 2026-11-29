@@ -33,6 +33,7 @@ export function ThemeAtmosphere() {
             config={previous}
             parallax={false}
             signature={previousSignature}
+            liquid={false}
           />
         </Box>
       ) : null}
@@ -41,6 +42,7 @@ export function ThemeAtmosphere() {
           config={current}
           parallax={PARALLAX.has(theme)}
           signature={KELIR_ATMOSPHERE_SIGNATURES[theme]}
+          liquid={theme === "liquid-glass"}
         />
       </Box>
       <Box

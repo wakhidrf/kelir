@@ -9,12 +9,14 @@ interface AtmosphereStackProps {
   config: AtmosphereConfig;
   parallax: boolean;
   signature: string;
+  liquid: boolean;
 }
 
 export function AtmosphereStack({
   config,
   parallax,
   signature,
+  liquid,
 }: AtmosphereStackProps) {
   const layerRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const parallaxRef = React.useRef<HTMLDivElement>(null);
@@ -41,6 +43,17 @@ export function AtmosphereStack({
           }}
         />
       ))}
+      {liquid ? (
+        <Box
+          data-kelir-liquid-highlight
+          sx={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage:
+              "linear-gradient(120deg, rgba(255,255,255,0.24), transparent 32%)",
+          }}
+        />
+      ) : null}
       <Box
         sx={{
           position: "absolute",
