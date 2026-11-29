@@ -21,6 +21,7 @@ export function PageFrame({
     <MuiBox
       id={id}
       aria-label={ariaLabel}
+      data-kelir-signature
       sx={{
         [MOBILE_MAX]: {
           paddingLeft: page.paddingInlineMobile,
