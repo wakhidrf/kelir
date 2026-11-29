@@ -3,14 +3,15 @@
 import { animate } from "animejs";
 import * as React from "react";
 import type { AtmosphereConfig } from "../kelir-design/kelir-atmospheres";
-import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
+import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
 
 export function useIdleLayers(
   refs: React.RefObject<Array<HTMLDivElement | null>>,
   config: AtmosphereConfig,
 ) {
+  const reduced = useReducedMotion();
   React.useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (reduced) return;
     const targets = config.layers.reduce<HTMLDivElement[]>(
       (nodes, layer, index) => {
         if (!layer.animate) return nodes;
@@ -51,15 +52,16 @@ export function useIdleLayers(
       document.removeEventListener("visibilitychange", visibility);
       animation.cancel();
     };
-  }, [config, refs]);
+  }, [config, refs, reduced]);
 }
 
 export function useParallax(
   ref: React.RefObject<HTMLDivElement | null>,
   enabled: boolean,
 ) {
+  const reduced = useReducedMotion();
   React.useEffect(() => {
-    if (!enabled || prefersReducedMotion()) return;
+    if (!enabled || reduced) return;
     const node = ref.current;
     if (!node) return;
 
@@ -88,5 +90,5 @@ export function useParallax(
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", reset);
     };
-  }, [enabled, ref]);
+  }, [enabled, reduced, ref]);
 }

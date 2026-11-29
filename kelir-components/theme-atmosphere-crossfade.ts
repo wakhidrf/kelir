@@ -3,7 +3,7 @@
 import { animate } from "animejs";
 import * as React from "react";
 import type { AtmosphereConfig } from "../kelir-design/kelir-atmospheres";
-import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
+import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
 import type { Theme } from "../kelir-kit/kit-provider";
 
 export function useAtmosphereCrossfade(config: AtmosphereConfig, theme: Theme) {
@@ -13,6 +13,7 @@ export function useAtmosphereCrossfade(config: AtmosphereConfig, theme: Theme) {
   const currentRef = React.useRef<HTMLDivElement>(null);
   const previousRef = React.useRef<HTMLDivElement>(null);
   const lastTheme = React.useRef(theme);
+  const reduced = useReducedMotion();
 
   if (current !== config) {
     setPrevious(current);
@@ -22,7 +23,7 @@ export function useAtmosphereCrossfade(config: AtmosphereConfig, theme: Theme) {
   }
 
   React.useEffect(() => {
-    if (prefersReducedMotion()) {
+    if (reduced) {
       setPrevious(null);
       setPreviousTheme(null);
       return;
@@ -54,7 +55,7 @@ export function useAtmosphereCrossfade(config: AtmosphereConfig, theme: Theme) {
       for (const animation of animations) animation.cancel();
       window.clearTimeout(timer);
     };
-  }, [current]);
+  }, [current, reduced]);
 
   return { current, previous, previousTheme, currentRef, previousRef };
 }

@@ -2,6 +2,8 @@ import MuiToggleButton from "@mui/material/ToggleButton";
 import * as React from "react";
 import type { ToggleProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 
 export function Toggle({
   pressed: pressedProp,
@@ -12,6 +14,8 @@ export function Toggle({
   id,
   "aria-label": ariaLabel,
 }: ToggleProps) {
+  const profile = useKelirMotion();
+  const ref = useFeedbackMotion<HTMLButtonElement>(profile);
   // Standalone uncontrolled (MuiToggleButton without a group has no
   // defaultSelected): state owned by the kit when `pressed` isn't provided.
   const [inner, setInner] = React.useState(defaultPressed ?? false);
@@ -23,6 +27,8 @@ export function Toggle({
   };
   return (
     <MuiToggleButton
+      ref={ref}
+      data-kelir-no-motion
       value="kelir-toggle"
       selected={pressed}
       onChange={flip}

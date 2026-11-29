@@ -5,6 +5,8 @@ import * as React from "react";
 import type { AtmosphereConfig } from "../kelir-design/kelir-atmospheres";
 import { useIdleLayers, useParallax } from "./theme-atmosphere-motion";
 
+import { useReducedTransparency } from "../kelir-kit/kit-reduced-motion";
+
 interface AtmosphereStackProps {
   config: AtmosphereConfig;
   parallax: boolean;
@@ -18,6 +20,7 @@ export function AtmosphereStack({
   signature,
   liquid,
 }: AtmosphereStackProps) {
+  const reducedTransparency = useReducedTransparency();
   const layerRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const parallaxRef = React.useRef<HTMLDivElement>(null);
 
@@ -59,6 +62,7 @@ export function AtmosphereStack({
           position: "absolute",
           inset: 0,
           backgroundImage: signature,
+          opacity: reducedTransparency ? 0.55 : 1,
         }}
       />
     </Box>

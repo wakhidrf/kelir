@@ -1,6 +1,8 @@
 import MuiPagination from "@mui/material/Pagination";
 import type { PaginationProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { useStaggerMotion } from "../kelir-kit/kit-use-motion-stagger";
 
 export function Pagination({
   count,
@@ -11,8 +13,10 @@ export function Pagination({
   id,
   "aria-label": ariaLabel,
 }: PaginationProps) {
+  const ref = useStaggerMotion<HTMLUListElement>(useKelirMotion(), ".MuiPaginationItem-root");
   return (
     <MuiPagination
+      ref={ref}
       count={count}
       page={page}
       defaultPage={defaultPage}

@@ -3,7 +3,7 @@
 import { animate } from "animejs";
 import * as React from "react";
 import type { MotionProfile } from "../kelir-design/kelir-motion-profiles";
-import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
+import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
 
 const INTERACTIVE = [
   ".MuiButton-root",
@@ -16,14 +16,25 @@ const INTERACTIVE = [
   ".MuiChip-root",
   ".MuiSwitch-root",
   ".MuiCheckbox-root",
+  ".MuiSlider-root",
+  ".MuiInputBase-root",
+  ".MuiSelect-root",
+  ".MuiNativeSelect-root",
+  ".MuiPaginationItem-root",
+  ".MuiMenuItem-root",
+  ".MuiDialog-paper",
+  ".MuiDrawer-paper",
+  ".MuiPopover-paper",
+  ".MuiMenu-paper",
 ].join(",");
 const SKIP = "[data-kelir-no-motion]";
 
 export function useThemeInteractions(profile: MotionProfile) {
   const [hoverScale, pressScale, lift, duration, ease] = profile;
+  const reduced = useReducedMotion();
 
   React.useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (reduced) return;
 
     const closest = (target: EventTarget | null) => {
       if (!(target instanceof Element)) return null;
@@ -88,5 +99,5 @@ export function useThemeInteractions(profile: MotionProfile) {
       document.removeEventListener("pointerup", up);
       document.removeEventListener("pointercancel", up);
     };
-  }, [hoverScale, pressScale, lift, duration, ease]);
+  }, [hoverScale, pressScale, lift, duration, ease, reduced]);
 }

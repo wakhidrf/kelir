@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import { animate } from "animejs";
 import * as React from "react";
 import { KELIR_MOTION_ROLES } from "../kelir-design/kelir-motion-tokens";
-import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
+import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -13,9 +13,10 @@ interface RevealProps {
 
 export function Reveal({ children, delay = 0 }: RevealProps) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
 
   React.useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (reduced) return;
     const node = ref.current;
     if (!node) return;
 
@@ -38,7 +39,7 @@ export function Reveal({ children, delay = 0 }: RevealProps) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [delay]);
+  }, [delay, reduced]);
 
   return <Box ref={ref}>{children}</Box>;
 }

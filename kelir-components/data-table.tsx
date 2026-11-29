@@ -2,6 +2,9 @@
 
 import * as React from "react";
 import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
+import { animateFlip } from "../kelir-kit/kit-motion-flip";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { useStaggerMotion } from "../kelir-kit/kit-use-motion-stagger";
 import { DataTablePagination } from "./data-table-pagination";
 import { TableHead } from "./data-table-head";
 import { TableBody } from "./data-table-body";
@@ -14,11 +17,19 @@ export function DataTable({
   rowsPerPage = 5,
   title,
 }: DataTableProps) {
+  const ref = useStaggerMotion<HTMLDivElement>(useKelirMotion(), "tbody tr");
   const [page, setPage] = React.useState(0);
   const pageCount = Math.max(1, Math.ceil(data.length / rowsPerPage));
   const safePage = Math.min(page, pageCount - 1);
   const start = safePage * rowsPerPage;
   const visibleRows = paginated ? data.slice(start, start + rowsPerPage) : data;
+  const changePage = (next: number) => {
+    if (!ref.current) {
+      setPage(next);
+      return;
+    }
+    animateFlip(ref.current, () => setPage(next), 280, "tbody tr");
+  };
 
   const rowKey = (row: unknown) =>
     columns
@@ -28,7 +39,7 @@ export function DataTable({
       .join("|");
 
   return (
-    <div>
+    <div ref={ref}>
       <TableContainer title={title}>
         <TableHead columns={columns} />
         <TableBody columns={columns} visibleRows={visibleRows} rowKey={rowKey} />
@@ -38,7 +49,7 @@ export function DataTable({
           page={safePage}
           pageCount={pageCount}
           rowsPerPage={rowsPerPage}
-          onPageChange={setPage}
+          onPageChange={changePage}
         />
       )}
     </div>

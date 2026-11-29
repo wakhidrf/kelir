@@ -2,11 +2,13 @@
 
 import { animate } from "animejs";
 import * as React from "react";
-import { prefersReducedMotion } from "../kelir-kit/kit-js-motion";
+import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
 
 export function usePointerSignature(enabled: boolean) {
+  const reduced = useReducedMotion();
+
   React.useEffect(() => {
-    if (!enabled || prefersReducedMotion()) return;
+    if (!enabled || reduced) return;
 
     const move = (event: PointerEvent) => {
       const x = event.clientX / window.innerWidth - 0.5;
@@ -69,5 +71,5 @@ export function usePointerSignature(enabled: boolean) {
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", reset);
     };
-  }, [enabled]);
+  }, [enabled, reduced]);
 }

@@ -1,6 +1,8 @@
 import MuiSlider from "@mui/material/Slider";
 import type { SliderProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 
 export function Slider({
   value,
@@ -13,8 +15,12 @@ export function Slider({
   id,
   "aria-label": ariaLabel,
 }: SliderProps) {
+  const profile = useKelirMotion();
+  const ref = useFeedbackMotion<HTMLSpanElement>(profile);
   return (
     <MuiSlider
+      ref={ref}
+      data-kelir-no-motion
       value={value}
       defaultValue={defaultValue}
       onChange={(_e, next) => {

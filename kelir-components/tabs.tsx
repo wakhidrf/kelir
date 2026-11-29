@@ -6,6 +6,7 @@ import MuiTabs from "@mui/material/Tabs";
 import * as React from "react";
 import type { TabsProps } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
+import { MotionIn } from "./motion-in";
 
 export function Tabs({
   items,
@@ -63,7 +64,7 @@ export function Tabs({
         ))}
       </MuiTabs>
       <MuiBox sx={{ paddingTop: css.layout.space.md }}>
-        {activeItem?.content ?? null}
+        <MotionIn key={value}>{activeItem?.content ?? null}</MotionIn>
       </MuiBox>
     </MuiBox>
   );

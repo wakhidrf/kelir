@@ -1,12 +1,10 @@
 import MuiBox from "@mui/material/Box";
 import MuiButton from "@mui/material/Button";
-import type * as React from "react";
-import type { ButtonProps } from "../kelir-kit/kit-actions";
+import type * as React from "react"; import type { ButtonProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";
-import { getButtonStyles, convexShadow, concaveShadow, neumorphicBg, textPrimary } from "./button-styles";
-
-const textSecondary = css.colors.textSecondary;
-
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { getButtonStyles, concaveShadow, neumorphicBg, textPrimary } from "./button-styles";
 export function Button({
   children,
   startIcon,
@@ -22,16 +20,18 @@ export function Button({
   "aria-describedby": ariaDescribedby,
   id,
 }: ButtonProps) {
+  const profile = useKelirMotion();
+  const ref = useFeedbackMotion<HTMLButtonElement>(profile);
   const isPrimary = variant === "primary";
   const isSecondary = variant === "secondary";
   const isDestructive = variant === "destructive";
   const isOutline = variant === "outline";
   const isGhost = variant === "ghost";
-
   const getStyles = (): React.CSSProperties => getButtonStyles(variant, size, align);
-
   return (
     <MuiButton
+      ref={ref}
+      data-kelir-no-motion
       variant="text"
       disabled={disabled}
       onClick={onClick}
@@ -76,7 +76,7 @@ export function Button({
         },
         "&.Mui-disabled": {
           backgroundColor: css.track,
-          color: textSecondary,
+          color: css.colors.textSecondary,
           opacity: 1,
         },
       }}

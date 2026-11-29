@@ -3,6 +3,7 @@
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useEffect, useState } from "react";
 import type { SidebarProps } from "../kelir-kit/kit-navigation-chrome";
+import { usePresence } from "../kelir-kit/kit-use-presence";
 import { SidebarBody } from "./sidebar-body";
 import { SidebarDocked } from "./sidebar-docked";
 import { SidebarOverlay } from "./sidebar-overlay";
@@ -39,6 +40,7 @@ export function Sidebar({
 
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);
   const overlayOpen = open ?? uncontrolled;
+  const presence = usePresence(overlayOpen, 220);
   const handleClose = () => {
     onOpenChange?.(false);
     if (open === undefined) setUncontrolled(false);
@@ -58,7 +60,7 @@ export function Sidebar({
       <SidebarOverlay
         header={header}
         footer={footer}
-        overlayOpen={overlayOpen}
+        overlayOpen={presence}
         overlayHeight={overlayHeight}
         triggerVariant={triggerVariant}
         id={id}
