@@ -8,23 +8,10 @@ export interface MotionInProps {
   delay?: number;
   distance?: number;
   duration?: number;
-  className?: string;
-  style?: React.CSSProperties;
 }
 
-export function MotionIn({
-  children,
-  delay,
-  distance,
-  duration,
-  className,
-  style,
-}: MotionInProps) {
+export function MotionIn({ children, delay, distance, duration }: MotionInProps) {
   const ref = useMotionIn<HTMLDivElement>({ delay, distance, duration });
 
-  return (
-    <div ref={ref} className={className} style={style}>
-      {children}
-    </div>
-  );
+  return <div ref={ref}>{children}</div>;
 }
