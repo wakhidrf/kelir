@@ -14,18 +14,30 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
+export function readMotionVar(name: string, fallback: number): number {
+  if (typeof window === "undefined") return fallback;
+  const raw = window
+    .getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  if (!raw) return fallback;
+  const value = Number.parseFloat(raw);
+  if (Number.isNaN(value)) return fallback;
+  return raw.endsWith("ms") ? value : value * 1000;
+}
+
 export function animateEntry(
   element: HTMLElement | null,
   options: EntryMotionOptions = {},
 ): () => void {
   if (!element || prefersReducedMotion()) return () => {};
 
-  const {
-    duration = 420,
-    delay = 0,
-    distance = 16,
-    ease = "outExpo",
-  } = options;
+  const duration =
+    options.duration ?? readMotionVar("--motion-duration-entry", 420);
+  const delay = options.delay ?? 0;
+  const distance =
+    options.distance ?? readMotionVar("--motion-entry-translate-y", 16);
+  const ease = options.ease ?? "outExpo";
 
   const animation = animate(element, {
     opacity: [0, 1],
@@ -45,12 +57,12 @@ export function animateStagger(
 ): () => void {
   if (prefersReducedMotion()) return () => {};
 
-  const {
-    duration = 420,
-    delay = 0,
-    distance = 16,
-    ease = "outExpo",
-  } = options;
+  const duration =
+    options.duration ?? readMotionVar("--motion-duration-entry", 420);
+  const delay = options.delay ?? 0;
+  const distance =
+    options.distance ?? readMotionVar("--motion-entry-translate-y", 16);
+  const ease = options.ease ?? "outExpo";
 
   const animation = animate(Array.from(elements), {
     opacity: [0, 1],
