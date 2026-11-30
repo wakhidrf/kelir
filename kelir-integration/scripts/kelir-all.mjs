@@ -41,6 +41,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 //
 // Lives at <project>/src/views/kelir/kelir-integration/scripts.
 const GATES = [
+  { id: "kelir-plant", file: "ui/kelir-plant.mjs", checks: "installation", profiles: ["ui", "all"] },
   { id: "kelir-guard", file: "ui/kelir-guard.mjs", checks: "patent contract", profiles: ["ui", "all"] },
   { id: "kelir-hunt", file: "ui/kelir-hunt.mjs", checks: "adoption outside the kit", profiles: ["ui", "all"] },
   { id: "kelir-slop", file: "ui/kelir-slop.mjs", checks: "anti-slop rules", profiles: ["ui", "all"] },
