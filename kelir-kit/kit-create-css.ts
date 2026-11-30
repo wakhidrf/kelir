@@ -11,7 +11,7 @@ import type {
   KelirShadows,
   KelirVariants,
 } from "./kit-variants-types";
-import { rounded, shadows, variants } from "./kit-variant-values";
+import { rounded, shadows, variants, overlay } from "./kit-variant-values";
 
 const color = (name: string, fallback: string) =>
   `var(--color-${name}, ${fallback})`;
@@ -76,6 +76,13 @@ export function createCss(
       card: shadow("card", shadows.card),
       convex: shadow("convex", shadows.convex),
       concave: shadow("concave", shadows.concave),
+    },
+    overlay: {
+      darkTop: `var(--overlay-dark-top, ${overlay.darkTop})`,
+      darkBottom: `var(--overlay-dark-bottom, ${overlay.darkBottom})`,
+      lightTop: `var(--overlay-light-top, ${overlay.lightTop})`,
+      lightBottom: `var(--overlay-light-bottom, ${overlay.lightBottom})`,
+      liquidHighlight: `var(--overlay-liquid-highlight, ${overlay.liquidHighlight})`,
     },
     layout,
     motion: buildMotionTokens(motion),
