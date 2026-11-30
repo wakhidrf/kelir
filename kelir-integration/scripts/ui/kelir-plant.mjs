@@ -1,0 +1,116 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { printReport } from "../kelir-report.mjs";
+import { TOOLS_VERSION } from "../kelir-version.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..", "..");
+const SRC = join(ROOT, "src");
+const APP = join(SRC, "app");
+const KELIR = join(SRC, "views", "kelir");
+const STRICT = process.argv.includes("--strict");
+
+const rows = [];
+const add = (level, location, rule, message, suggestion) =>
+  rows.push({ level, location, rule, message, suggestion });
+
+function walk(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    const stat = statSync(path);
+    if (stat.isDirectory()) {
+      if (entry !== "node_modules") walk(path, out);
+    } else if (/\.(tsx?|jsx?)$/.test(entry)) out.push(path);
+  }
+  return out;
+}
+
+const rel = (path) => relative(ROOT, path).replace(/\\/g, "/");
+const files = walk(SRC).filter((path) => !path.startsWith(KELIR));
+const appFiles = files.filter((path) => path.startsWith(APP));
+const source = (path) => readFileSync(path, "utf8");
+const some = (list, pattern) => list.some((path) => pattern.test(source(path)));
+
+if (!existsSync(KELIR)) {
+  add("ERROR", "src/views/kelir", "kit-missing", "Kelir is not installed at src/views/kelir.", "Install the kit submodule at src/views/kelir.");
+}
+
+const provider = some(files, /<KelirProvider\b/);
+if (!provider) {
+  add("ERROR", "src/app", "provider-missing", "KelirProvider is not mounted.", "Wrap the app in KelirProvider from @/views/kelir/kelir-provider.");
+}
+
+const themed = some(files, /data-kelir-theme|clientThemeScript|themeMode\s*=\s*["']client["']/);
+if (!themed) {
+  add("ERROR", "src/app", "theme-attr-missing", "No server theme attribute or client theme mode was found.", "Render data-kelir-theme on <html> or set themeMode=\"client\".");
+}
+
+const atmosphere = some(files, /<ThemeAtmosphere\b/);
+if (!atmosphere) {
+  add("ERROR", "src/app", "atmosphere-missing", "ThemeAtmosphere is not mounted; the latest themed canvas is absent.", "Render <ThemeAtmosphere /> inside KelirProvider.");
+}
+
+const motion = some(files, /<ThemeMotion\b/);
+if (!motion) {
+  add("ERROR", "src/app", "motion-missing", "ThemeMotion is not mounted; theme motion delegation is absent.", "Render <ThemeMotion /> inside KelirProvider.");
+}
+
+const switcher = some(files, /<KelirSwitcher\b/);
+if (!switcher) {
+  add("WARN", "src/app", "switcher-missing", "No KelirSwitcher was found; runtime theme switching is unavailable.", "Render <KelirSwitcher /> in the app header.");
+}
+
+const brand = some(files, /brandFont|brandColors/);
+if (!brand) {
+  add("WARN", "src/app", "brand-missing", "No brandFont or brandColors was provided.", "Pass brandFont and brandColors to KelirProvider.");
+}
+
+const pageFrame = some(files, /<PageFrame\b/);
+if (!pageFrame) {
+  add("WARN", "src/app", "page-frame-missing", "PageFrame is not used; the page shell is not the latest kit layout.", "Render pages with PageFrame from @/views/kelir/kelir-components/page-frame.");
+}
+
+const componentImports = files.filter((path) => /from\s+["']@\/views\/kelir\/kelir-components\//.test(source(path)));
+if (componentImports.length === 0) {
+  add("WARN", "src", "adoption-missing", "No consumer file imports a Kelir component.", "Use kit components instead of raw HTML/MUI.");
+}
+
+const providerCount = files.filter((path) => /<KelirProvider\b/.test(source(path))).length;
+if (providerCount > 1) {
+  add("WARN", "src/app", "provider-duplicate", `${providerCount} KelirProvider mounts were found.`, "Keep a single provider at the app root.");
+}
+
+const atmosphereBeforeProvider = appFiles.some((path) => {
+  const text = source(path);
+  const providerAt = text.indexOf("<KelirProvider");
+  const atmosphereAt = text.indexOf("<ThemeAtmosphere");
+  return providerAt >= 0 && atmosphereAt >= 0 && atmosphereAt < providerAt;
+});
+if (atmosphereBeforeProvider) {
+  add("WARN", "src/app", "atmosphere-order", "ThemeAtmosphere appears before KelirProvider.", "Move ThemeAtmosphere inside KelirProvider.");
+}
+
+const counts = {
+  error: rows.filter((row) => row.level === "ERROR").length,
+  warn: rows.filter((row) => row.level === "WARN").length,
+  allow: 0,
+};
+const status = counts.error > 0 ? "FAIL" : "OK";
+
+printReport({
+  gate: "kelir-plant",
+  version: TOOLS_VERSION,
+  status,
+  counts,
+  rows,
+  scope: {
+    "consumer files": files.length,
+    "app files": appFiles.length,
+    "kit component imports": componentImports.length,
+    "provider mounts": providerCount,
+  },
+  emptyText: "(installation looks complete)",
+});
+
+if (STRICT && counts.error > 0) process.exit(1);
