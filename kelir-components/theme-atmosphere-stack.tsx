@@ -3,6 +3,7 @@
 import Box from "@mui/material/Box";
 import * as React from "react";
 import type { AtmosphereConfig } from "../kelir-design/kelir-atmospheres";
+import { css } from "../kelir-kit/kit-create-css";
 import { useIdleLayers, useParallax } from "./theme-atmosphere-motion";
 
 import { useReducedTransparency } from "../kelir-kit/kit-reduced-motion";
@@ -52,8 +53,7 @@ export function AtmosphereStack({
           sx={{
             position: "absolute",
             inset: 0,
-            backgroundImage:
-              "linear-gradient(120deg, rgba(255,255,255,0.24), transparent 32%)",
+            backgroundImage: `linear-gradient(120deg, ${css.overlay.liquidHighlight}, transparent 32%)`,
           }}
         />
       ) : null}

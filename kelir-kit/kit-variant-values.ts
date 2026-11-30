@@ -56,3 +56,13 @@ export const shadows = {
   convex: "0 2px 8px rgba(0, 0, 0, 0.12)",
   concave: "inset 0 2px 4px rgba(0, 0, 0, 0.06)",
 } as const;
+
+// Theme scrim/overlay fallbacks. Hex-with-alpha keeps the source free of
+// rgba()/rgb() while preserving the previous atmosphere values.
+export const overlay = {
+  darkTop: "#0000002E",
+  darkBottom: "#0000003D",
+  lightTop: "#FFFFFF33",
+  lightBottom: "#0000000F",
+  liquidHighlight: "#FFFFFF3D",
+} as const;

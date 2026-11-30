@@ -1,3 +1,4 @@
+import { css } from "../kelir-kit/kit-create-css";
 import type { Theme } from "../kelir-kit/kit-provider";
 
 export const PARALLAX = new Set<Theme>([
@@ -15,10 +16,8 @@ const DARK = new Set<Theme>([
   "futuristic-glassmorphism",
 ]);
 
-const DARK_OVERLAY =
-  "linear-gradient(to bottom, rgba(0,0,0,0.18), transparent 28%, transparent 72%, rgba(0,0,0,0.24))";
-const LIGHT_OVERLAY =
-  "linear-gradient(to bottom, rgba(255,255,255,0.20), transparent 28%, transparent 72%, rgba(0,0,0,0.06))";
+const DARK_OVERLAY = `linear-gradient(to bottom, ${css.overlay.darkTop}, transparent 28%, transparent 72%, ${css.overlay.darkBottom})`;
+const LIGHT_OVERLAY = `linear-gradient(to bottom, ${css.overlay.lightTop}, transparent 28%, transparent 72%, ${css.overlay.lightBottom})`;
 
 export function atmosphereOverlay(theme: Theme) {
   return DARK.has(theme) ? DARK_OVERLAY : LIGHT_OVERLAY;
