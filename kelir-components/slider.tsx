@@ -1,3 +1,5 @@
+"use client";
+
 import MuiSlider from "@mui/material/Slider";
 import type { SliderProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";

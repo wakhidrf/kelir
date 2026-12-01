@@ -1,3 +1,5 @@
+"use client";
+
 import MuiInputBase from "@mui/material/InputBase";
 import type * as React from "react";
 import type { InputProps } from "../kelir-kit/kit-forms-input";

@@ -25,6 +25,7 @@ export function Card({
   headerActions,
   headerAlign = "start",
   scrollable = false,
+  fill = false,
   overflow = "hidden",
   flag,
   footer,
@@ -48,6 +49,9 @@ export function Card({
         // `visible` is written inline; `hidden` keeps MUI's default
         // (zero visual change). `scrollable` cards still clip edges.
         overflow: scrollable ? "hidden" : overflow === "visible" ? "visible" : undefined,
+        ...(fill
+          ? { height: "100%", display: "flex", flexDirection: "column" }
+          : null),
         ...(scrollable
           ? {
               display: "flex",
@@ -71,6 +75,7 @@ export function Card({
       <CardContent
         sx={{
           color: textPrimary,
+          ...(fill ? { flex: 1, minHeight: 0 } : null),
           ...(scrollable
             ? { flex: 1, minHeight: 0, overflowY: "auto" }
             : null),

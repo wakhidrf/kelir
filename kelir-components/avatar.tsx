@@ -24,6 +24,8 @@ export function Avatar({
   fallbackText,
   size = "md",
   frame = false,
+  color,
+  borderColor,
   id,
   "aria-label": ariaLabel,
 }: AvatarProps) {
@@ -39,15 +41,18 @@ export function Avatar({
         height: px,
         boxShadow: css.shadows.convex,
         border: frame
-          ? `4px solid ${css.colors.primary}`
-          : `2px solid ${css.border.strong}`,
+          ? `4px solid ${borderColor ?? css.colors.primary}`
+          : `2px solid ${borderColor ?? css.border.strong}`,
         ...(frame
           ? {
               padding: css.layout.space.sm,
-              backgroundColor: css.colors.surface,
+              backgroundColor: color ?? css.colors.surface,
               color: css.colors.primary,
             }
-          : { backgroundColor: css.colors.primary, color: css.on.primary }),
+          : {
+              backgroundColor: color ?? css.colors.primary,
+              color: css.on.primary,
+            }),
         fontWeight: 600,
       }}
     >

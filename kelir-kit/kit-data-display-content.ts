@@ -25,13 +25,26 @@ export interface AspectRatioProps {
 // `src?/alt?/fallbackText?` CONTENT; `size?` MEANING (shared KitSize xs..3xl
 // → kit-owned px). `frame?` = framed logo (surface background + thick primary
 // ring + inner padding) for a mascot floating at a card edge, default
-// `false` (legacy behavior). No ...rest/style/sx/className/onClick MUI.
+// `false` (legacy behavior). `color?`/`borderColor?` = swatch fill/ring
+// (default primary/strong). No ...rest/style/sx/className/onClick MUI.
 export interface AvatarProps {
   src?: string;
   alt?: string;
   fallbackText?: string;
   size?: KitSize;
   frame?: boolean;
+  color?: string;
+  borderColor?: string;
+  id?: string;
+  "aria-label"?: string;
+}
+
+// 6b. Swatch — sealed color chip (no icon/avatar semantics).
+// `color` = fill; `borderColor?` = ring (default strong); `size?` MEANING.
+export interface SwatchProps {
+  color: string;
+  borderColor?: string;
+  size?: KitSize;
   id?: string;
   "aria-label"?: string;
 }
@@ -52,6 +65,7 @@ export interface BadgeProps {
 // `headerAlign` = header title + subtitle alignment (default `start`).
 // `scrollable?` = internal scrolling content, header/footer fixed (card
 // becomes a flex column; default false; outer height owned by the consumer).
+// `fill?` = stretch to the grid row height (default false).
 // No style/sx/className/raw colors/fonts — everything from kit tokens.
 export interface CardProps {
   title?: string;
@@ -59,6 +73,7 @@ export interface CardProps {
   headerActions?: React.ReactNode;
   headerAlign?: KitAlign;
   scrollable?: boolean;
+  fill?: boolean;
   overflow?: "hidden" | "visible";
   flag?: Extract<KitStatus, "warning" | "error">;
   footer?: React.ReactNode;

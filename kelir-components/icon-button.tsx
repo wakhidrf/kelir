@@ -1,3 +1,5 @@
+"use client";
+
 import MuiButton from "@mui/material/Button";
 import type { IconButtonProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";

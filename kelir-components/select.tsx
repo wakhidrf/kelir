@@ -11,11 +11,11 @@ import { Stack } from "./stack";
 import { Typography } from "./typography";
 import { KelirSelectInput } from "./select-input";
 import {
-  getMenuSlotProps,
   getSelectSx,
   getMenuItemStyle,
   getMenuItemSx,
 } from "./select-menu-props";
+import { getMenuSlotProps } from "./select-menu-slot-props";
 
 export function Select({
   options,
