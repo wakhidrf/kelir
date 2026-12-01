@@ -1,6 +1,6 @@
 import { grid } from "./types";
 
-export const ATMOSPHERE_GROUP_A = {
+export const ATMOSPHERE_SURFACES = {
   atlassian: {
     layers: [
       {

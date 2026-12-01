@@ -1,4 +1,4 @@
-export const ATMOSPHERE_GROUP_B = {
+export const ATMOSPHERE_CLAY = {
   claymorphism: {
     layers: [
       {

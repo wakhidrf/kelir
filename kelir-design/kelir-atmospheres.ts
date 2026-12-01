@@ -1,7 +1,7 @@
 import type { Theme } from "../kelir-kit/kit-provider";
-import { ATMOSPHERE_GROUP_A } from "./kelir-atmospheres/group-a";
-import { ATMOSPHERE_GROUP_B } from "./kelir-atmospheres/group-b";
-import { ATMOSPHERE_GROUP_C } from "./kelir-atmospheres/group-c";
+import { ATMOSPHERE_CLAY } from "./kelir-atmospheres/clay";
+import { ATMOSPHERE_SKEUOMORPHIC } from "./kelir-atmospheres/skeuomorphic";
+import { ATMOSPHERE_SURFACES } from "./kelir-atmospheres/surfaces";
 import type { AtmosphereConfig } from "./kelir-atmospheres/types";
 
 export type {
@@ -10,7 +10,7 @@ export type {
 } from "./kelir-atmospheres/types";
 
 export const KELIR_ATMOSPHERES: Record<Theme, AtmosphereConfig> = {
-  ...ATMOSPHERE_GROUP_A,
-  ...ATMOSPHERE_GROUP_B,
-  ...ATMOSPHERE_GROUP_C,
+  ...ATMOSPHERE_SURFACES,
+  ...ATMOSPHERE_CLAY,
+  ...ATMOSPHERE_SKEUOMORPHIC,
 };

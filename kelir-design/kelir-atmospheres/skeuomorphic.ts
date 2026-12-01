@@ -1,6 +1,6 @@
 import { grid } from "./types";
 
-export const ATMOSPHERE_GROUP_C = {
+export const ATMOSPHERE_SKEUOMORPHIC = {
   skeuomorphism: {
     layers: [
       {
