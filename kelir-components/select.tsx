@@ -5,8 +5,8 @@ import Box from "@mui/material/Box";
 import MuiSelect from "@mui/material/Select";
 import { useRef, useState } from "react";
 import type { SelectProps } from "../kelir-kit/kit-forms-select";
-import { css } from "../kelir-kit/kit-create-css";
-import { getControlSurfaceStyle } from "./input";
+
+import { getControlSurfaceStyle } from "./input-styles";
 import { Stack } from "./stack";
 import { Typography } from "./typography";
 import { KelirSelectInput } from "./select-input";
@@ -16,8 +16,6 @@ import {
   getMenuItemStyle,
   getMenuItemSx,
 } from "./select-menu-props";
-
-const textSecondary = css.colors.textSecondary;
 
 export function Select({
   options,
@@ -52,7 +50,7 @@ export function Select({
         style={width ? { width } : undefined}
         renderValue={(v) =>
           v === "" ? (
-            <Box component="span" sx={{ color: textSecondary }}>
+            <Box component="span">
               {placeholder ?? selectedLabel ?? ""}
             </Box>
           ) : (
