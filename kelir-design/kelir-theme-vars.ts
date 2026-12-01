@@ -3,8 +3,8 @@
 // Behavior is unchanged.
 
 import { motionFor } from "../kelir-kit/kit-motion-for";
-import { themeRegistry } from "./kelir-registry";
 import type { Theme } from "../kelir-kit/kit-provider";
+import { themeRegistry } from "./kelir-registry";
 import { FONTS, SCHEMES } from "./kelir-theme-fonts";
 
 export function themeVars(theme: Theme): string {

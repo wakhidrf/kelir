@@ -4,12 +4,12 @@
 
 ## 1. SemVer Rules
 
-| Change                                             | Impact                       |
-| -------------------------------------------------- | ---------------------------- |
-| Bug fix, documentation                             | Patch                        |
-| New component/theme, new optional prop             | Minor                        |
-| Remove/rename prop, change union, change default   | Major                        |
-| Contract change                                    | Major + changelog + reviewer |
+| Change                                           | Impact                       |
+| ------------------------------------------------ | ---------------------------- |
+| Bug fix, documentation                           | Patch                        |
+| New component/theme, new optional prop           | Minor                        |
+| Remove/rename prop, change union, change default | Major                        |
+| Contract change                                  | Major + changelog + reviewer |
 
 ## 2. Policy
 
@@ -41,13 +41,13 @@
 
 ## 5. Prop Migration
 
-| From                     | To                   | Note                      |
-| ------------------------ | -------------------- | ------------------------- |
-| `style`/`sx`/`className` | Kit tokens/props     | Required; guard ERROR     |
-| Raw values (px/colour)   | Semantic unions      | Look in `kit-*.ts`        |
-| `kelir-types`            | `kelir-kit/kit-*.ts` | Direct imports            |
-| Barrel                   | Specific file        | No `index`                |
-| Client theme             | Cookie theme         | New default; no flash     |
+| From                     | To                   | Note                  |
+| ------------------------ | -------------------- | --------------------- |
+| `style`/`sx`/`className` | Kit tokens/props     | Required; guard ERROR |
+| Raw values (px/colour)   | Semantic unions      | Look in `kit-*.ts`    |
+| `kelir-types`            | `kelir-kit/kit-*.ts` | Direct imports        |
+| Barrel                   | Specific file        | No `index`            |
+| Client theme             | Cookie theme         | New default; no flash |
 
 ## 6. Releases
 

@@ -1,17 +1,12 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import * as React from "react";
+import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
-import {
-  CalendarHeader,
-} from "./date-picker-header";
+import { convexShadow, neumorphicBg } from "./date-picker-constants";
 import { DaysView } from "./date-picker-days";
+import { CalendarHeader } from "./date-picker-header";
 import { MonthsView, YearsView } from "./date-picker-months-years";
-import {
-  convexShadow,
-  neumorphicBg,
-} from "./date-picker-constants";
 
 const surfaceBlur = css.motion.blur.backdrop;
 
@@ -30,7 +25,9 @@ export function DatePickerPanel({
   onSetMonthYear,
 }: {
   pickerMode: "days" | "months" | "years";
-  setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
+  setPickerMode: React.Dispatch<
+    React.SetStateAction<"days" | "months" | "years">
+  >;
   year: number;
   month: number;
   value: Date | null;

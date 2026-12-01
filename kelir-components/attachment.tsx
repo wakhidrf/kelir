@@ -1,10 +1,9 @@
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import Box from "@mui/material/Box";
-import type * as React from "react";
-import type { AttachmentProps } from "../kelir-kit/kit-misc-misc";
 import { css } from "../kelir-kit/kit-create-css";
-import { AttachmentStatus, AttachmentProgress } from "./attachment-status";
+import type { AttachmentProps } from "../kelir-kit/kit-misc-misc";
 import { AttachmentFileInfo, AttachmentRemoveButton } from "./attachment-info";
+import { AttachmentProgress, AttachmentStatus } from "./attachment-status";
 
 const convexShadow = css.shadows.convex;
 const concaveShadow = css.shadows.concave;
@@ -21,7 +20,11 @@ export function Attachment({
   onRemove,
 }: AttachmentProps) {
   const nameNode = url ? (
-    <Box component="a" href={url} sx={{ textDecoration: "none", color: "inherit" }}>
+    <Box
+      component="a"
+      href={url}
+      sx={{ textDecoration: "none", color: "inherit" }}
+    >
       {name}
     </Box>
   ) : (
@@ -68,7 +71,8 @@ export function Attachment({
             gap: css.layout.space.sm,
           }}
         >
-          <Box component="span"
+          <Box
+            component="span"
             sx={{
               fontWeight: 600,
               whiteSpace: "nowrap",

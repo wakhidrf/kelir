@@ -1,7 +1,7 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import * as React from "react";
+import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import { MONTHS } from "./date-picker-constants";
 import { getOptionButtonStyle } from "./date-picker-styles";
@@ -15,7 +15,9 @@ export function MonthsView({
   year: number;
   month: number;
   onSetMonthYear: (month: number, year: number) => void;
-  setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
+  setPickerMode: React.Dispatch<
+    React.SetStateAction<"days" | "months" | "years">
+  >;
 }) {
   return (
     <Box
@@ -26,7 +28,8 @@ export function MonthsView({
       }}
     >
       {MONTHS.map((name, index) => (
-        <Box component="button"
+        <Box
+          component="button"
           key={name}
           type="button"
           onClick={() => {
@@ -55,7 +58,9 @@ export function YearsView({
   yearOptions: number[];
   yearsListRef: React.RefObject<HTMLDivElement | null>;
   onSetMonthYear: (month: number, year: number) => void;
-  setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
+  setPickerMode: React.Dispatch<
+    React.SetStateAction<"days" | "months" | "years">
+  >;
 }) {
   return (
     <Box
@@ -69,7 +74,8 @@ export function YearsView({
       }}
     >
       {yearOptions.map((y) => (
-        <Box component="button"
+        <Box
+          component="button"
           key={y}
           type="button"
           data-selected={y === year}

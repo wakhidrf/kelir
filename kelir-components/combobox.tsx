@@ -1,8 +1,8 @@
 import MuiAutocomplete from "@mui/material/Autocomplete";
 import Box from "@mui/material/Box";
 import MuiInputBase from "@mui/material/InputBase";
-import type { ComboboxProps } from "../kelir-kit/kit-forms-select";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ComboboxProps } from "../kelir-kit/kit-forms-select";
 import { getInputStyle, inputRootSx } from "./input-styles";
 import { Label } from "./label";
 

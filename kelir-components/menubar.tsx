@@ -1,11 +1,11 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Box from "@mui/material/Box";
 import * as React from "react";
-import type { MenubarProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
+import type { MenubarProps } from "../kelir-kit/kit-navigation-menu";
 import { MenubarTrigger } from "./menubar-trigger";
 
 const textPrimary = css.colors.textPrimary;

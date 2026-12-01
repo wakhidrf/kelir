@@ -5,8 +5,8 @@
 // The stacks come from kelir-dev/design/<theme>.md. Every theme sets its mono
 // face to JetBrains Mono; only four add a display face on top of it.
 
-import type { FontKey } from "./kelir-theme-font-faces";
 import type { Theme } from "../kelir-kit/kit-provider";
+import type { FontKey } from "./kelir-theme-font-faces";
 
 interface ThemeFonts {
   active: string;

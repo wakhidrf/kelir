@@ -13,15 +13,15 @@
 // vars in ./kelir-theme-vars, base sheet in ./kelir-base-css. Names of the
 // public exports are unchanged.
 
+import type { Theme } from "../kelir-kit/kit-provider";
+import { scrollbarCss } from "../kelir-kit/kit-scrollbar";
 import { baseCss } from "./kelir-base-css";
-import { reducedMotionCss, skipLinkCss } from "./kelir-style-constants";
 import { faceCss } from "./kelir-font-css";
 import { themeRegistry } from "./kelir-registry";
+import { reducedMotionCss, skipLinkCss } from "./kelir-style-constants";
 import { FONT_FACES } from "./kelir-theme-font-faces";
 import { FONTS } from "./kelir-theme-fonts";
-import type { Theme } from "../kelir-kit/kit-provider";
 import { themeSelector, themeVars } from "./kelir-theme-vars";
-import { scrollbarCss } from "../kelir-kit/kit-scrollbar";
 
 export {
   clientThemeScript,

@@ -22,7 +22,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..");
+const ROOT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+);
 
 const CANDIDATES = [".kelirrc", ".kelirrc.json"];
 const SUPPRESSIBLE_LEVELS = new Set(["warn"]);
@@ -49,14 +56,24 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
   try {
     raw = readFileSync(path, "utf8");
   } catch (e) {
-    return { path, warn: new Map(), invalid: [], error: `cannot read ${path}: ${e.message}` };
+    return {
+      path,
+      warn: new Map(),
+      invalid: [],
+      error: `cannot read ${path}: ${e.message}`,
+    };
   }
 
   let json;
   try {
     json = JSON.parse(raw);
   } catch (e) {
-    return { path, warn: new Map(), invalid: [], error: `invalid JSON in ${path}: ${e.message}` };
+    return {
+      path,
+      warn: new Map(),
+      invalid: [],
+      error: `invalid JSON in ${path}: ${e.message}`,
+    };
   }
 
   if (json === null || typeof json !== "object" || Array.isArray(json)) {
@@ -77,7 +94,9 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     }
     for (const [level, rules] of Object.entries(body)) {
       if (!SUPPRESSIBLE_LEVELS.has(level)) {
-        invalid.push(`${gate}.${level}: only "warn" can be suppressed; ERROR rules stay visible`);
+        invalid.push(
+          `${gate}.${level}: only "warn" can be suppressed; ERROR rules stay visible`,
+        );
         continue;
       }
       if (!Array.isArray(rules) || rules.some((r) => typeof r !== "string")) {

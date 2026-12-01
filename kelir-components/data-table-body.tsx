@@ -1,10 +1,10 @@
 "use client";
 
 import MuiTableBody from "@mui/material/TableBody";
-import MuiTableRow from "@mui/material/TableRow";
 import MuiTableCell from "@mui/material/TableCell";
-import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
+import MuiTableRow from "@mui/material/TableRow";
 import { css } from "../kelir-kit/kit-create-css";
+import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;

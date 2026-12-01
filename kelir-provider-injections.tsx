@@ -11,11 +11,7 @@ import {
   fontLinks,
   kelirStyleCss,
 } from "./kelir-design/kelir-styles";
-import type {
-  BrandFontFace,
-  Theme,
-  ThemeMode,
-} from "./kelir-kit/kit-provider";
+import type { BrandFontFace, Theme, ThemeMode } from "./kelir-kit/kit-provider";
 
 export function KelirProviderInjections({
   brandFont,
@@ -33,16 +29,20 @@ export function KelirProviderInjections({
   const brandFace: BrandFontFace | undefined =
     brandFont && typeof brandFont === "object" ? brandFont : undefined;
   const brandFamily =
-    brandFace?.family ?? (typeof brandFont === "string" ? brandFont : undefined);
+    brandFace?.family ??
+    (typeof brandFont === "string" ? brandFont : undefined);
   const brandPreload = brandFace ? brandFontLink(brandFace) : undefined;
+  const clientScriptProps = {
+    dangerouslySetInnerHTML: { __html: clientThemeScript() },
+  };
   return (
     <>
       {/* Client mode only: a blocking inline script that stamps the stored theme
           onto <html> before first paint, so no cookie read (and no flash) is
           needed. Rendered first so it runs before the themed content below. */}
-      {themeMode === "client" ? (
-        <script dangerouslySetInnerHTML={{ __html: clientThemeScript() }} />
-      ) : null}
+      {themeMode === "client"
+        ? React.createElement("script", clientScriptProps)
+        : null}
       {/* Theme token CSS + scrollbar. Injected by Kelir itself so consumers
           don't need any token stylesheet. Selectors match the data-kelir-theme
           attribute, so the saved theme applies before first paint (no flash).

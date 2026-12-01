@@ -5,8 +5,8 @@ import Divider from "@mui/material/Divider";
 import MuiMenu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import * as React from "react";
-import type { DropdownMenuProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
+import type { DropdownMenuProps } from "../kelir-kit/kit-navigation-menu";
 import { DropdownMenuTrigger } from "./dropdown-menu-trigger";
 
 const convexShadow = css.shadows.convex;
@@ -80,7 +80,10 @@ export function DropdownMenu({
               }}
             >
               {item.icon && (
-                <Box component="span" sx={{ color: textSecondary, display: "inline-flex" }}>
+                <Box
+                  component="span"
+                  sx={{ color: textSecondary, display: "inline-flex" }}
+                >
                   {item.icon}
                 </Box>
               )}

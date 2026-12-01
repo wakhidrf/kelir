@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
-import type { QuestionnaireQuestion } from "../kelir-kit/kit-questionnaire";
 import { css } from "../kelir-kit/kit-create-css";
+import type { QuestionnaireQuestion } from "../kelir-kit/kit-questionnaire";
 
 // Questionnaire item heading (internal, P2 split §8): title + required /
 // optional markers + description. Local props, no §5.
@@ -43,10 +43,13 @@ export function QuestionnaireItemHeader({
           {question.title}
         </Box>
         {question.required && !question.skippable && (
-          <Box component="span" sx={{ color: primary, fontSize: "14px" }}>*</Box>
+          <Box component="span" sx={{ color: primary, fontSize: "14px" }}>
+            *
+          </Box>
         )}
         {question.skippable && (
-          <Box component="span"
+          <Box
+            component="span"
             sx={{
               fontSize: "11px",
               fontWeight: 600,

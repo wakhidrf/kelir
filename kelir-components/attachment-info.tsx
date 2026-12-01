@@ -1,11 +1,13 @@
 import CloseIcon from "@mui/icons-material/Close";
 import Box from "@mui/material/Box";
-import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 
 const textSecondary = css.colors.textSecondary;
 
-export function AttachmentFileInfo({ size, type }: {
+export function AttachmentFileInfo({
+  size,
+  type,
+}: {
   size: string | number | undefined;
   type: string | undefined;
 }) {
@@ -23,7 +25,10 @@ export function AttachmentFileInfo({ size, type }: {
   );
 }
 
-export function AttachmentRemoveButton({ name, onRemove }: {
+export function AttachmentRemoveButton({
+  name,
+  onRemove,
+}: {
   name: string;
   onRemove: () => void;
 }) {

@@ -5,10 +5,10 @@ import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
 import { animateFlip } from "../kelir-kit/kit-motion-flip";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 import { useStaggerMotion } from "../kelir-kit/kit-use-motion-stagger";
-import { DataTablePagination } from "./data-table-pagination";
-import { TableHead } from "./data-table-head";
 import { TableBody } from "./data-table-body";
 import { TableContainer } from "./data-table-container";
+import { TableHead } from "./data-table-head";
+import { DataTablePagination } from "./data-table-pagination";
 
 export function DataTable({
   columns,
@@ -42,7 +42,11 @@ export function DataTable({
     <div ref={ref}>
       <TableContainer title={title}>
         <TableHead columns={columns} />
-        <TableBody columns={columns} visibleRows={visibleRows} rowKey={rowKey} />
+        <TableBody
+          columns={columns}
+          visibleRows={visibleRows}
+          rowKey={rowKey}
+        />
       </TableContainer>
       {paginated && data.length > rowsPerPage && (
         <DataTablePagination

@@ -1,12 +1,12 @@
 "use client";
 
-import MuiSnackbar from "@mui/material/Snackbar";
 import Box from "@mui/material/Box";
+import MuiSnackbar from "@mui/material/Snackbar";
 import SnackbarContent from "@mui/material/SnackbarContent";
 import * as React from "react";
-import type { ToastProps } from "../kelir-kit/kit-feedback";
 import { css } from "../kelir-kit/kit-create-css";
- import { statusColors } from "../kelir-kit/kit-variant-values";
+import type { ToastProps } from "../kelir-kit/kit-feedback";
+import { statusColors } from "../kelir-kit/kit-variant-values";
 
 // INTERNAL kit: Toaster stacks Toasts inside its own container.
 // This context makes the MUI Snackbar root static so each Toast follows the
@@ -83,9 +83,7 @@ export function Toast({
           backdropFilter: surfaceBlur,
           WebkitBackdropFilter: surfaceBlur,
           fontFamily: "inherit",
-          ...(tone
-            ? { borderLeft: `4px solid ${toneAccents[tone]}` }
-            : null),
+          ...(tone ? { borderLeft: `4px solid ${toneAccents[tone]}` } : null),
         }}
       />
     </MuiSnackbar>

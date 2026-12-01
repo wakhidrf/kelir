@@ -26,7 +26,7 @@
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BOLD, RESET, printTable } from "./kelir-report.mjs";
+import { BOLD, printTable, RESET } from "./kelir-report.mjs";
 import { TOOLS_VERSION } from "./kelir-version.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -41,27 +41,80 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 //
 // Lives at <project>/src/views/kelir/kelir-integration/scripts.
 const GATES = [
-  { id: "kelir-plant", file: "ui/kelir-plant.mjs", checks: "installation", profiles: ["ui", "all"] },
-  { id: "kelir-guard", file: "ui/kelir-guard.mjs", checks: "patent contract", profiles: ["ui", "all"] },
-  { id: "kelir-hunt", file: "ui/kelir-hunt.mjs", checks: "adoption outside the kit", profiles: ["ui", "all"] },
-  { id: "kelir-slop", file: "ui/kelir-slop.mjs", checks: "anti-slop rules", profiles: ["ui", "all"] },
-  { id: "kelir-alias", file: "tooling/kelir-alias.mjs", checks: "absolute imports", profiles: ["extra", "all"] },
-  { id: "kelir-bury", file: "tooling/kelir-bury.mjs", checks: "dead exports and files", profiles: ["extra", "all"] },
-  { id: "kelir-split", file: "tooling/kelir-split.mjs", checks: "file length", profiles: ["extra", "all"] },
-  { id: "kelir-barrel", file: "tooling/kelir-barrel.mjs", checks: "barrel files", profiles: ["extra", "all"] },
-  { id: "kelir-swr", file: "tooling/kelir-swr.mjs", checks: "SWR misuse", profiles: ["extra", "all"] },
-  { id: "kelir-perf", file: "tooling/kelir-perf.mjs", checks: "Next.js performance", profiles: ["extra", "all"] },
+  {
+    id: "kelir-plant",
+    file: "ui/kelir-plant.mjs",
+    checks: "installation",
+    profiles: ["ui", "all"],
+  },
+  {
+    id: "kelir-guard",
+    file: "ui/kelir-guard.mjs",
+    checks: "patent contract",
+    profiles: ["ui", "all"],
+  },
+  {
+    id: "kelir-hunt",
+    file: "ui/kelir-hunt.mjs",
+    checks: "adoption outside the kit",
+    profiles: ["ui", "all"],
+  },
+  {
+    id: "kelir-slop",
+    file: "ui/kelir-slop.mjs",
+    checks: "anti-slop rules",
+    profiles: ["ui", "all"],
+  },
+  {
+    id: "kelir-alias",
+    file: "tooling/kelir-alias.mjs",
+    checks: "absolute imports",
+    profiles: ["extra", "all"],
+  },
+  {
+    id: "kelir-bury",
+    file: "tooling/kelir-bury.mjs",
+    checks: "dead exports and files",
+    profiles: ["extra", "all"],
+  },
+  {
+    id: "kelir-split",
+    file: "tooling/kelir-split.mjs",
+    checks: "file length",
+    profiles: ["extra", "all"],
+  },
+  {
+    id: "kelir-barrel",
+    file: "tooling/kelir-barrel.mjs",
+    checks: "barrel files",
+    profiles: ["extra", "all"],
+  },
+  {
+    id: "kelir-swr",
+    file: "tooling/kelir-swr.mjs",
+    checks: "SWR misuse",
+    profiles: ["extra", "all"],
+  },
+  {
+    id: "kelir-perf",
+    file: "tooling/kelir-perf.mjs",
+    checks: "Next.js performance",
+    profiles: ["extra", "all"],
+  },
 ];
 
 const PROFILES = ["ui", "extra", "all"];
 
 const argv = process.argv.slice(2);
-const profileArg = argv.find((a) => a.startsWith("--profile="))?.slice("--profile=".length);
+const profileArg = argv
+  .find((a) => a.startsWith("--profile="))
+  ?.slice("--profile=".length);
 const only = argv
   .filter((a) => a.startsWith("--only="))
   .map((a) => a.slice("--only=".length));
 const forward = argv.filter(
-  (a) => !a.startsWith("--only=") && !a.startsWith("--profile=") && a !== "--list",
+  (a) =>
+    !a.startsWith("--only=") && !a.startsWith("--profile=") && a !== "--list",
 );
 if (!forward.includes("--strict")) forward.push("--strict");
 
@@ -79,7 +132,11 @@ if (argv.includes("--list")) {
       { key: "profiles", label: "PROFILES" },
       { key: "checks", label: "CHECKS" },
     ],
-    GATES.map((g) => ({ id: g.id, profiles: g.profiles.join(", "), checks: g.checks })),
+    GATES.map((g) => ({
+      id: g.id,
+      profiles: g.profiles.join(", "),
+      checks: g.checks,
+    })),
     "(no gates)",
   );
   process.exit(0);
@@ -94,10 +151,11 @@ for (const id of only) {
 }
 
 const inProfile = GATES.filter((g) => g.profiles.includes(profile));
-const selected = only.length > 0 ? GATES.filter((g) => only.includes(g.id)) : inProfile;
+const selected =
+  only.length > 0 ? GATES.filter((g) => only.includes(g.id)) : inProfile;
 const results = [];
 
-console.log(BOLD + `kelir-all v${TOOLS_VERSION}` + RESET);
+console.log(`${BOLD}kelir-all v${TOOLS_VERSION}${RESET}`);
 console.log(
   `Profile: ${profile} (${selected.length} gate(s))` +
     (forward.length > 0 ? ` with ${forward.join(" ")}` : "") +
@@ -109,13 +167,17 @@ for (const gate of selected) {
   const run = spawnSync(process.execPath, [join(HERE, gate.file), ...forward], {
     stdio: "inherit",
   });
-  results.push({ gate: gate.id, status: run.status === 0 ? "OK" : "FAIL", exit: run.status });
+  results.push({
+    gate: gate.id,
+    status: run.status === 0 ? "OK" : "FAIL",
+    exit: run.status,
+  });
 }
 
 const failed = results.filter((r) => r.status !== "OK");
 
 console.log("");
-console.log(BOLD + "SUMMARY" + RESET);
+console.log(`${BOLD}SUMMARY${RESET}`);
 printTable(
   [
     { key: "gate", label: "GATE" },
@@ -131,6 +193,8 @@ printTable(
 
 if (failed.length > 0) {
   console.log("");
-  console.log(`${failed.length} gate(s) failed: ${failed.map((r) => r.gate).join(", ")}`);
+  console.log(
+    `${failed.length} gate(s) failed: ${failed.map((r) => r.gate).join(", ")}`,
+  );
   process.exit(1);
 }

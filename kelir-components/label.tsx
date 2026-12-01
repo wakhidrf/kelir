@@ -1,6 +1,6 @@
 import MuiInputLabel from "@mui/material/InputLabel";
-import type { LabelProps } from "../kelir-kit/kit-forms-input";
 import { css } from "../kelir-kit/kit-create-css";
+import type { LabelProps } from "../kelir-kit/kit-forms-input";
 
 export function Label({
   children,

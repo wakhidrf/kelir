@@ -4,7 +4,6 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { useEffect, useState } from "react";
 import type { SidebarProps } from "../kelir-kit/kit-navigation-chrome";
 import { usePresence } from "../kelir-kit/kit-use-presence";
-import { SidebarBody } from "./sidebar-body";
 import { SidebarDocked } from "./sidebar-docked";
 import { SidebarOverlay } from "./sidebar-overlay";
 
@@ -32,11 +31,7 @@ export function Sidebar({
     setMounted(true);
   }, []);
   const resolved =
-    mode === "auto"
-      ? !mounted || isDesktop
-        ? "docked"
-        : "overlay"
-      : mode;
+    mode === "auto" ? (!mounted || isDesktop ? "docked" : "overlay") : mode;
 
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);
   const overlayOpen = open ?? uncontrolled;

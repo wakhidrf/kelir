@@ -1,6 +1,6 @@
 import MuiAvatar from "@mui/material/Avatar";
-import type { AvatarProps } from "../kelir-kit/kit-data-display-content";
 import { css } from "../kelir-kit/kit-create-css";
+import type { AvatarProps } from "../kelir-kit/kit-data-display-content";
 
 const AVATAR_PX = {
   xs: 24,

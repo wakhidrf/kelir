@@ -1,6 +1,6 @@
 import type * as React from "react";
-import type { TypographyProps } from "../kelir-kit/kit-typography-props";
 import { css } from "../kelir-kit/kit-create-css";
+import type { TypographyProps } from "../kelir-kit/kit-typography-props";
 
 type Variant = NonNullable<TypographyProps["variant"]>;
 

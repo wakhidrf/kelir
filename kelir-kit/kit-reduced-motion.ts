@@ -15,7 +15,10 @@ function matches(query: string): boolean {
 }
 
 function subscribeTo(query: string, listener: () => void): () => void {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
     return () => {};
   }
   const media = window.matchMedia(query);

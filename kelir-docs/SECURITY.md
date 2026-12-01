@@ -4,10 +4,10 @@
 
 ## 1. Supported Versions
 
-| Version               | Status      |
-| --------------------- | ----------- |
-| `main` (latest)       | Supported   |
-| Previous releases     | Best effort |
+| Version           | Status      |
+| ----------------- | ----------- |
+| `main` (latest)   | Supported   |
+| Previous releases | Best effort |
 
 ## 2. Reporting a Vulnerability
 

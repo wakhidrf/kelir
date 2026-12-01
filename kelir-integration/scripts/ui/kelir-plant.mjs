@@ -4,7 +4,15 @@ import { fileURLToPath } from "node:url";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..", "..");
+const ROOT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+);
 const SRC = join(ROOT, "src");
 const APP = join(SRC, "app");
 const KELIR = join(SRC, "views", "kelir");
@@ -43,7 +51,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-const rel = (path) => relative(ROOT, path).replace(/\\/g, "/");
+const _rel = (path) => relative(ROOT, path).replace(/\\/g, "/");
 const files = walk(SRC).filter((path) => !path.startsWith(KELIR));
 const appFiles = files.filter((path) => path.startsWith(APP));
 const kitFiles = walk(KELIR);
@@ -53,52 +61,119 @@ const some = (list, pattern) => list.some((path) => pattern.test(source(path)));
 const read = (path) => (existsSync(path) ? source(path) : "");
 
 if (!existsSync(KELIR)) {
-  add("ERROR", "src/views/kelir", "kit-missing", "Kelir is not installed at src/views/kelir.", "Install the kit submodule at src/views/kelir.");
+  add(
+    "ERROR",
+    "src/views/kelir",
+    "kit-missing",
+    "Kelir is not installed at src/views/kelir.",
+    "Install the kit submodule at src/views/kelir.",
+  );
 }
 
 const provider = some(files, /<KelirProvider\b/);
 if (!provider) {
-  add("ERROR", "src/app", "provider-missing", "KelirProvider is not mounted.", "Wrap the app in KelirProvider from @/views/kelir/kelir-provider.");
+  add(
+    "ERROR",
+    "src/app",
+    "provider-missing",
+    "KelirProvider is not mounted.",
+    "Wrap the app in KelirProvider from @/views/kelir/kelir-provider.",
+  );
 }
 
-const themed = some(files, /data-kelir-theme|clientThemeScript|themeMode\s*=\s*["']client["']/);
+const themed = some(
+  files,
+  /data-kelir-theme|clientThemeScript|themeMode\s*=\s*["']client["']/,
+);
 if (!themed) {
-  add("ERROR", "src/app", "theme-attr-missing", "No server theme attribute or client theme mode was found.", "Render data-kelir-theme on <html> or set themeMode=\"client\".");
+  add(
+    "ERROR",
+    "src/app",
+    "theme-attr-missing",
+    "No server theme attribute or client theme mode was found.",
+    'Render data-kelir-theme on <html> or set themeMode="client".',
+  );
 }
 
 const atmosphere = some(files, /<ThemeAtmosphere\b/);
 if (!atmosphere) {
-  add("ERROR", "src/app", "atmosphere-missing", "ThemeAtmosphere is not mounted; the latest themed canvas is absent.", "Render <ThemeAtmosphere /> inside KelirProvider.");
+  add(
+    "ERROR",
+    "src/app",
+    "atmosphere-missing",
+    "ThemeAtmosphere is not mounted; the latest themed canvas is absent.",
+    "Render <ThemeAtmosphere /> inside KelirProvider.",
+  );
 }
 
 const motion = some(files, /<ThemeMotion\b/);
 if (!motion) {
-  add("ERROR", "src/app", "motion-missing", "ThemeMotion is not mounted; theme motion delegation is absent.", "Render <ThemeMotion /> inside KelirProvider.");
+  add(
+    "ERROR",
+    "src/app",
+    "motion-missing",
+    "ThemeMotion is not mounted; theme motion delegation is absent.",
+    "Render <ThemeMotion /> inside KelirProvider.",
+  );
 }
 
 const switcher = some(files, /<KelirSwitcher\b/);
 if (!switcher) {
-  add("WARN", "src/app", "switcher-missing", "Single-theme mode: no KelirSwitcher was found.", "Render <KelirSwitcher /> in the app header for multi-theme switching.");
+  add(
+    "WARN",
+    "src/app",
+    "switcher-missing",
+    "Single-theme mode: no KelirSwitcher was found.",
+    "Render <KelirSwitcher /> in the app header for multi-theme switching.",
+  );
 }
 
 const brand = some(files, /brandFont|brandColors/);
 if (!brand) {
-  add("WARN", "src/app", "brand-missing", "No brandFont or brandColors was provided.", "Pass brandFont and brandColors to KelirProvider.");
+  add(
+    "WARN",
+    "src/app",
+    "brand-missing",
+    "No brandFont or brandColors was provided.",
+    "Pass brandFont and brandColors to KelirProvider.",
+  );
 }
 
 const pageFrame = some(files, /<PageFrame\b/);
 if (!pageFrame) {
-  add("WARN", "src/app", "page-frame-missing", "PageFrame is not used; the page shell is not the latest kit layout.", "Render pages with PageFrame from @/views/kelir/kelir-components/page-frame.");
+  add(
+    "WARN",
+    "src/app",
+    "page-frame-missing",
+    "PageFrame is not used; the page shell is not the latest kit layout.",
+    "Render pages with PageFrame from @/views/kelir/kelir-components/page-frame.",
+  );
 }
 
-const componentImports = files.filter((path) => /from\s+["']@\/views\/kelir\/kelir-components\//.test(source(path)));
+const componentImports = files.filter((path) =>
+  /from\s+["']@\/views\/kelir\/kelir-components\//.test(source(path)),
+);
 if (componentImports.length === 0) {
-  add("WARN", "src", "adoption-missing", "No consumer file imports a Kelir component.", "Use kit components instead of raw HTML/MUI.");
+  add(
+    "WARN",
+    "src",
+    "adoption-missing",
+    "No consumer file imports a Kelir component.",
+    "Use kit components instead of raw HTML/MUI.",
+  );
 }
 
-const providerCount = files.filter((path) => /<KelirProvider\b/.test(source(path))).length;
+const providerCount = files.filter((path) =>
+  /<KelirProvider\b/.test(source(path)),
+).length;
 if (providerCount > 1) {
-  add("WARN", "src/app", "provider-duplicate", `${providerCount} KelirProvider mounts were found.`, "Keep a single provider at the app root.");
+  add(
+    "WARN",
+    "src/app",
+    "provider-duplicate",
+    `${providerCount} KelirProvider mounts were found.`,
+    "Keep a single provider at the app root.",
+  );
 }
 
 const atmosphereBeforeProvider = appFiles.some((path) => {
@@ -108,17 +183,37 @@ const atmosphereBeforeProvider = appFiles.some((path) => {
   return providerAt >= 0 && atmosphereAt >= 0 && atmosphereAt < providerAt;
 });
 if (atmosphereBeforeProvider) {
-  add("WARN", "src/app", "atmosphere-order", "ThemeAtmosphere appears before KelirProvider.", "Move ThemeAtmosphere inside KelirProvider.");
+  add(
+    "WARN",
+    "src/app",
+    "atmosphere-order",
+    "ThemeAtmosphere appears before KelirProvider.",
+    "Move ThemeAtmosphere inside KelirProvider.",
+  );
 }
 
 const themeDir = join(DESIGN, "themes");
 const themeFiles = existsSync(themeDir)
-  ? readdirSync(themeDir).filter((name) => name.endsWith(".ts") && !name.includes("-scale"))
+  ? readdirSync(themeDir).filter(
+      (name) => name.endsWith(".ts") && !name.includes("-scale"),
+    )
   : [];
 if (themeFiles.length === 0) {
-  add("ERROR", "kelir-design/themes", "material-missing", "No theme material files were found.", "Install the 13 theme token files under kelir-design/themes.");
+  add(
+    "ERROR",
+    "kelir-design/themes",
+    "material-missing",
+    "No theme material files were found.",
+    "Install the 13 theme token files under kelir-design/themes.",
+  );
 } else if (themeFiles.length < THEMES.length) {
-  add("WARN", "kelir-design/themes", "material-partial", `Only ${themeFiles.length}/${THEMES.length} theme material files were found.`, "Install the complete theme set.");
+  add(
+    "WARN",
+    "kelir-design/themes",
+    "material-partial",
+    `Only ${themeFiles.length}/${THEMES.length} theme material files were found.`,
+    "Install the complete theme set.",
+  );
 }
 
 // kelir-allow: JSON.parse is a language construct, not copy
@@ -127,11 +222,25 @@ const packageJson = existsSync(join(ROOT, "package.json"))
   : {};
 const deps = { ...packageJson.dependencies, ...packageJson.devDependencies };
 if (!deps.animejs) {
-  add("ERROR", "package.json", "anime-missing", "animejs is not declared as a dependency.", "Install animejs@4.x.");
+  add(
+    "ERROR",
+    "package.json",
+    "anime-missing",
+    "animejs is not declared as a dependency.",
+    "Install animejs@4.x.",
+  );
 }
-const animeImports = kitFiles.filter((path) => /from\s+["']animejs["']/.test(source(path)));
+const animeImports = kitFiles.filter((path) =>
+  /from\s+["']animejs["']/.test(source(path)),
+);
 if (animeImports.length === 0) {
-  add("ERROR", "kelir-kit", "anime-unused", "No kit module imports animejs.", "Use animejs for component and theme motion.");
+  add(
+    "ERROR",
+    "kelir-kit",
+    "anime-unused",
+    "No kit module imports animejs.",
+    "Use animejs for component and theme motion.",
+  );
 }
 
 const atmosphereText = read(join(DESIGN, "kelir-atmospheres.ts"));
@@ -147,14 +256,28 @@ const missingUnique = THEMES.filter(
     !profileText.includes(`"${theme}":`),
 );
 if (missingUnique.length > 0) {
-  add("ERROR", "kelir-design", "unique-theme-missing", `No atmosphere/signature/motion profile for: ${missingUnique.join(", ")}.`, "Add a unique atmosphere, signature, and motion profile for every theme.");
+  add(
+    "ERROR",
+    "kelir-design",
+    "unique-theme-missing",
+    `No atmosphere/signature/motion profile for: ${missingUnique.join(", ")}.`,
+    "Add a unique atmosphere, signature, and motion profile for every theme.",
+  );
 }
 
 const motionHooks = componentFiles.filter((path) =>
-  /use(?:Kelir|Feedback|Focus|Stagger)Motion|usePresence|animateFlip/.test(source(path)),
+  /use(?:Kelir|Feedback|Focus|Stagger)Motion|usePresence|animateFlip/.test(
+    source(path),
+  ),
 );
 if (motionHooks.length === 0) {
-  add("WARN", "kelir-components", "component-motion-missing", "No component uses the anime.js motion hooks.", "Apply useFeedbackMotion/useKelirMotion/useStaggerMotion to interactive components.");
+  add(
+    "WARN",
+    "kelir-components",
+    "component-motion-missing",
+    "No component uses the anime.js motion hooks.",
+    "Apply useFeedbackMotion/useKelirMotion/useStaggerMotion to interactive components.",
+  );
 }
 
 const counts = {

@@ -1,5 +1,6 @@
 import { createCss } from "../../kelir-kit/kit-create-css";
 import { rounded, typography } from "./editorial-contemporaneo-scale";
+
 export { rounded, typography };
 // Contemporary Editorial: artistic editorial / magazine design. DESIGN.md
 // front matter (primary white, secondary black, tertiary wine-red, neutral

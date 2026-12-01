@@ -1,11 +1,13 @@
 import MuiTypography from "@mui/material/Typography";
-import type * as React from "react";
 import type { TypographyProps } from "../kelir-kit/kit-typography-props";
-import { css } from "../kelir-kit/kit-create-css";
-import { mappedVariant, defaultElement } from "./typography-variants";
-import { MOBILE_QUERY, MD_QUERY, BRAND_FONT, styleFor, segmentStyle } from "./typography-utils";
-
-type Variant = NonNullable<TypographyProps["variant"]>;
+import {
+  BRAND_FONT,
+  MD_QUERY,
+  MOBILE_QUERY,
+  segmentStyle,
+  styleFor,
+} from "./typography-utils";
+import { defaultElement, mappedVariant } from "./typography-variants";
 
 export function Typography({
   children,
@@ -66,16 +68,17 @@ export function Typography({
       }}
     >
       {segments
-        ? segments.map((seg, index) =>
-            seg.break ? (
-              // biome-ignore lint/suspicious/noArrayIndexKey: segmen statis.
-              <br key={index} />
-            ) : (
-              <span key={index} style={segmentStyle(seg)}>
-                {seg.text}
-              </span>
-            ),
-          )
+        ? segments
+            .map((seg, index) => ({ id: `seg-${index}`, seg }))
+            .map((entry) =>
+              entry.seg.break ? (
+                <br key={entry.id} />
+              ) : (
+                <span key={entry.id} style={segmentStyle(entry.seg)}>
+                  {entry.seg.text}
+                </span>
+              ),
+            )
         : children}
     </MuiTypography>
   );

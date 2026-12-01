@@ -16,7 +16,10 @@ export const statusSx = {
   flexShrink: 0,
 };
 
-export function AttachmentStatus({ status, progress }: {
+export function AttachmentStatus({
+  status,
+  progress,
+}: {
   status: "idle" | "uploading" | "success" | "error";
   progress: number;
 }) {

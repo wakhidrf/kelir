@@ -1,6 +1,6 @@
 import MuiCircularProgress from "@mui/material/CircularProgress";
-import type { SpinnerProps } from "../kelir-kit/kit-feedback";
 import { css } from "../kelir-kit/kit-create-css";
+import type { SpinnerProps } from "../kelir-kit/kit-feedback";
 
 // Kit-owned sizes (closed px values, not free consumer numbers).
 const sizes = {

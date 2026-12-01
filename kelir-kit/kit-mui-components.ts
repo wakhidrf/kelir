@@ -31,8 +31,7 @@ export const kelirMuiComponents: Components<Theme> = {
         borderRadius: "var(--radius-sm)",
         backgroundColor: "var(--color-surface)",
         boxShadow: "var(--shadow-card)",
-        border:
-          "1px solid var(--color-border-light, rgba(255, 255, 255, 0.4))",
+        border: "1px solid var(--color-border-light, rgba(255, 255, 255, 0.4))",
       },
     },
   },

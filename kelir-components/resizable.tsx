@@ -2,8 +2,8 @@
 
 import Box from "@mui/material/Box";
 import * as React from "react";
-import type { ResizableProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ResizableProps } from "../kelir-kit/kit-data-display-data";
 import { useResizableDrag } from "./resizable-drag";
 import { usePanelKey } from "./resizable-panel-key";
 

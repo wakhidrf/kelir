@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import Box from "@mui/material/Box";
+import * as React from "react";
 import type { BubbleProps } from "../kelir-kit/kit-data-display-text";
 import { BubbleReactions } from "./bubble-reactions";
 import { getBubbleStyle } from "./bubble-style";

@@ -1,8 +1,8 @@
 import Box from "@mui/material/Box";
 import MuiDialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
-import type { LoadingOverlayProps } from "../kelir-kit/kit-misc-overlay";
 import { css } from "../kelir-kit/kit-create-css";
+import type { LoadingOverlayProps } from "../kelir-kit/kit-misc-overlay";
 
 // LoadingOverlay sealed (No 77): MUI-based fullscreen loading overlay
 // (portal + focus-trap + aria-modal for free, Dialog precedent). Not a

@@ -144,7 +144,8 @@ function isPureReExport(src) {
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     const stat = statSync(full);
     if (stat.isDirectory()) walk(full, out);
@@ -192,15 +193,22 @@ printReport({
       level: "ALLOW",
       location: rel(f.file),
       rule: f.rule,
-      message: f.rule === "barrel-file" ? "index.* barrel by name" : "pure re-export barrel",
+      message:
+        f.rule === "barrel-file"
+          ? "index.* barrel by name"
+          : "pure re-export barrel",
       suggestion: f.reason,
     })),
     ...errors.map((f) => ({
       level: "ERROR",
       location: rel(f.file),
       rule: f.rule,
-      message: f.rule === "barrel-file" ? "index.* barrel by name" : "pure re-export barrel",
-      suggestion: "delete it and import directly from the specific file (no barrel)",
+      message:
+        f.rule === "barrel-file"
+          ? "index.* barrel by name"
+          : "pure re-export barrel",
+      suggestion:
+        "delete it and import directly from the specific file (no barrel)",
     })),
   ],
   emptyText: "(no barrel files)",

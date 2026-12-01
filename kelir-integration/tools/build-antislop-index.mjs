@@ -14,7 +14,7 @@
 //
 //   node kelir-integration/tools/build-antislop-index.mjs          # write index.json
 //   node kelir-integration/tools/build-antislop-index.mjs --check  # fail if stale
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -111,11 +111,13 @@ function valueOfEntry(line) {
   return (m ? m[1] : "").replace(/\*\*/g, "").trim();
 }
 
-const ruleRefs = (text) =>
-  [...new Set(text.match(/R-\d{2}/g) ?? [])].sort();
+const ruleRefs = (text) => [...new Set(text.match(/R-\d{2}/g) ?? [])].sort();
 
 function parseCore(name) {
-  const text = readFileSync(join(mirrorDir, "skills", name, "SKILL.md"), "utf8");
+  const text = readFileSync(
+    join(mirrorDir, "skills", name, "SKILL.md"),
+    "utf8",
+  );
   const { lines, fenced, headings } = scan(text);
   const sp = spans(headings, lines.length);
 
@@ -124,7 +126,7 @@ function parseCore(name) {
   const deliveryGate = [];
   const warningSigns = [];
   let group = null;
-  let gate = "unknown";
+  let _gate = "unknown";
   let inPart1 = false;
   let inGate = false;
 
@@ -132,21 +134,29 @@ function parseCore(name) {
     if (h.level === 2) {
       inPart1 = /^Part 1:/.test(h.title);
       inGate = /^Delivery Gate/.test(h.title);
-      if (inGate) gate = "unknown";
+      if (inGate) _gate = "unknown";
       continue;
     }
     const gm = h.title.match(/^Group \d+:\s*([^(]+?)\s*(?:\(|$)/);
     if (h.level === 3 && gm) {
       group = gm[1].trim();
-      gate = GATES[group]?.gate ?? "unknown";
+      _gate = GATES[group]?.gate ?? "unknown";
       continue;
     }
     if (inPart1 && h.level === 3) {
-      warningSigns.push({ id: `W-${slug(h.title)}`, title: h.title, line: h.line });
+      warningSigns.push({
+        id: `W-${slug(h.title)}`,
+        title: h.title,
+        line: h.line,
+      });
       continue;
     }
     if (inGate && h.level === 3) {
-      deliveryGate.push({ id: `G-${deliveryGate.length + 1}`, title: h.title, line: h.line });
+      deliveryGate.push({
+        id: `G-${deliveryGate.length + 1}`,
+        title: h.title,
+        line: h.line,
+      });
       continue;
     }
     const cm = h.title.match(/^(C-\d)\s*[-\u2014\u2013]\s*(.+)$/);
@@ -161,7 +171,10 @@ function parseCore(name) {
         .filter((_, k) => !fenced[h.line + k])
         .join("\n");
       const req = (body.match(/\*\*(FORBIDDEN|REQUIRED)\*\*/) ?? [])[1] ?? null;
-      const { gate: g, severity } = GATES[group] ?? { gate: "unknown", severity: "medium" };
+      const { gate: g, severity } = GATES[group] ?? {
+        gate: "unknown",
+        severity: "medium",
+      };
       rules.push({
         id: rm[1],
         title: rm[2].trim(),
@@ -171,7 +184,6 @@ function parseCore(name) {
         refs: ruleRefs(body),
         line: h.line,
       });
-      continue;
     }
   }
 
@@ -179,7 +191,10 @@ function parseCore(name) {
 }
 
 function parseSubSkill(name) {
-  const text = readFileSync(join(mirrorDir, "skills", name, "SKILL.md"), "utf8");
+  const text = readFileSync(
+    join(mirrorDir, "skills", name, "SKILL.md"),
+    "utf8",
+  );
   const { lines, fenced, headings } = scan(text);
   const sp = spans(headings, lines.length);
 
@@ -187,7 +202,11 @@ function parseSubSkill(name) {
   let section = null;
   for (const h of sp) {
     if (h.level === 2) {
-      if (/^(How to use|What NOT to flag|Signs of human|Voice calibration)/.test(h.title)) {
+      if (
+        /^(How to use|What NOT to flag|Signs of human|Voice calibration)/.test(
+          h.title,
+        )
+      ) {
         section = null;
         continue;
       }
@@ -223,24 +242,39 @@ function parseSubSkill(name) {
 }
 
 function build() {
-  const lock = JSON.parse(readFileSync(join(mirrorDir, "upstream.lock.json"), "utf8"));
-  const version = readFileSync(join(mirrorDir, "skills", "antislop", "VERSION"), "utf8").trim();
+  const lock = JSON.parse(
+    readFileSync(join(mirrorDir, "upstream.lock.json"), "utf8"),
+  );
+  const version = readFileSync(
+    join(mirrorDir, "skills", "antislop", "VERSION"),
+    "utf8",
+  ).trim();
 
-  const present = readdirSync(join(mirrorDir, "skills"), { withFileTypes: true })
+  const present = readdirSync(join(mirrorDir, "skills"), {
+    withFileTypes: true,
+  })
     .filter((e) => e.isDirectory())
     .map((e) => e.name);
   const missing = [CORE, ...SUB_SKILLS].filter((n) => !present.includes(n));
-  if (missing.length) die(`skill mirror is incomplete: ${missing.join(", ")} missing.`);
+  if (missing.length)
+    die(`skill mirror is incomplete: ${missing.join(", ")} missing.`);
   if (present.length !== 1 + SUB_SKILLS.length) {
-    die(`unexpected skill count: ${present.length} (please review before trusting the index).`);
+    die(
+      `unexpected skill count: ${present.length} (please review before trusting the index).`,
+    );
   }
 
   const core = parseCore(CORE);
   if (core.rules.length !== 40) {
-    die(`core has ${core.rules.length} rules, expected 40 (SKILL.md shape changed).`);
+    die(
+      `core has ${core.rules.length} rules, expected 40 (SKILL.md shape changed).`,
+    );
   }
   const ids = core.rules.map((r) => r.id).sort();
-  const expect = Array.from({ length: 40 }, (_, i) => `R-${String(i + 1).padStart(2, "0")}`);
+  const expect = Array.from(
+    { length: 40 },
+    (_, i) => `R-${String(i + 1).padStart(2, "0")}`,
+  );
   if (ids.join(",") !== expect.join(",")) {
     die("core rule ids are no longer R-01..R-38 without gaps/duplicates.");
   }
@@ -287,15 +321,21 @@ if (args.includes("--check")) {
     die("index.json does not exist yet; run without --check to create it.");
   }
   if (current !== json) {
-    die("index.json is stale/differs from the source; run `node kelir-integration/tools/build-antislop-index.mjs`.");
+    die(
+      "index.json is stale/differs from the source; run `node kelir-integration/tools/build-antislop-index.mjs`.",
+    );
   }
   const n = JSON.parse(current);
   const patterns = n.skills.reduce((a, s) => a + s.patternCount, 0);
-  console.log(`build-antislop-index: OK - v${n.version}, ${n.core.rules.length} core rules + ${patterns} patterns (match).`);
+  console.log(
+    `build-antislop-index: OK - v${n.version}, ${n.core.rules.length} core rules + ${patterns} patterns (match).`,
+  );
 } else if (args.length === 0) {
   writeFileSync(indexPath, json);
   const patterns = build().skills.reduce((a, s) => a + s.patternCount, 0);
-  console.log(`build-antislop-index: OK - wrote antislop/index.json (40 core rules + ${patterns} patterns).`);
+  console.log(
+    `build-antislop-index: OK - wrote antislop/index.json (40 core rules + ${patterns} patterns).`,
+  );
 } else {
   die(`unknown argument: ${args.join(" ")} (use --check or no argument).`);
 }

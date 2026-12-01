@@ -1,9 +1,8 @@
 "use client";
 
 import MuiInputBase from "@mui/material/InputBase";
-import type * as React from "react";
 import type { InputProps } from "../kelir-kit/kit-forms-input";
-import { useFocusMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useFocusMotion } from "../kelir-kit/kit-use-focus-motion";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 import { getInputStyle, inputRootSx } from "./input-styles";
 

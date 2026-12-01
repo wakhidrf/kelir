@@ -1,7 +1,7 @@
 "use client";
 
-import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
+import type { KitSize } from "../kelir-kit/kit-size";
 import { getControlMetrics } from "./input-styles";
 
 // Right gutter reserved for the dropdown icon. Block/inline padding come from
@@ -9,7 +9,8 @@ import { getControlMetrics } from "./input-styles";
 const iconGutter = (small: boolean) => (small ? "32px" : "36px");
 
 export function getSelectSx(size: KitSize) {
-  const { small, paddingBlock, paddingInline, fontSize } = getControlMetrics(size);
+  const { small, paddingBlock, paddingInline, fontSize } =
+    getControlMetrics(size);
   return {
     "& .MuiSelect-select": {
       padding: `${paddingBlock} ${iconGutter(small)} ${paddingBlock} ${paddingInline}`,

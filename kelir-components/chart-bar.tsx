@@ -5,7 +5,12 @@ import { getValue } from "./chart-utils";
 const convexShadow = css.shadows.convex;
 const seriesColors = [css.colors.primary, css.colors.secondary];
 
-export function BarChart({ rows, seriesKeys, labels, maxValue }: {
+export function BarChart({
+  rows,
+  seriesKeys,
+  labels,
+  maxValue,
+}: {
   rows: Record<string, unknown>[];
   seriesKeys: string[];
   labels: string[];

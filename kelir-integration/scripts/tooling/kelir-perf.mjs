@@ -69,7 +69,8 @@ function walk(dir, out = []) {
     return out;
   }
   for (const name of entries) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     if (IGNORE.some((s) => rel(full).includes(s) || name === s)) continue;
     const stat = statSync(full);
@@ -134,8 +135,9 @@ function readTag(text, lt) {
 function tagsNamed(text, name) {
   const out = [];
   const re = new RegExp(`<${name}\\b`, "g");
-  let m;
-  while ((m = re.exec(text))) {
+  for (;;) {
+    const m = re.exec(text);
+    if (!m) break;
     const tag = readTag(text, m.index);
     out.push({ index: m.index, attrs: tag.attrs });
   }
@@ -170,9 +172,11 @@ const layoutCandidates = [
 for (const candidate of layoutCandidates) {
   if (!existsSync(candidate)) continue;
   const text = readFileSync(candidate, "utf8");
-  const re = /\b(?:cookies|headers|draftMode|connection|getServerSession)\s*\(/g;
-  let m;
-  while ((m = re.exec(text))) {
+  const re =
+    /\b(?:cookies|headers|draftMode|connection|getServerSession)\s*\(/g;
+  for (;;) {
+    const m = re.exec(text);
+    if (!m) break;
     push(
       candidate,
       text,
@@ -191,11 +195,14 @@ for (const file of files) {
   if (isTsx) metrics.tsx += 1;
 
   // 2) DNS lookups without a cache on a hot path.
-  if (/\bdns\.promises\b|\bdns\.lookup\b|from\s+["']node:dns|require\(["']dns/.test(text)) {
-    metrics.dns += 1;
-    const hasCache = /\bcache\w*\b|\bmemo\w*\b|\bttl\b|\bTTL\b|new Map\s*[(<]/i.test(
+  if (
+    /\bdns\.promises\b|\bdns\.lookup\b|from\s+["']node:dns|require\(["']dns/.test(
       text,
-    );
+    )
+  ) {
+    metrics.dns += 1;
+    const hasCache =
+      /\bcache\w*\b|\bmemo\w*\b|\bttl\b|\bTTL\b|new Map\s*[(<]/i.test(text);
     if (!hasCache) {
       const m = /\bdns\.lookup\b|\bdns\.promises\b|node:dns/.exec(text);
       push(
@@ -231,9 +238,10 @@ for (const file of files) {
 
   // 4) Remote font loaded render-blocking without preconnect.
   if (isTsx || /\.css$/.test(file)) {
-    const fontRef = /fonts\.(?:googleapis|gstatic)\.com|cdnfonts\.com|fonts\.cdnfonts\.com/.exec(
-      text,
-    );
+    const fontRef =
+      /fonts\.(?:googleapis|gstatic)\.com|cdnfonts\.com|fonts\.cdnfonts\.com/.exec(
+        text,
+      );
     if (fontRef && !/preconnect/i.test(text)) {
       const host = /cdnfonts\.com/.test(fontRef[0])
         ? "fonts.cdnfonts.com"
@@ -253,8 +261,9 @@ for (const file of files) {
   // 5) Full list built inline then handed to a list/table (consider page only).
   if (isTsx) {
     const re = /\b(?:rows|items|data|list)\s*=\s*\{[^}]*\.map\s*\(/g;
-    let m;
-    while ((m = re.exec(text))) {
+    for (;;) {
+      const m = re.exec(text);
+      if (!m) break;
       push(
         file,
         text,

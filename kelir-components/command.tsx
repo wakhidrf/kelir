@@ -3,18 +3,15 @@
 import SearchIcon from "@mui/icons-material/Search";
 import Box from "@mui/material/Box";
 import * as React from "react";
-import type { CommandProps } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
+import type { CommandProps } from "../kelir-kit/kit-navigation-chrome";
 import { CommandGroupItems } from "./command-group";
 import { filterCommandGroups } from "./command-model";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
 
-export function Command({
-  placeholder,
-  groups,
-}: CommandProps) {
+export function Command({ placeholder, groups }: CommandProps) {
   const [query, setQuery] = React.useState("");
   const filteredGroups = React.useMemo(
     () => filterCommandGroups(groups, query),
@@ -43,7 +40,8 @@ export function Command({
         }}
       >
         <SearchIcon sx={{ color: textSecondary, fontSize: "18px" }} />
-        <Box component="input"
+        <Box
+          component="input"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}

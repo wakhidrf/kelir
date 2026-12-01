@@ -15,9 +15,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "FORBIDDEN",
-        "refs": [
-          "R-37"
-        ],
+        "refs": ["R-37"],
         "line": 231
       },
       {
@@ -80,9 +78,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "FORBIDDEN",
-        "refs": [
-          "R-24"
-        ],
+        "refs": ["R-24"],
         "line": 294
       },
       {
@@ -136,9 +132,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": null,
-        "refs": [
-          "R-26"
-        ],
+        "refs": ["R-26"],
         "line": 347
       },
       {
@@ -147,10 +141,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "FORBIDDEN",
-        "refs": [
-          "R-17",
-          "R-18"
-        ],
+        "refs": ["R-17", "R-18"],
         "line": 357
       },
       {
@@ -168,9 +159,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "FORBIDDEN",
-        "refs": [
-          "R-23"
-        ],
+        "refs": ["R-23"],
         "line": 375
       },
       {
@@ -179,10 +168,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "REQUIRED",
-        "refs": [
-          "R-03",
-          "R-32"
-        ],
+        "refs": ["R-03", "R-32"],
         "line": 382
       },
       {
@@ -191,9 +177,7 @@
         "gate": "hard",
         "severity": "high",
         "requirement": "REQUIRED",
-        "refs": [
-          "R-36"
-        ],
+        "refs": ["R-36"],
         "line": 397
       },
       {
@@ -355,9 +339,7 @@
         "gate": "quality",
         "severity": "low",
         "requirement": "FORBIDDEN",
-        "refs": [
-          "R-34"
-        ],
+        "refs": ["R-34"],
         "line": 523
       },
       {
@@ -490,72 +472,56 @@
               "id": "antislop-ui--generic-blue-purple-gradient",
               "name": "Generic Blue-Purple Gradient",
               "tell": "blue-to-purple, blue-to-cyan, or purple-to-pink gradients used as the primary color treatment, or a full-page colored glow.",
-              "refs": [
-                "R-01"
-              ],
+              "refs": ["R-01"],
               "line": 20
             },
             {
               "id": "antislop-ui--excessive-glassmorphism",
               "name": "Excessive Glassmorphism",
               "tell": "blur/backdrop-filter on the navbar, cards, modals, and sidebar at the same time.",
-              "refs": [
-                "R-10"
-              ],
+              "refs": ["R-10"],
               "line": 27
             },
             {
               "id": "antislop-ui--excessive-border-radius",
               "name": "Excessive Border Radius",
               "tell": "every element is pill-shaped: buttons, inputs, cards, badges, modals.",
-              "refs": [
-                "R-11"
-              ],
+              "refs": ["R-11"],
               "line": 33
             },
             {
               "id": "antislop-ui--overly-soft-shadows",
               "name": "Overly Soft Shadows",
               "tell": "every component carries a large shadow, so the whole page feels like it is floating.",
-              "refs": [
-                "R-12"
-              ],
+              "refs": ["R-12"],
               "line": 39
             },
             {
               "id": "antislop-ui--glow-everywhere",
               "name": "Glow Everywhere",
               "tell": "glow on cards, buttons, icons, badges, backgrounds, and borders simultaneously.",
-              "refs": [
-                "R-13"
-              ],
+              "refs": ["R-13"],
               "line": 45
             },
             {
               "id": "antislop-ui--background-grid",
               "name": "Background Grid",
               "tell": "grid squares, blueprint lines, graph paper, dot grids, or thin repeating lines behind content.",
-              "refs": [
-                "R-07"
-              ],
+              "refs": ["R-07"],
               "line": 51
             },
             {
               "id": "antislop-ui--dark-mode-default-for-no-reason",
               "name": "Dark Mode Default for No Reason",
               "tell": "the whole page is dark simply because it looks \"tech\", with no branding consideration.",
-              "refs": [
-                "R-21"
-              ],
+              "refs": ["R-21"],
               "line": 57
             },
             {
               "id": "antislop-ui--too-many-colors-in-the-palette",
               "name": "Too Many Colors in the Palette",
               "tell": "5-7 different colors on one page with no clear design system.",
-              "refs": [
-                "R-29"
-              ],
+              "refs": ["R-29"],
               "line": 63
             },
             {
@@ -582,92 +548,70 @@
               "id": "antislop-ui--monotonous-template-layout",
               "name": "Monotonous Template Layout",
               "tell": "hero, subtitle, 2 CTAs, screenshot, feature grid, testimonials, FAQ, CTA, footer, in that order, every time.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 83
             },
             {
               "id": "antislop-ui--copy-paste-feature-cards",
               "name": "Copy-Paste Feature Cards",
               "tell": "identical size, height, icon, layout, and padding across all feature cards.",
-              "refs": [
-                "R-14"
-              ],
+              "refs": ["R-14"],
               "line": 89
             },
             {
               "id": "antislop-ui--bento-grid",
               "name": "Bento Grid",
               "tell": "a section made of a mosaic of differently-sized cards, some spanning two columns or two rows, filling the space like a tiled dashboard.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 95
             },
             {
               "id": "antislop-ui--uniform-spacing",
               "name": "Uniform Spacing",
               "tell": "padding, margin, and gaps are identical across every section.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 101
             },
             {
               "id": "antislop-ui--how-it-works-always-3-steps",
               "name": "\"How It Works\" Always 3 Steps",
               "tell": "round icon + number 1, 2, 3 + short text, always three steps, always the same shape.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 107
             },
             {
               "id": "antislop-ui--trusted-by-logo-bar",
               "name": "\"Trusted By\" Logo Bar",
               "tell": "a row of generic company logos directly below the hero.",
-              "refs": [
-                "R-18",
-                "R-36"
-              ],
+              "refs": ["R-18", "R-36"],
               "line": 113
             },
             {
               "id": "antislop-ui--most-popular-pricing-card",
               "name": "\"Most Popular\" Pricing Card",
               "tell": "the middle pricing tier always highlighted with a capsule badge.",
-              "refs": [
-                "R-05",
-                "R-31"
-              ],
+              "refs": ["R-05", "R-31"],
               "line": 119
             },
             {
               "id": "antislop-ui--demo-without-a-product",
               "name": "Demo Without a Product",
               "tell": "the page sells a product that is never shown working: no real demo, no Terms of Service, no Privacy Policy, just promises.",
-              "refs": [
-                "R-38"
-              ],
+              "refs": ["R-38"],
               "line": 126
             },
             {
               "id": "antislop-ui--4-column-template-footer",
               "name": "4-Column Template Footer",
               "tell": "Product / Company / Resources / Legal columns with no variation.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 132
             },
             {
               "id": "antislop-ui--uniform-section-rhythm",
               "name": "Uniform Section Rhythm",
               "tell": "every section is centered title + subtitle + identical card grid, with no variation.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 138
             }
           ]
@@ -680,102 +624,77 @@
               "id": "antislop-ui--generic-ai-icons",
               "name": "Generic AI Icons",
               "tell": "sparkle, star, magic, lightning, diamond, cube, robot, or AI orb as feature icons.",
-              "refs": [
-                "R-04"
-              ],
+              "refs": ["R-04"],
               "line": 146
             },
             {
               "id": "antislop-ui--lucide-icons",
               "name": "Lucide Icons",
               "tell": "every icon comes from the same thin-stroke, rounded-corner library (Lucide or a visual clone), so all icons share one recognizable look.",
-              "refs": [
-                "R-04"
-              ],
+              "refs": ["R-04"],
               "line": 152
             },
             {
               "id": "antislop-ui--emoji-as-decoration",
               "name": "Emoji as Decoration",
               "tell": "literal emoji scattered through the copy, headings, badges, and buttons: 🚀 in a headline, ✅ beside every feature bullet, 🔥 on a CTA, 📈 above a chart title.",
-              "refs": [
-                "R-04"
-              ],
+              "refs": ["R-04"],
               "line": 158
             },
             {
               "id": "antislop-ui--small-arrows-on-every-button",
               "name": "Small Arrows on Every Button",
               "tell": "`→` or `↗` placed on almost every button as pure decoration.",
-              "refs": [
-                "R-08"
-              ],
+              "refs": ["R-08"],
               "line": 164
             },
             {
               "id": "antislop-ui--colored-left-stripe",
               "name": "Colored Left Stripe",
               "tell": "a thin colored vertical bar on the left edge of cards, list rows, or section headers, used as decoration.",
-              "refs": [
-                "R-01",
-                "R-31"
-              ],
+              "refs": ["R-01", "R-31"],
               "line": 170
             },
             {
               "id": "antislop-ui--ai-capsule-badges",
               "name": "AI Capsule Badges",
               "tell": "pill shape, thin border, glow, small dot, uppercase, containing \"AI Powered\", \"Beta\", \"New\".",
-              "refs": [
-                "R-09"
-              ],
+              "refs": ["R-09"],
               "line": 176
             },
             {
               "id": "antislop-ui--eyebrow-badge-above-the-headline",
               "name": "Eyebrow Badge Above the Headline",
               "tell": "a small pill sitting directly above the H1, often with a dot and a thin border, holding a category label (\"Aplikasi Tagihan UKM\", \"The platform for teams\") that the headline beneath it already says.",
-              "refs": [
-                "R-09",
-                "R-31"
-              ],
+              "refs": ["R-09", "R-31"],
               "line": 182
             },
             {
               "id": "antislop-ui--decorative-status-dot",
               "name": "Decorative Status Dot",
               "tell": "a small colored dot beside a heading, eyebrow, nav item, or label, usually glowing and pulsing on a loop, that marks nothing. It borrows the visual language of a live or recording indicator for a page where nothing is live.",
-              "refs": [
-                "R-19",
-                "R-31"
-              ],
+              "refs": ["R-19", "R-31"],
               "line": 188
             },
             {
               "id": "antislop-ui--generic-ai-typography",
               "name": "Generic AI Typography",
               "tell": "large monospace headings, or uppercase labels with extreme letter-spacing (\"HOW IT WORKS\", \"FEATURES\").",
-              "refs": [
-                "R-06"
-              ],
+              "refs": ["R-06"],
               "line": 194
             },
             {
               "id": "antislop-ui--fake-terminal-window",
               "name": "Fake Terminal Window",
               "tell": "a styled terminal window with traffic-light dots, a prompt line, and typed-out commands, used as the hero or feature visual.",
-              "refs": [
-                "R-06"
-              ],
+              "refs": ["R-06"],
               "line": 201
             },
             {
               "id": "antislop-ui--illustrations-with-no-connection",
               "name": "Illustrations With No Connection",
               "tell": "Undraw, Storyset, or generic 3D blob characters with no real connection to the product.",
-              "refs": [
-                "R-22"
-              ],
+              "refs": ["R-22"],
               "line": 207
             }
           ]
@@ -788,18 +707,14 @@
               "id": "antislop-ui--dead-navigation",
               "name": "Dead Navigation",
               "tell": "navbar links to pages or sections that do not exist.",
-              "refs": [
-                "R-24"
-              ],
+              "refs": ["R-24"],
               "line": 215
             },
             {
               "id": "antislop-ui--non-functional-controls",
               "name": "Non-Functional Controls",
               "tell": "buttons do nothing, dropdowns won't open, forms cannot submit.",
-              "refs": [
-                "R-26"
-              ],
+              "refs": ["R-26"],
               "line": 221
             },
             {
@@ -819,82 +734,56 @@
               "id": "antislop-ui--default-dashboard-shell",
               "name": "Default Dashboard Shell",
               "tell": "left sidebar, top bar, four stat cards, a chart, a table. Chosen before anyone asked what the screen is for, and identical whether it manages invoices, patients, or servers.",
-              "refs": [
-                "R-20"
-              ],
+              "refs": ["R-20"],
               "line": 237
             },
             {
               "id": "antislop-ui--scaffold-sidebar",
               "name": "Scaffold Sidebar",
               "tell": "the page got a design pass and the navigation did not: one flat list of eight or more identical rows, \"active\" is only a slightly darker tint, no hover or pressed state, a collapse that clips labels mid-word, and on a phone the rail disappears with no trigger.",
-              "refs": [
-                "R-03",
-                "R-24",
-                "R-25",
-                "R-26",
-                "R-27",
-                "R-39"
-              ],
+              "refs": ["R-03", "R-24", "R-25", "R-26", "R-27", "R-39"],
               "line": 243
             },
             {
               "id": "antislop-ui--stat-cards-with-invented-numbers",
               "name": "Stat Cards With Invented Numbers",
               "tell": "a row of four cards reading 12,483 / 94.2% / $48.2K / 1,204, each with a green \"+12% this week\" delta.",
-              "refs": [
-                "R-17",
-                "R-38"
-              ],
+              "refs": ["R-17", "R-38"],
               "line": 249
             },
             {
               "id": "antislop-ui--filler-activity-feed",
               "name": "Filler Activity Feed",
               "tell": "\"Sarah Chen updated a document, 2 hours ago\", repeated with rotating names and avatars.",
-              "refs": [
-                "R-18",
-                "R-27",
-                "R-38"
-              ],
+              "refs": ["R-18", "R-27", "R-38"],
               "line": 255
             },
             {
               "id": "antislop-ui--charts-without-a-question",
               "name": "Charts Without a Question",
               "tell": "a line or donut chart placed because the space looked bare, with a generic title (\"Overview\", \"Performance\") and no axis the reader can act on.",
-              "refs": [
-                "R-25"
-              ],
+              "refs": ["R-25"],
               "line": 261
             },
             {
               "id": "antislop-ui--generic-table-columns",
               "name": "Generic Table Columns",
               "tell": "Name, Status, Date, Actions, whatever the rows actually are, with a three-dot menu on every row.",
-              "refs": [
-                "R-26"
-              ],
+              "refs": ["R-26"],
               "line": 267
             },
             {
               "id": "antislop-ui--filler-data-in-fields-and-columns",
               "name": "Filler Data in Fields and Columns",
               "tell": "empty form fields and table columns filled with fake but plausible data: `John Doe`, `johndoe@example.com`, `\"Let's build something\"`, phone numbers and dates that belong to nobody.",
-              "refs": [
-                "R-16",
-                "R-23",
-                "R-38"
-              ],
+              "refs": ["R-16", "R-23", "R-38"],
               "line": 273
             },
             {
               "id": "antislop-ui--placeholder-empty-and-loading-states",
               "name": "Placeholder Empty and Loading States",
               "tell": "\"No data available\" with an illustration, a bare spinner, or a full-page skeleton that mimics a layout the real data never fills.",
-              "refs": [
-                "R-27"
-              ],
+              "refs": ["R-27"],
               "line": 279
             }
           ]
@@ -907,18 +796,14 @@
               "id": "antislop-ui--endless-pulses-and-loops",
               "name": "Endless Pulses and Loops",
               "tell": "elements that pulse, bounce, or float forever with no user trigger.",
-              "refs": [
-                "R-19"
-              ],
+              "refs": ["R-19"],
               "line": 287
             },
             {
               "id": "antislop-ui--template-animations-stacked",
               "name": "Template Animations Stacked",
               "tell": "every element uses Fade Up + Fade In + Floating + Scale + Bounce simultaneously.",
-              "refs": [
-                "R-19"
-              ],
+              "refs": ["R-19"],
               "line": 293
             }
           ]
@@ -931,27 +816,21 @@
               "id": "antislop-ui--unsized-media-that-shifts-the-layout",
               "name": "Unsized Media That Shifts the Layout",
               "tell": "`<img>`, `<video>`, `<iframe>`, ads, or embeds with no `width`/`height` or `aspect-ratio`; a banner or late font that pushes content down.",
-              "refs": [
-                "R-40"
-              ],
+              "refs": ["R-40"],
               "line": 303
             },
             {
               "id": "antislop-ui--hero-image-loaded-like-any-other-image",
               "name": "Hero Image Loaded Like Any Other Image",
               "tell": "the largest above-the-fold image is `loading=\"lazy\"`, set as a CSS background, or injected by JavaScript.",
-              "refs": [
-                "R-40"
-              ],
+              "refs": ["R-40"],
               "line": 309
             },
             {
               "id": "antislop-ui--render-blocking-third-party-script",
               "name": "Render-Blocking Third-Party Script",
               "tell": "synchronous analytics, chat, or tag-manager scripts in `<head>`.",
-              "refs": [
-                "R-40"
-              ],
+              "refs": ["R-40"],
               "line": 315
             }
           ]
@@ -985,114 +864,84 @@
               "id": "antislop-copywriting--empty-ai-vocabulary",
               "name": "Empty AI Vocabulary",
               "tell": "verbs and abstract nouns stacked to sound impressive without saying anything: *unlock, elevate, empower, delve, showcase, testament, landscape (abstract), journey, robust, game-changer, next-level, seamless, cutting-edge, revolutionary*.",
-              "refs": [
-                "R-16",
-                "R-36"
-              ],
+              "refs": ["R-16", "R-36"],
               "line": 23
             },
             {
               "id": "antislop-copywriting--significance-inflation",
               "name": "Significance Inflation",
               "tell": "\"the future of X\", \"marking a pivotal moment\", \"a testament to\", \"revolutionizing\", \"a new era of\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 33
             },
             {
               "id": "antislop-copywriting--empty-claims-and-social-proof-with-no-evidence",
               "name": "Empty Claims and Social Proof with No Evidence",
               "tell": "\"Trusted by thousands of teams\", \"industry-leading\", \"world-class\", \"loved by customers everywhere\", with nothing named or verifiable.",
-              "refs": [
-                "R-17",
-                "R-18",
-                "R-36"
-              ],
+              "refs": ["R-17", "R-18", "R-36"],
               "line": 43
             },
             {
               "id": "antislop-copywriting--weasel-attributions",
               "name": "Weasel Attributions",
               "tell": "\"Experts say\", \"industry observers\", \"people report\", \"leading analysts believe\", with no one named.",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 53
             },
             {
               "id": "antislop-copywriting--persuasive-authority-tropes",
               "name": "Persuasive Authority Tropes",
               "tell": "\"at its core\", \"the real question is\", \"what really matters\", \"fundamentally\", \"the deeper issue\", \"the heart of the matter\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 63
             },
             {
               "id": "antislop-copywriting--chatbot-closers",
               "name": "Chatbot Closers",
               "tell": "\"I hope this helps!\", \"Let me know if you have any questions\", \"Would you like me to expand on this?\", \"You're welcome!\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 73
             },
             {
               "id": "antislop-copywriting--fake-candid-openers",
               "name": "Fake-Candid Openers",
               "tell": "\"Honestly?\", \"Let's be honest\", \"Here's the thing\", \"Real talk\", as a theatrical pause before an ordinary point.",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 83
             },
             {
               "id": "antislop-copywriting--signposting-announcements",
               "name": "Signposting Announcements",
               "tell": "\"Let's dive in\", \"Here's what you need to know\", \"In this article we'll explore\", \"Without further ado\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 93
             },
             {
               "id": "antislop-copywriting--temporal-runway-clich-s",
               "name": "Temporal Runway Clichés",
               "tell": "opening a piece, section, or paragraph with a sweeping temporal generalization: \"In today's fast-paced world\", \"In an era of rapid technological disruption\", \"In today's ever-evolving digital landscape\", \"In an increasingly connected world\".",
-              "refs": [
-                "R-16",
-                "R-36"
-              ],
+              "refs": ["R-16", "R-36"],
               "line": 103
             },
             {
               "id": "antislop-copywriting--all-caps-emphasis",
               "name": "All-Caps Emphasis",
               "tell": "a whole sentence, clause, or phrase in ALL CAPS inside a paragraph to shout emphasis: \"The launch is ready and WE NEED TO MOVE NOW before the window closes.\"",
-              "refs": [
-                "R-06",
-                "R-36"
-              ],
+              "refs": ["R-06", "R-36"],
               "line": 113
             },
             {
               "id": "antislop-copywriting--actorless-passive",
               "name": "Actorless Passive",
               "tell": "the passive voice with the actor deleted: \"the decision was made to sunset the free tier\", \"the pricing page has been updated\", \"mistakes were made\".",
-              "refs": [
-                "R-02"
-              ],
+              "refs": ["R-02"],
               "line": 124
             },
             {
               "id": "antislop-copywriting--inanimate-subject-human-verb",
               "name": "Inanimate Subject, Human Verb",
               "tell": "an abstraction given agency: \"the data tells us\", \"the design decides\", \"the complaint becomes a fix\", \"the roadmap wants to focus on retention\".",
-              "refs": [
-                "R-02",
-                "R-16"
-              ],
+              "refs": ["R-02", "R-16"],
               "line": 135
             }
           ]
@@ -1105,64 +954,49 @@
               "id": "antislop-copywriting--rule-of-three-overuse",
               "name": "Rule of Three Overuse",
               "tell": "every idea forced into a group of three to sound complete: \"innovation, inspiration, and insights\".",
-              "refs": [
-                "R-05",
-                "R-36"
-              ],
+              "refs": ["R-05", "R-36"],
               "line": 148
             },
             {
               "id": "antislop-copywriting--negative-parallelism-and-tailing-negations",
               "name": "Negative Parallelism and Tailing Negations",
               "tell": "\"It's not just X, it's Y\", \"Not only X, but also Y\", and clipped fragments tacked on as emphasis: \"no guessing\", \"no wasted motion\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 158
             },
             {
               "id": "antislop-copywriting--aphorism-formulas",
               "name": "Aphorism Formulas",
               "tell": "\"X is the language of Y\", \"X is the currency of Z\", \"X is not a tool but a mirror\", \"Efficiency becomes a trap when\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 168
             },
             {
               "id": "antislop-copywriting--staccato-drama",
               "name": "Staccato Drama",
               "tell": "a run of short declarative fragments to manufacture a punchline: \"It had no preference. No prior. No nostalgia.\"",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 178
             },
             {
               "id": "antislop-copywriting--theatrical-takeaways",
               "name": "Theatrical Takeaways",
               "tell": "dramatic single-line coaching commands and conclusion-labeling: \"Read that again.\", \"Let that sink in.\", \"The message is clear:\", \"That distinction matters.\", \"The takeaway is simple:\", \"Here is the bottom line:\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 188
             },
             {
               "id": "antislop-copywriting--synonym-cycling",
               "name": "Synonym Cycling",
               "tell": "swapping synonyms to avoid repeating a word: \"the protagonist faces a challenge, the main character must adapt, the central figure persists\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 198
             },
             {
               "id": "antislop-copywriting--false-ranges",
               "name": "False Ranges",
               "tell": "\"from X to Y\" where X and Y are not on a meaningful scale: \"from onboarding to scale\", \"from first click to final invoice, and everything in between\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 208
             }
           ]
@@ -1175,31 +1009,21 @@
               "id": "antislop-copywriting--fabricated-specifics",
               "name": "Fabricated Specifics",
               "tell": "invented numbers, testimonials, names, dates, or features that look realistic but are not real.",
-              "refs": [
-                "R-17",
-                "R-18",
-                "R-36",
-                "R-38"
-              ],
+              "refs": ["R-17", "R-18", "R-36", "R-38"],
               "line": 220
             },
             {
               "id": "antislop-copywriting--speculative-gap-filling",
               "name": "Speculative Gap-Filling",
               "tell": "when the writer does not know a fact, they write a sentence about not knowing it, then invent plausible filler: \"the company was likely founded in the 1990s\", \"she maintains a low profile\".",
-              "refs": [
-                "R-17",
-                "R-36"
-              ],
+              "refs": ["R-17", "R-36"],
               "line": 230
             },
             {
               "id": "antislop-copywriting--generic-positive-conclusion",
               "name": "Generic Positive Conclusion",
               "tell": "\"The future looks bright\", \"Exciting times lie ahead\", \"This is a major step in the right direction\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 240
             }
           ]
@@ -1212,73 +1036,56 @@
               "id": "antislop-copywriting--em-dashes",
               "name": "Em Dashes",
               "tell": "the em dash character (`—`) used as an aside or connector: *\"institutions — not the people — continue\"*.",
-              "refs": [
-                "R-02",
-                "R-37"
-              ],
+              "refs": ["R-02", "R-37"],
               "line": 252
             },
             {
               "id": "antislop-copywriting--boldface-overuse",
               "name": "Boldface Overuse",
               "tell": "every key term bolded mechanically: \"OKRs, KPIs, BMC\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 268
             },
             {
               "id": "antislop-copywriting--excessive-quotation-marks",
               "name": "Excessive Quotation Marks",
               "tell": "long text studded with quotation marks: quoting words that do not need quoting, scare quotes around ordinary terms, and quotes used as a default for emphasis or hedging. The page reads quoted rather than written.",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 279
             },
             {
               "id": "antislop-copywriting--inline-header-lists",
               "name": "Inline-Header Lists",
               "tell": "list items that start with a bolded header followed by a colon: \"- User Experience: The UX has been improved\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 290
             },
             {
               "id": "antislop-copywriting--title-case-in-list-elements",
               "name": "Title Case in List Elements",
               "tell": "capitalizing every word in bullet items, feature cards, or body list entries: \"- Comprehensive Security Audits Across All Repositories\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 303
             },
             {
               "id": "antislop-copywriting--emojis-in-headings",
               "name": "Emojis in Headings",
               "tell": "decoration emojis leading headings or bullets: 🚀 Launch, 💡 Key insight, ✅ Next steps.",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 316
             },
             {
               "id": "antislop-copywriting--filler-phrases",
               "name": "Filler Phrases",
               "tell": "\"In order to\" for \"to\", \"Due to the fact that\" for \"because\", \"At this point in time\" for \"now\", \"It is important to note that\" for nothing.",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 327
             },
             {
               "id": "antislop-copywriting--excessive-hedging",
               "name": "Excessive Hedging",
               "tell": "multiple qualifiers stacked on one claim: \"could potentially possibly\", \"may perhaps\".",
-              "refs": [
-                "R-36"
-              ],
+              "refs": ["R-36"],
               "line": 337
             }
           ]
@@ -1299,18 +1106,14 @@
               "id": "antislop-human--low-contrast-text",
               "name": "Low-Contrast Text",
               "tell": "light grey text on a white or near-white background, thin body text, muted labels chosen because they look \"elegant\" but are hard to read.",
-              "refs": [
-                "R-25"
-              ],
+              "refs": ["R-25"],
               "line": 22
             },
             {
               "id": "antislop-human--text-over-a-photo-or-gradient",
               "name": "Text Over a Photo or Gradient",
               "tell": "white text placed directly over an image or gradient that is light in some areas, checked at one bright spot only.",
-              "refs": [
-                "R-25"
-              ],
+              "refs": ["R-25"],
               "line": 28
             },
             {
@@ -1337,28 +1140,21 @@
               "id": "antislop-human--removed-focus-outline",
               "name": "Removed Focus Outline",
               "tell": "`outline: none` or `outline: 0` with no replacement focus style.",
-              "refs": [
-                "R-32"
-              ],
+              "refs": ["R-32"],
               "line": 87
             },
             {
               "id": "antislop-human--mouse-only-patterns",
               "name": "Mouse-Only Patterns",
               "tell": "menus that open on hover only, dropdowns that click-open but do not keyboard-open, drag-and-drop with no keyboard fallback.",
-              "refs": [
-                "R-26",
-                "R-32"
-              ],
+              "refs": ["R-26", "R-32"],
               "line": 93
             },
             {
               "id": "antislop-human--broken-tab-order",
               "name": "Broken Tab Order",
               "tell": "focus jumps around the page, skips content, or lands on hidden elements because the DOM order does not match the visual order.",
-              "refs": [
-                "R-32"
-              ],
+              "refs": ["R-32"],
               "line": 99
             }
           ]
@@ -1371,10 +1167,7 @@
               "id": "antislop-human--weak-or-invisible-focus-indicator",
               "name": "Weak or Invisible Focus Indicator",
               "tell": "a focus ring the same color as the background, a ring that only appears on hover, or an indicator thinner than a 1px border.",
-              "refs": [
-                "R-32",
-                "R-34"
-              ],
+              "refs": ["R-32", "R-34"],
               "line": 107
             },
             {
@@ -1388,9 +1181,7 @@
               "id": "antislop-human--missing-ui-states",
               "name": "Missing UI States",
               "tell": "a data view with no empty, loading, or error state, or states that exist but are invisible: a spinner with no text, an empty screen with no explanation.",
-              "refs": [
-                "R-27"
-              ],
+              "refs": ["R-27"],
               "line": 119
             }
           ]
@@ -1403,18 +1194,14 @@
               "id": "antislop-human--text-that-cannot-zoom",
               "name": "Text That Cannot Zoom",
               "tell": "fixed pixel font sizes, or containers with `overflow: hidden` that clip text at 200% zoom.",
-              "refs": [
-                "R-35"
-              ],
+              "refs": ["R-35"],
               "line": 129
             },
             {
               "id": "antislop-human--mobile-keyboard-covers-the-form",
               "name": "Mobile Keyboard Covers the Form",
               "tell": "inputs at the bottom of the viewport hidden behind the on-screen keyboard, with no scroll-into-view and no room for the input.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 135
             }
           ]
@@ -1427,18 +1214,14 @@
               "id": "antislop-human--clickable-without-a-pointer-cursor",
               "name": "Clickable Without a Pointer Cursor",
               "tell": "a `<button>`, a `<summary>`, a `<label>` for a checkbox, a custom `[role=\"button\"]`, a clickable card, or a styled `<select>` that keeps the arrow cursor. Common after a CSS reset (Tailwind preflight resets `button` to `cursor: default`).",
-              "refs": [
-                "R-26"
-              ],
+              "refs": ["R-26"],
               "line": 145
             },
             {
               "id": "antislop-human--div-or-span-pretending-to-be-a-control",
               "name": "Div or Span Pretending to Be a Control",
               "tell": "`<div onClick>`, `<span onClick>`, or `<a>` without `href` used as a button; `<a href=\"#\" onClick>` used for an action.",
-              "refs": [
-                "R-32"
-              ],
+              "refs": ["R-32"],
               "line": 151
             },
             {
@@ -1473,9 +1256,7 @@
               "id": "antislop-human--missing-page-level-semantics-whole-documents-only",
               "name": "Missing Page-Level Semantics (whole documents only)",
               "tell": "a page with no `lang` on `<html>`, no `<main>`, headings chosen for size instead of order, or a generic `<title>`.",
-              "refs": [
-                "R-32"
-              ],
+              "refs": ["R-32"],
               "line": 181
             }
           ]
@@ -1496,38 +1277,28 @@
               "id": "antislop-layoutmobile--desktop-only-layout",
               "name": "Desktop-Only Layout",
               "tell": "one layout state for every screen; the mobile view is the desktop layout squeezed into a phone.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 21
             },
             {
               "id": "antislop-layoutmobile--breakpoint-driven-by-device-list",
               "name": "Breakpoint Driven by Device List",
               "tell": "breakpoints named after phone widths (375px, 414px, 768px) chosen because \"that is the iPhone size\", not because the content breaks there.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 27
             },
             {
               "id": "antislop-layoutmobile--mobile-styled-last",
               "name": "Mobile Styled Last",
               "tell": "mobile rules bolted on as a trailing override: a long desktop stylesheet with a small media query at the end fixing one or two things.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 33
             },
             {
               "id": "antislop-layoutmobile--two-state-layout",
               "name": "Two-State Layout",
               "tell": "a layout with exactly two states: a single stacked column below one breakpoint, and a wide multi-column grid above it, with nothing defined in between. A tablet or small laptop width then inherits whichever state is closest: the phone stack stretched absurdly wide, or the desktop grid crammed into a fraction of its intended canvas.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 39
             }
           ]
@@ -1540,39 +1311,28 @@
               "id": "antislop-layoutmobile--desktop-sized-everything",
               "name": "Desktop-Sized Everything",
               "tell": "padding, gaps, hero heights, and card sizes carried unchanged from desktop to mobile, so every section looks blown up on a phone.",
-              "refs": [
-                "R-03",
-                "R-05"
-              ],
+              "refs": ["R-03", "R-05"],
               "line": 47
             },
             {
               "id": "antislop-layoutmobile--fixed-pixel-type",
               "name": "Fixed Pixel Type",
               "tell": "font sizes in fixed px that never change between desktop and mobile, so headings and body text stay oversized on a phone.",
-              "refs": [
-                "R-03",
-                "R-06",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-06", "R-35"],
               "line": 53
             },
             {
               "id": "antislop-layoutmobile--100vh-sections",
               "name": "100vh Sections",
               "tell": "hero and section heights set to `100vh`, so a section fills the whole phone screen and pushes everything else below the fold.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 59
             },
             {
               "id": "antislop-layoutmobile--huge-empty-padding",
               "name": "Huge Empty Padding",
               "tell": "desktop-scale section padding (96px, 128px) kept on mobile, creating tall empty gaps between sections on a phone.",
-              "refs": [
-                "R-05"
-              ],
+              "refs": ["R-05"],
               "line": 65
             }
           ]
@@ -1585,28 +1345,21 @@
               "id": "antislop-layoutmobile--columns-that-don-t-collapse",
               "name": "Columns That Don't Collapse",
               "tell": "a multi-column grid keeps its side-by-side columns on mobile, so the columns shrink, the text wraps awkwardly, and elements collide.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 73
             },
             {
               "id": "antislop-layoutmobile--fixed-width-grid",
               "name": "Fixed-Width Grid",
               "tell": "`grid-template-columns` set in fixed px, or grid areas that cannot reflow, so the grid stays rigid when the viewport shrinks.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 79
             },
             {
               "id": "antislop-layoutmobile--forced-12-column",
               "name": "Forced 12-Column",
               "tell": "a 12-column grid forced onto mobile content that needs one or two columns, so spans look arbitrary and the math fights the layout.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 85
             }
           ]
@@ -1619,28 +1372,21 @@
               "id": "antislop-layoutmobile--horizontal-scroll-leak",
               "name": "Horizontal Scroll Leak",
               "tell": "the page scrolls sideways because some element is wider than the viewport: a table, a code block, an image, a long unbroken string.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 93
             },
             {
               "id": "antislop-layoutmobile--overflow-hidden-clipping",
               "name": "Overflow Hidden Clipping",
               "tell": "`overflow: hidden` on a container that clips content at narrow widths, hiding text or controls instead of letting them fit.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 99
             },
             {
               "id": "antislop-layoutmobile--fixed-width-children",
               "name": "Fixed-Width Children",
               "tell": "flex or grid children with a fixed px width or `min-width` that burst out of their parent on a narrow screen.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 105
             }
           ]
@@ -1653,29 +1399,21 @@
               "id": "antislop-layoutmobile--under-sized-targets",
               "name": "Under-Sized Targets",
               "tell": "buttons, links, and controls smaller than about 44 x 44 px, easy to hit on desktop with a cursor but hard to hit with a thumb.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 113
             },
             {
               "id": "antislop-layoutmobile--targets-too-close",
               "name": "Targets Too Close",
               "tell": "44px targets packed together with no gap, so a thumb tap hits the wrong one.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 119
             },
             {
               "id": "antislop-layoutmobile--hover-only-interactions",
               "name": "Hover-Only Interactions",
               "tell": "menus, reveals, and tooltips that exist only on hover, so a touch user can never open them.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 125
             }
           ]
@@ -1688,38 +1426,28 @@
               "id": "antislop-layoutmobile--nav-that-stays-desktop",
               "name": "Nav That Stays Desktop",
               "tell": "the desktop top bar with its row of links kept side by side on mobile, so the links crowd, wrap into two rows, or spill past the viewport.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 133
             },
             {
               "id": "antislop-layoutmobile--the-bare-hamburger",
               "name": "The Bare Hamburger",
               "tell": "everything hidden behind a hamburger icon with no label and no hint, so a user never realizes the menu exists or cannot tell what it opens.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 139
             },
             {
               "id": "antislop-layoutmobile--bottom-nav-that-eats-content",
               "name": "Bottom Nav That Eats Content",
               "tell": "a fixed bottom nav bar that sits over the content, covering the last list items, the final button, or the form the user was trying to finish.",
-              "refs": [
-                "R-03",
-                "R-35"
-              ],
+              "refs": ["R-03", "R-35"],
               "line": 145
             },
             {
               "id": "antislop-layoutmobile--sticky-nav-steals-the-screen",
               "name": "Sticky Nav Steals the Screen",
               "tell": "a sticky header or tall bottom bar that holds a large fixed height, so a big slice of the phone screen is always taken by navigation.",
-              "refs": [
-                "R-03"
-              ],
+              "refs": ["R-03"],
               "line": 151
             }
           ]
@@ -1740,9 +1468,7 @@
               "id": "antislop-code--decorative-separators",
               "name": "Decorative Separators",
               "tell": "banner comments built from repeated characters, ALL CAPS labels, or box drawing around a section name: `// =======================` around `Authentication`, `// -------- WORKFLOW --------`, or a `/* ---- ROUTES ---- */` header.",
-              "refs": [
-                "R-31"
-              ],
+              "refs": ["R-31"],
               "line": 21
             },
             {

@@ -1,7 +1,7 @@
 "use client";
 
 import MuiBox from "@mui/material/Box";
-import * as React from "react";
+import type * as React from "react";
 import { useMotionIn } from "../kelir-kit/kit-use-motion";
 
 export interface MotionInProps {

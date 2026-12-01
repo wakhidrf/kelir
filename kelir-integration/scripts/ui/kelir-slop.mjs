@@ -34,42 +34,152 @@ const STRICT = process.argv.includes("--strict");
 // "both".
 const MATCHERS = [
   // core rules
-  { rule: "R-02", scope: "text", why: "em dash in written text; use a comma, period, colon, or parentheses", re: /[\u2014\u2013]/ },
-  { rule: "R-16", scope: "text", why: "buzzword; say what the thing does instead", re: /\b(?:unlock|elevate|empower|delve|seamless|game[\s-]?changer|cutting[\s-]edge|revolutionary|next[\s-]gen|unleash|effortless|supercharge|skyrocket|transformative|world[\s-]class|best[\s-]in[\s-]class|industry[\s-]leading|state[\s-]of[\s-]the[\s-]art|leverage|synergy|paradigm|robust)\b/i },
-  { rule: "R-17", scope: "text", why: "invented number; only claim figures you can back", re: /\b\d+(?:\.\d+)?\s?(?:%|x\b|percent)\b|\b\d{2,}(?:[,.]\d{3})*\+?\s+(?:users|customers|downloads|teams|companies|stars)\b/i },
-  { rule: "R-36", scope: "text", why: "unverifiable claim or social proof", re: /\btrusted by\b|\bstudies show\b|\bused by (?:thousands|millions)\b/i },
-  { rule: "R-39", scope: "code", why: "viewport disables zoom; keep pinch-zoom available", re: /\b(?:user-scalable\s*=\s*['"]?no|maximum-scale\s*=\s*['"]?1(?:\.0)?)\b/i },
+  {
+    rule: "R-02",
+    scope: "text",
+    why: "em dash in written text; use a comma, period, colon, or parentheses",
+    re: /[\u2014\u2013]/,
+  },
+  {
+    rule: "R-16",
+    scope: "text",
+    why: "buzzword; say what the thing does instead",
+    re: /\b(?:unlock|elevate|empower|delve|seamless|game[\s-]?changer|cutting[\s-]edge|revolutionary|next[\s-]gen|unleash|effortless|supercharge|skyrocket|transformative|world[\s-]class|best[\s-]in[\s-]class|industry[\s-]leading|state[\s-]of[\s-]the[\s-]art|leverage|synergy|paradigm|robust)\b/i,
+  },
+  {
+    rule: "R-17",
+    scope: "text",
+    why: "invented number; only claim figures you can back",
+    re: /\b\d+(?:\.\d+)?\s?(?:%|x\b|percent)\b|\b\d{2,}(?:[,.]\d{3})*\+?\s+(?:users|customers|downloads|teams|companies|stars)\b/i,
+  },
+  {
+    rule: "R-36",
+    scope: "text",
+    why: "unverifiable claim or social proof",
+    re: /\btrusted by\b|\bstudies show\b|\bused by (?:thousands|millions)\b/i,
+  },
+  {
+    rule: "R-39",
+    scope: "code",
+    why: "viewport disables zoom; keep pinch-zoom available",
+    re: /\b(?:user-scalable\s*=\s*['"]?no|maximum-scale\s*=\s*['"]?1(?:\.0)?)\b/i,
+  },
   // ui
-  { rule: "antislop-ui--generic-blue-purple-gradient", scope: "code", why: "default blue-purple gradient; pick a purposeful palette", re: /linear-gradient\([^)]*?(?:#6366f1|#8b5cf6|#a855f7|#7c3aed|#4f46e5|indigo|blueviolet)/i },
-  { rule: "antislop-ui--excessive-glassmorphism", scope: "code", why: "glassmorphism for no reason", re: /backdrop-filter\s*:\s*[^;]*blur/i },
-  { rule: "antislop-ui--excessive-border-radius", scope: "code", why: "oversized corner radius", re: /border-radius\s*:\s*(?:[2-9]\d{1,}|9{3,})px|border-radius\s*:\s*(?:999|9999)px/i },
-  { rule: "antislop-ui--emoji-as-decoration", scope: "both", why: "decorative emoji", re: /(?![\u2713\u2714])[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u },
+  {
+    rule: "antislop-ui--generic-blue-purple-gradient",
+    scope: "code",
+    why: "default blue-purple gradient; pick a purposeful palette",
+    re: /linear-gradient\([^)]*?(?:#6366f1|#8b5cf6|#a855f7|#7c3aed|#4f46e5|indigo|blueviolet)/i,
+  },
+  {
+    rule: "antislop-ui--excessive-glassmorphism",
+    scope: "code",
+    why: "glassmorphism for no reason",
+    re: /backdrop-filter\s*:\s*[^;]*blur/i,
+  },
+  {
+    rule: "antislop-ui--excessive-border-radius",
+    scope: "code",
+    why: "oversized corner radius",
+    re: /border-radius\s*:\s*(?:[2-9]\d{1,}|9{3,})px|border-radius\s*:\s*(?:999|9999)px/i,
+  },
+  {
+    rule: "antislop-ui--emoji-as-decoration",
+    scope: "both",
+    why: "decorative emoji",
+    re: /(?![\u2713\u2714])[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u,
+  },
   // copywriting
-  { rule: "antislop-copywriting--empty-ai-vocabulary", scope: "text", why: "empty AI vocabulary", re: /\b(?:pave the way|dive into|in the realm of|a tapestry of|when it comes to|it'?s worth noting)\b/i },
-  { rule: "antislop-copywriting--significance-inflation", scope: "text", why: "inflated significance", re: /\b(?:stands as a testament|plays a (?:vital|crucial|pivotal) role|underscores the importance|a beacon of)\b/i },
-  { rule: "antislop-copywriting--fabricated-specifics", scope: "text", why: "specific-looking number without a source", re: /\b\d+(?:\.\d+)?% of (?:users|developers|teams)\b/i },
-  { rule: "antislop-copywriting--all-caps-emphasis", scope: "text", why: "ALL-CAPS emphasis", re: /\b(?!(?:API|CSS|HTML|JSON|UI|UX|MCP|URL|HTTP|ID|CTA|FAQ|SVG|TODO|REST|CLI|DOM|SSR|SEO|OK|MIT|MVC|JSX|TSX|MUI|RTL|LTR|ARIA|WCAG|OTP|CPU|IDR|E2E|SQL|SDK|PNG|STYLE|README|CHANGELOG|LICENSE|CRLF|DNS|TTL|CLS|SWR)\b)(?![0-9A-F]{3,}\b)[A-Z]{3,}\b/ },
-  { rule: "antislop-copywriting--em-dashes", scope: "text", why: "em dash punctuation in copy", re: /\u2014/ },
+  {
+    rule: "antislop-copywriting--empty-ai-vocabulary",
+    scope: "text",
+    why: "empty AI vocabulary",
+    re: /\b(?:pave the way|dive into|in the realm of|a tapestry of|when it comes to|it'?s worth noting)\b/i,
+  },
+  {
+    rule: "antislop-copywriting--significance-inflation",
+    scope: "text",
+    why: "inflated significance",
+    re: /\b(?:stands as a testament|plays a (?:vital|crucial|pivotal) role|underscores the importance|a beacon of)\b/i,
+  },
+  {
+    rule: "antislop-copywriting--fabricated-specifics",
+    scope: "text",
+    why: "specific-looking number without a source",
+    re: /\b\d+(?:\.\d+)?% of (?:users|developers|teams)\b/i,
+  },
+  {
+    rule: "antislop-copywriting--all-caps-emphasis",
+    scope: "text",
+    why: "ALL-CAPS emphasis",
+    re: /\b(?!(?:API|CSS|HTML|JSON|UI|UX|MCP|URL|HTTP|ID|CTA|FAQ|SVG|TODO|REST|CLI|DOM|SSR|SEO|OK|MIT|MVC|JSX|TSX|MUI|RTL|LTR|ARIA|WCAG|OTP|CPU|IDR|E2E|SQL|SDK|PNG|STYLE|README|CHANGELOG|LICENSE|CRLF|DNS|TTL|CLS|SWR)\b)(?![0-9A-F]{3,}\b)[A-Z]{3,}\b/,
+  },
+  {
+    rule: "antislop-copywriting--em-dashes",
+    scope: "text",
+    why: "em dash punctuation in copy",
+    re: /\u2014/,
+  },
   // human / a11y
-  { rule: "antislop-human--removed-focus-outline", scope: "code", why: "focus outline removed; keyboard users lose the indicator", re: /outline\s*:\s*['"]?(?:none|0)\b/i },
+  {
+    rule: "antislop-human--removed-focus-outline",
+    scope: "code",
+    why: "focus outline removed; keyboard users lose the indicator",
+    re: /outline\s*:\s*['"]?(?:none|0)\b/i,
+  },
   // layoutmobile
-  { rule: "antislop-layoutmobile--100vh-sections", scope: "code", why: "100vh section; use dynamic units / min-height correctly", re: /\b100vh\b/ },
-  { rule: "antislop-layoutmobile--fixed-pixel-type", scope: "code", why: "fixed px font size; use relative units", re: /font-size\s*:\s*\d+px/i },
+  {
+    rule: "antislop-layoutmobile--100vh-sections",
+    scope: "code",
+    why: "100vh section; use dynamic units / min-height correctly",
+    re: /\b100vh\b/,
+  },
+  {
+    rule: "antislop-layoutmobile--fixed-pixel-type",
+    scope: "code",
+    why: "fixed px font size; use relative units",
+    re: /font-size\s*:\s*\d+px/i,
+  },
   // code comments
-  { rule: "antislop-code--decorative-separators", scope: "code", why: "banner comment made of repeated characters", re: /(?:\/\/|#|\/\*|\{\/\*)[^\S\n]*[=\-*~_]{4,}/ },
-  { rule: "antislop-code--restating-the-obvious", scope: "code", why: "comment restates the code", re: /\/\/\s*(?:initialize|set up|process|validate the|handle the|loop through|return the|define the)\b/i },
+  {
+    rule: "antislop-code--decorative-separators",
+    scope: "code",
+    why: "banner comment made of repeated characters",
+    re: /(?:\/\/|#|\/\*|\{\/\*)[^\S\n]*[=\-*~_]{4,}/,
+  },
+  {
+    rule: "antislop-code--restating-the-obvious",
+    scope: "code",
+    why: "comment restates the code",
+    re: /\/\/\s*(?:initialize|set up|process|validate the|handle the|loop through|return the|define the)\b/i,
+  },
 ];
 
 function loadRuleMap(mirror) {
   const index = JSON.parse(readFileSync(join(mirror, "index.json"), "utf8"));
   const map = new Map();
   for (const r of index.core.rules) {
-    map.set(r.id, { kind: "rule", id: r.id, title: r.title, skill: "antislop", target: "core", severity: r.severity, line: r.line });
+    map.set(r.id, {
+      kind: "rule",
+      id: r.id,
+      title: r.title,
+      skill: "antislop",
+      target: "core",
+      severity: r.severity,
+      line: r.line,
+    });
   }
   for (const s of index.skills) {
     for (const sec of s.sections) {
       for (const p of sec.patterns) {
-        map.set(p.id, { kind: "pattern", id: p.id, title: p.name, skill: s.name, target: s.target, line: p.line });
+        map.set(p.id, {
+          kind: "pattern",
+          id: p.id,
+          title: p.name,
+          skill: s.name,
+          target: s.target,
+          line: p.line,
+        });
       }
     }
   }
@@ -99,7 +209,10 @@ const SPEC = [
 // glassmorphism theme, pill radius): the code/ui/mobile/a11y rules here are
 // false positives by design. Still checked: copy (user-facing text),
 // decorative emoji, and comment hygiene.
-const kitAllows = (m) => m.scope === "text" || m.scope === "both" || m.rule.startsWith("antislop-code--");
+const kitAllows = (m) =>
+  m.scope === "text" ||
+  m.scope === "both" ||
+  m.rule.startsWith("antislop-code--");
 
 if (!existsSync(SRC)) {
   console.error(
@@ -146,15 +259,34 @@ function copySpans(src) {
     const two = src.slice(i, i + 2);
     const s = cur().t;
     if (s === "code" || s === "tplExpr") {
-      if (two === "//") { st.push({ t: "line" }); i += 2; continue; }
-      if (two === "/*") { st.push({ t: "block" }); i += 2; continue; }
+      if (two === "//") {
+        st.push({ t: "line" });
+        i += 2;
+        continue;
+      }
+      if (two === "/*") {
+        st.push({ t: "block" });
+        i += 2;
+        continue;
+      }
       if (c === "'" || c === '"' || c === "`") {
-        st.push({ t: c === "'" ? "sq" : c === '"' ? "dq" : "tpl", start: i + 1 });
+        st.push({
+          t: c === "'" ? "sq" : c === '"' ? "dq" : "tpl",
+          start: i + 1,
+        });
         i++;
         continue;
       }
-      if (c === "/" && "=(,:[!&|?{};".includes(prevCode())) { st.push({ t: "regex" }); i++; continue; }
-      if (s === "tplExpr" && c === "{") { cur().d++; i++; continue; }
+      if (c === "/" && "=(,:[!&|?{};".includes(prevCode())) {
+        st.push({ t: "regex" });
+        i++;
+        continue;
+      }
+      if (s === "tplExpr" && c === "{") {
+        cur().d++;
+        i++;
+        continue;
+      }
       if (s === "tplExpr" && c === "}") {
         i++;
         if (--cur().d === 0) st.pop();
@@ -163,21 +295,59 @@ function copySpans(src) {
       i++;
       continue;
     }
-    if (s === "line") { if (c === "\n") st.pop(); i++; continue; }
-    if (s === "block") { if (two === "*/") { i += 2; st.pop(); } else i++; continue; }
+    if (s === "line") {
+      if (c === "\n") st.pop();
+      i++;
+      continue;
+    }
+    if (s === "block") {
+      if (two === "*/") {
+        i += 2;
+        st.pop();
+      } else i++;
+      continue;
+    }
     if (s === "regex") {
-      if (c === "\\") { i += 2; continue; }
-      if (c === "[") { cur().cls = true; i++; continue; }
-      if (c === "]") { cur().cls = false; i++; continue; }
-      if (c === "/" && !cur().cls) { i++; st.pop(); continue; }
+      if (c === "\\") {
+        i += 2;
+        continue;
+      }
+      if (c === "[") {
+        cur().cls = true;
+        i++;
+        continue;
+      }
+      if (c === "]") {
+        cur().cls = false;
+        i++;
+        continue;
+      }
+      if (c === "/" && !cur().cls) {
+        i++;
+        st.pop();
+        continue;
+      }
       i++;
       continue;
     }
     // sq | dq | tpl: collect literal contents.
-    if (c === "\\") { i += 2; continue; }
+    if (c === "\\") {
+      i += 2;
+      continue;
+    }
     const q = s === "sq" ? "'" : s === "dq" ? '"' : "`";
-    if (c === q) { spans.push({ start: cur().start, end: i }); st.pop(); i++; continue; }
-    if (s === "tpl" && two === "${") { spans.push({ start: cur().start, end: i }); st.push({ t: "tplExpr", d: 1 }); i += 2; continue; }
+    if (c === q) {
+      spans.push({ start: cur().start, end: i });
+      st.pop();
+      i++;
+      continue;
+    }
+    if (s === "tpl" && two === "${") {
+      spans.push({ start: cur().start, end: i });
+      st.push({ t: "tplExpr", d: 1 });
+      i += 2;
+      continue;
+    }
     i++;
   }
   return spans;
@@ -188,10 +358,14 @@ function jsxTextSpans(src) {
   const spans = [];
   const masked = src
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
-    .replace(/(^|[^:])\/\/[^\n]*/g, (m, p1) => p1 + m.slice(p1.length).replace(/[^\n]/g, " "));
+    .replace(
+      /(^|[^:])\/\/[^\n]*/g,
+      (m, p1) => p1 + m.slice(p1.length).replace(/[^\n]/g, " "),
+    );
   const re = /<[A-Za-z][^>]*>([^<>{}]+)</g;
-  let m;
-  while ((m = re.exec(masked)) !== null) {
+  for (;;) {
+    const m = re.exec(masked);
+    if (m === null) break;
     const inner = m[1];
     if (!/[A-Za-z]/.test(inner)) continue;
     const start = m.index + m[0].length - 1 - inner.length;
@@ -218,12 +392,19 @@ const allowed = [];
 
 for (const f of files) {
   const isKit = f.startsWith(KELIR);
-  if (TEST_EXT.test(f)) { coverage.tests++; continue; }
+  if (TEST_EXT.test(f)) {
+    coverage.tests++;
+    continue;
+  }
   const src = readFileSync(f, "utf8");
   if (!isKit && !/\.css$/.test(f)) {
     const importsKit =
-      /from\s+["'][^"']*kelir[^"']*["']/.test(src) || /from\s+["']@\/views\/kelir/.test(src);
-    if (!importsKit) { coverage.noImport++; continue; }
+      /from\s+["'][^"']*kelir[^"']*["']/.test(src) ||
+      /from\s+["']@\/views\/kelir/.test(src);
+    if (!importsKit) {
+      coverage.noImport++;
+      continue;
+    }
     coverage.consumer++;
   } else if (isKit) {
     coverage.kit++;
@@ -240,10 +421,16 @@ for (const f of files) {
   // Code rules (and "both") against the raw source.
   for (const m of rules) {
     if (m.scope === "code" || m.scope === "both") {
-      const re = new RegExp(m.re.source, m.re.flags.replace("g", "") + "g");
-      let hit;
-      while ((hit = re.exec(src)) !== null) {
-        hits.push({ rule: m.rule, why: m.why, line: lineAt(src, hit.index), excerpt: hit[0].slice(0, 60) });
+      const re = new RegExp(m.re.source, `${m.re.flags.replace("g", "")}g`);
+      for (;;) {
+        const hit = re.exec(src);
+        if (hit === null) break;
+        hits.push({
+          rule: m.rule,
+          why: m.why,
+          line: lineAt(src, hit.index),
+          excerpt: hit[0].slice(0, 60),
+        });
         if (hit[0].length === 0) break;
       }
     }
@@ -255,9 +442,10 @@ for (const f of files) {
     if (looksLikeCode(text)) continue;
     for (const m of rules) {
       if (m.scope !== "text" && m.scope !== "both") continue;
-      const re = new RegExp(m.re.source, m.re.flags.replace("g", "") + "g");
-      let hit;
-      while ((hit = re.exec(text)) !== null) {
+      const re = new RegExp(m.re.source, `${m.re.flags.replace("g", "")}g`);
+      for (;;) {
+        const hit = re.exec(text);
+        if (hit === null) break;
         hits.push({
           rule: m.rule,
           why: m.why,
@@ -271,14 +459,22 @@ for (const f of files) {
 
   // Dedupe rule+line; em dash (R-02) absorbs its copywriting variants.
   const seen = new Set();
-  const dashLines = new Set(hits.filter((h) => h.rule === "R-02").map((h) => h.line));
+  const dashLines = new Set(
+    hits.filter((h) => h.rule === "R-02").map((h) => h.line),
+  );
   for (const h of hits) {
-    if (h.rule === "antislop-copywriting--em-dashes" && dashLines.has(h.line)) continue;
+    if (h.rule === "antislop-copywriting--em-dashes" && dashLines.has(h.line))
+      continue;
     const key = `${h.rule}@${h.line}`;
     if (seen.has(key)) continue;
     seen.add(key);
     const meta = RULES.get(h.rule) ?? {};
-    const entry = { f, ...h, target: meta.target ?? "", severity: meta.severity ?? null };
+    const entry = {
+      f,
+      ...h,
+      target: meta.target ?? "",
+      severity: meta.severity ?? null,
+    };
     if (allowedLine(h.line)) allowed.push(entry);
     else err.push(entry);
   }

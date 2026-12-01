@@ -4,8 +4,8 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import type { TableProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
+import type { TableProps } from "../kelir-kit/kit-data-display-data";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
@@ -63,18 +63,22 @@ export function Table<TCell extends React.ReactNode = React.ReactNode>({
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, rowIndex) => (
-            <TableRow key={`row-${rowIndex}`} hover>
-              {row.map((cell, cellIndex) => (
-                <TableCell
-                  key={`cell-${rowIndex}-${cellIndex}`}
-                  sx={{ fontSize: sizes.cell }}
-                >
-                  {cell}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
+          {rows
+            .map((row, rowIndex) => ({ id: `row-${rowIndex}`, row }))
+            .map((entry) => (
+              <TableRow key={entry.id} hover>
+                {entry.row
+                  .map((cell, cellIndex) => ({
+                    id: `cell-${cellIndex}`,
+                    cell,
+                  }))
+                  .map((cellEntry) => (
+                    <TableCell key={cellEntry.id} sx={{ fontSize: sizes.cell }}>
+                      {cellEntry.cell}
+                    </TableCell>
+                  ))}
+              </TableRow>
+            ))}
         </TableBody>
       </MuiTable>
     </TableContainer>

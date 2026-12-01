@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import type { CalendarProps } from "../kelir-kit/kit-forms-choice";
+import { CalendarContainer } from "./calendar-container";
+import { CalendarGrid } from "./calendar-grid";
 import { CalendarHeader } from "./calendar-header";
-import { CalendarGrid, CalendarContainer } from "./calendar-grid";
 
 export function Calendar({ value, onChange }: CalendarProps) {
   const [viewDate, setViewDate] = React.useState(() => value ?? new Date());
@@ -21,8 +22,19 @@ export function Calendar({ value, onChange }: CalendarProps) {
 
   return (
     <CalendarContainer>
-      <CalendarHeader year={year} month={month} onPrev={goToPrevMonth} onNext={goToNextMonth} />
-      <CalendarGrid year={year} month={month} value={value ?? null} today={today} onChange={(d) => onChange?.(d)} />
+      <CalendarHeader
+        year={year}
+        month={month}
+        onPrev={goToPrevMonth}
+        onNext={goToNextMonth}
+      />
+      <CalendarGrid
+        year={year}
+        month={month}
+        value={value ?? null}
+        today={today}
+        onChange={(d) => onChange?.(d)}
+      />
     </CalendarContainer>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
 import Box from "@mui/material/Box";
-import type { CarouselProps } from "../kelir-kit/kit-data-display-data";
+import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
+import type { CarouselProps } from "../kelir-kit/kit-data-display-data";
 import { CarouselDots, CarouselNav } from "./carousel-controls";
 
 const convexShadow = css.shadows.convex;

@@ -1,6 +1,7 @@
-import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { createCss } from "../../kelir-kit/kit-create-css";
+import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { rounded, typography } from "./claymorphism-scale";
+
 export { rounded, typography };
 
 // Claymorphism: puffy, toy-like, thick borders + inner/outer shadows. Pastel

@@ -1,7 +1,7 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import * as React from "react";
+import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import { Button } from "./button";
 

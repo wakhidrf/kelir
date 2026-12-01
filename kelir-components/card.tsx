@@ -1,8 +1,8 @@
 import MuiCard from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
-import type { CardProps } from "../kelir-kit/kit-data-display-content";
 import { css } from "../kelir-kit/kit-create-css";
+import type { CardProps } from "../kelir-kit/kit-data-display-content";
 import { CardFlag } from "./card-flag";
 import { CardHeaderBlock } from "./card-header";
 
@@ -48,7 +48,11 @@ export function Card({
         // `overflow` MEANING (default `hidden` = old behavior). Only
         // `visible` is written inline; `hidden` keeps MUI's default
         // (zero visual change). `scrollable` cards still clip edges.
-        overflow: scrollable ? "hidden" : overflow === "visible" ? "visible" : undefined,
+        overflow: scrollable
+          ? "hidden"
+          : overflow === "visible"
+            ? "visible"
+            : undefined,
         ...(fill
           ? { height: "100%", display: "flex", flexDirection: "column" }
           : null),
@@ -76,9 +80,7 @@ export function Card({
         sx={{
           color: textPrimary,
           ...(fill ? { flex: 1, minHeight: 0 } : null),
-          ...(scrollable
-            ? { flex: 1, minHeight: 0, overflowY: "auto" }
-            : null),
+          ...(scrollable ? { flex: 1, minHeight: 0, overflowY: "auto" } : null),
         }}
       >
         {children}

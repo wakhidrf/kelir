@@ -1,6 +1,7 @@
-import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { createCss } from "../../kelir-kit/kit-create-css";
+import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { rounded, typography } from "./futuristic-glassmorphism-scale";
+
 export { rounded, typography };
 // Futuristic UI Glassmorphism: dark futuristic glass. DESIGN.md front matter
 // colors (primary #020814 / secondary #FFFFFF / tertiary #00F0FF / neutral

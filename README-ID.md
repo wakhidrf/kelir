@@ -144,6 +144,7 @@ Tiap bahasa desain membawa tipografinya sendiri, dan fontnya menyertai kit - buk
 Project Kelir memiliki **86 komponen** yang dikelompokkan ke beberapa kategori utama agar mudah merancang antarmuka yang terstruktur dan konsisten.
 
 ### 1. Input & Formulir
+
 Komponen yang menangkap interaksi pengguna dan input data dengan kontrol terintegrasi.
 
 1. **Button**: Menampilkan tombol interaktif yang mengikuti tema aktif, dengan skala KitSize tertutup bersama (xs = aksi di dalam baris tabel; lg lega; xl..3xl degrade ke lg).
@@ -168,6 +169,7 @@ Komponen yang menangkap interaksi pengguna dan input data dengan kontrol terinte
 20. **Questionnaire**: Kuesioner multi-langkah dengan pertanyaan pilihan tunggal, pilihan ganda, isian bebas, dan yang bisa dilewati, lengkap dengan indikator progres dan layar selesai.
 
 ### 2. Tampilan Data
+
 Komponen untuk menampilkan data statis, visualisasi, dan struktur pesan.
 
 21. **Accordion**: Panel konten vertikal bertumpuk yang bisa diciutkan atau dikembangkan.
@@ -200,6 +202,7 @@ Komponen untuk menampilkan data statis, visualisasi, dan struktur pesan.
 48. **Typography**: Styling teks khusus untuk heading, paragraf, dan label kecil demi konsistensi, dengan segmen inline berhias untuk satu heading.
 
 ### 3. Navigasi
+
 Komponen yang memandu pergerakan pengguna saat menjelajahi aplikasi.
 
 49. **Breadcrumb**: Jejak hierarki halaman aktif sebagai panduan untuk kembali.
@@ -210,6 +213,7 @@ Komponen yang memandu pergerakan pengguna saat menjelajahi aplikasi.
 54. **Sidebar**: Panel navigasi samping yang bisa dikustomisasi dengan header, badan menu, dan footer.
 
 ### 4. Umpan Balik & Overlay
+
 Komponen untuk notifikasi status, dialog interupsi, dan panduan melayang.
 
 55. **Alert**: Peringatan kontekstual untuk menarik perhatian pengguna (info, sukses, kritis).
@@ -226,6 +230,7 @@ Komponen untuk notifikasi status, dialog interupsi, dan panduan melayang.
 66. **Tooltip**: Penjelasan teks mini yang muncul saat elemen di-hover.
 
 ### 5. Tata Letak
+
 Komponen yang membentuk struktur dan penempatan elemen.
 
 67. **Direction**: Provider konteks untuk arah baca teks (LTR - kiri ke kanan, atau RTL - kanan ke kiri).

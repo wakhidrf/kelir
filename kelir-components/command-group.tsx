@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
-import type { CommandGroup } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
+import type { CommandGroup } from "../kelir-kit/kit-navigation-chrome";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
@@ -49,7 +49,9 @@ export function CommandGroupItems({ group }: CommandGroupItemsProps) {
           }}
         >
           {item.icon && (
-            <Box component="span" sx={{ color: css.colors.primary }}>{item.icon}</Box>
+            <Box component="span" sx={{ color: css.colors.primary }}>
+              {item.icon}
+            </Box>
           )}
           <Box component="span">{item.label}</Box>
         </Box>

@@ -29,9 +29,21 @@ export function getIconButtonStyles({
     // Kit sizing: md = today's behavior (zero visual change); xs tighter, lg..3xl
     // share the lg frame.
     padding:
-      size === "xs" ? "0.25rem" : size === "sm" ? "0.5rem" : size === "md" ? "0.625rem" : "0.75rem",
+      size === "xs"
+        ? "0.25rem"
+        : size === "sm"
+          ? "0.5rem"
+          : size === "md"
+            ? "0.625rem"
+            : "0.75rem",
     minWidth:
-      size === "xs" ? "1.75rem" : size === "sm" ? "2rem" : size === "md" ? "2.5rem" : "3rem",
+      size === "xs"
+        ? "1.75rem"
+        : size === "sm"
+          ? "2rem"
+          : size === "md"
+            ? "2.5rem"
+            : "3rem",
     transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
     fontFamily: "inherit",
   };

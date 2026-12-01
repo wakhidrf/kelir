@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { SpacerProps } from "../kelir-kit/kit-layout";
 import { css } from "../kelir-kit/kit-create-css";
+import type { SpacerProps } from "../kelir-kit/kit-layout";
 
 const sizes = {
   xs: css.layout.space.xs,

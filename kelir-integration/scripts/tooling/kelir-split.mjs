@@ -7,6 +7,10 @@
 // Usage:
 //   node src/views/kelir/kelir-integration/scripts/tooling/kelir-split.mjs [--max=100]
 //
+// When a file is over the limit the gate prints SPLIT_GUIDE below: the correct
+// way to split (by responsibility, pieces in a same-named subfolder, the
+// original kept as a thin compositor - never a barrel or index.ts).
+//
 // No dependencies. Exits 1 when a file exceeds the limit.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -39,9 +43,25 @@ if (!Number.isInteger(MAX) || MAX < 1) {
 
 const rel = (p) => relative(ROOT, p).split(sep).join("/");
 
+// Printed when the gate fails so the fix follows one convention (issue #110).
+const SPLIT_GUIDE = [
+  `How to split a file over ${MAX} lines (kelir-split):`,
+  `  1. Split by responsibility - one reason to change per file, each <= ${MAX} lines.`,
+  `  2. Move the pieces into a subfolder named after the file:`,
+  `       foo.ts  ->  foo/alpha.ts, foo/beta.ts, foo/types.ts`,
+  `  3. Keep foo.ts as a thin compositor: import the pieces and combine them`,
+  `     (a declaration such as: export const X = { ...a, ...b }).`,
+  `     Do NOT turn it into a pure re-export barrel and do NOT add an index.ts -`,
+  `     barrels are banned (kelir-barrel).`,
+  `  4. Point consumers at the concrete files and update their imports.`,
+  `  5. A "kelir-allow: <reason>" line in the first 3 lines is only for generated`,
+  `     or vendored files that must stay single-file - never to dodge a real split.`,
+].join("\n");
+
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     const stat = statSync(full);
     if (stat.isDirectory()) walk(full, out);
@@ -73,7 +93,10 @@ function allowReason(file) {
   return null;
 }
 
-const withReason = violations.map((v) => ({ ...v, reason: allowReason(v.file) }));
+const withReason = violations.map((v) => ({
+  ...v,
+  reason: allowReason(v.file),
+}));
 const blocked = withReason.filter((v) => !v.reason);
 const allowed = withReason.filter((v) => v.reason);
 
@@ -95,10 +118,13 @@ printReport({
       location: rel(file),
       rule: "file-length",
       message: `${lines} lines (limit ${MAX})`,
-      suggestion: "split by responsibility (do not raise the limit without a reason)",
+      suggestion: "split by responsibility - see the guide below",
     })),
   ],
   emptyText: `(all files are <= ${MAX} lines)`,
   scope: { "files scanned": files.length, "line limit": MAX },
 });
-if (blocked.length > 0) process.exit(1);
+if (blocked.length > 0) {
+  console.log(`\n${SPLIT_GUIDE}`);
+  process.exit(1);
+}

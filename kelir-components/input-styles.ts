@@ -1,6 +1,6 @@
 import type * as React from "react";
-import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
+import type { KitSize } from "../kelir-kit/kit-size";
 
 const concaveShadow = css.shadows.concave;
 const neumorphicBg = css.colors.surface;

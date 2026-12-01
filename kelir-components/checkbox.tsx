@@ -1,7 +1,7 @@
-import MuiCheckbox from "@mui/material/Checkbox";
 import Box from "@mui/material/Box";
-import type { CheckboxProps } from "../kelir-kit/kit-forms-choice";
+import MuiCheckbox from "@mui/material/Checkbox";
 import { css } from "../kelir-kit/kit-create-css";
+import type { CheckboxProps } from "../kelir-kit/kit-forms-choice";
 
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
@@ -48,7 +48,9 @@ export function Checkbox({
         }}
       />
       {label && (
-        <Box component="span" sx={{ color: textPrimary, fontSize: "14px" }}>{label}</Box>
+        <Box component="span" sx={{ color: textPrimary, fontSize: "14px" }}>
+          {label}
+        </Box>
       )}
     </Box>
   );

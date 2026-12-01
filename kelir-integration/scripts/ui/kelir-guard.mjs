@@ -36,21 +36,35 @@
 // own style (suppressed findings are reported as ALLOW, never silent).
 // Version: see kelir-version.mjs (bump the minor on rule changes that add
 // errors, so consumers can pin a known-good kit tag).
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
-import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
-  BOLD,
-  RESET,
   allowReasonNear,
+  BOLD,
   printReport,
   printTable,
+  RESET,
 } from "../kelir-report.mjs";
+import { TOOLS_VERSION } from "../kelir-version.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..", "..");
+const ROOT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+);
 const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
 const KELIR_COMP = join(KELIR, "kelir-components");
@@ -59,22 +73,34 @@ const FIX = process.argv.includes("--fix");
 const DRY_RUN = process.argv.includes("--dry-run");
 const NO_CONFIG = process.argv.includes("--no-config");
 
-const BANNED_PROPS = ["style", "sx", "className", "slotProps", "classes", "components", "componentsProps", "slot"];
+const BANNED_PROPS = [
+  "style",
+  "sx",
+  "className",
+  "slotProps",
+  "classes",
+  "components",
+  "componentsProps",
+  "slot",
+];
 
 // Rule catalog for --explain (issue #114). Each error carries a rule id; the
 // suggestion names the concrete token/component to use.
 const DOCS = "https://github.com/wakhidrf/kelir/blob/main/README.md";
 const RULES = {
   "raw-tag": {
-    summary: "Raw intrinsic layout/text tags are forbidden; render a kit component.",
+    summary:
+      "Raw intrinsic layout/text tags are forbidden; render a kit component.",
     docs: `${DOCS}#5-usage-rules`,
   },
   className: {
-    summary: "className on an intrinsic is consumer CSS (§3); use a kit component.",
+    summary:
+      "className on an intrinsic is consumer CSS (§3); use a kit component.",
     docs: `${DOCS}#5-usage-rules`,
   },
   style: {
-    summary: "Inline style is consumer styling (§3); visuals belong to the kit.",
+    summary:
+      "Inline style is consumer styling (§3); visuals belong to the kit.",
     docs: `${DOCS}#5-usage-rules`,
   },
   "heuristic-slot": {
@@ -88,7 +114,8 @@ const RULES = {
     docs: `${DOCS}#5-usage-rules`,
   },
   "consumer-style": {
-    summary: "Consumer <style> blocks are forbidden (§3); use a kit prop or the theme.",
+    summary:
+      "Consumer <style> blocks are forbidden (§3); use a kit prop or the theme.",
     docs: `${DOCS}#5-usage-rules`,
   },
   "data-attr": {
@@ -109,11 +136,13 @@ const RULES = {
     docs: `${DOCS}#anti-slop-rulebook-for-ai-assistants`,
   },
   rgba: {
-    summary: "Hardcoded rgb()/rgba() colors are forbidden; use a css.* color token.",
+    summary:
+      "Hardcoded rgb()/rgba() colors are forbidden; use a css.* color token.",
     docs: `${DOCS}#anti-slop-rulebook-for-ai-assistants`,
   },
   "box-shadow": {
-    summary: "Raw box-shadow is forbidden; use css.shadows.* (card/convex/concave).",
+    summary:
+      "Raw box-shadow is forbidden; use css.shadows.* (card/convex/concave).",
     docs: `${DOCS}#anti-slop-rulebook-for-ai-assistants`,
   },
   "font-family": {
@@ -182,24 +211,71 @@ const TAG_KIT = {
 // (for children: string components) its children are plain text. Anything else
 // stays an ERROR so the consumer decides; the report lists what was skipped.
 const TYPOGRAPHY_ATTRS = [
-  "variant", "variantMd", "variantMobile", "tone", "font", "as", "level",
-  "align", "truncate", "breakAll", "tracking", "segments", "id", "aria-label",
+  "variant",
+  "variantMd",
+  "variantMobile",
+  "tone",
+  "font",
+  "as",
+  "level",
+  "align",
+  "truncate",
+  "breakAll",
+  "tracking",
+  "segments",
+  "id",
+  "aria-label",
 ];
 const TEXT_VARIANTS = { h1: "h1", h2: "h2", h3: "h3" };
 const FIX_TAGS = {
   input: {
     component: "Input",
-    attrs: ["value", "defaultValue", "onChange", "placeholder", "type", "disabled", "size", "id", "aria-label"],
+    attrs: [
+      "value",
+      "defaultValue",
+      "onChange",
+      "placeholder",
+      "type",
+      "disabled",
+      "size",
+      "id",
+      "aria-label",
+    ],
     void: true,
   },
   textarea: {
     component: "Textarea",
-    attrs: ["label", "error", "helperText", "value", "defaultValue", "onChange", "placeholder", "rows", "disabled", "id", "aria-label"],
+    attrs: [
+      "label",
+      "error",
+      "helperText",
+      "value",
+      "defaultValue",
+      "onChange",
+      "placeholder",
+      "rows",
+      "disabled",
+      "id",
+      "aria-label",
+    ],
     void: true,
   },
   button: {
     component: "Button",
-    attrs: ["children", "startIcon", "endIcon", "endContent", "variant", "align", "size", "onClick", "type", "disabled", "id", "aria-label"],
+    attrs: [
+      "children",
+      "startIcon",
+      "endIcon",
+      "endContent",
+      "variant",
+      "align",
+      "size",
+      "onClick",
+      "type",
+      "disabled",
+      "id",
+      "aria-label",
+    ],
     textOnly: true,
   },
   label: {
@@ -207,10 +283,39 @@ const FIX_TAGS = {
     attrs: ["htmlFor", "id", "aria-label"],
     textOnly: true,
   },
-  a: { component: "Link", attrs: ["href", "external", "icon", "id", "aria-label"], requires: ["href"] },
-  img: { component: "Image", attrs: ["src", "alt", "height", "fluid", "maxHeight", "maxWidth", "fit", "radius", "fill", "priority", "id", "aria-label"], requires: ["src"], void: true },
-  hr: { component: "Separator", attrs: ["label", "orientation", "id", "aria-label"], void: true },
-  blockquote: { component: "Quote", attrs: ["variant", "align", "id", "aria-label"] },
+  a: {
+    component: "Link",
+    attrs: ["href", "external", "icon", "id", "aria-label"],
+    requires: ["href"],
+  },
+  img: {
+    component: "Image",
+    attrs: [
+      "src",
+      "alt",
+      "height",
+      "fluid",
+      "maxHeight",
+      "maxWidth",
+      "fit",
+      "radius",
+      "fill",
+      "priority",
+      "id",
+      "aria-label",
+    ],
+    requires: ["src"],
+    void: true,
+  },
+  hr: {
+    component: "Separator",
+    attrs: ["label", "orientation", "id", "aria-label"],
+    void: true,
+  },
+  blockquote: {
+    component: "Quote",
+    attrs: ["variant", "align", "id", "aria-label"],
+  },
 };
 for (const tag of ["p", "span", "h1", "h2", "h3"]) {
   const variant = TEXT_VARIANTS[tag];
@@ -280,7 +385,7 @@ function printExplain(rule) {
     byFile.set(key, (byFile.get(key) ?? 0) + 1);
   }
   console.log("");
-  console.log(BOLD + "Affected files" + RESET);
+  console.log(`${BOLD}Affected files${RESET}`);
   printTable(
     [
       { key: "location", label: "LOCATION" },
@@ -297,7 +402,7 @@ function printExplain(rule) {
       if (tag) byTag.set(tag, (byTag.get(tag) ?? 0) + 1);
     }
     console.log("");
-    console.log(BOLD + "Tag map" + RESET);
+    console.log(`${BOLD}Tag map${RESET}`);
     printTable(
       [
         { key: "tag", label: "TAG" },
@@ -328,19 +433,57 @@ function ruleSeverity(rule) {
 // layout/text tags that already have a kit component = ERROR; one recorded
 // exception: html/body in src/app/layout.tsx (a Next.js requirement).
 const RAW_TAGS = new Set([
-  "div", "section", "main", "header", "footer", "nav", "article", "aside",
-  "span", "p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li",
-  "blockquote", "figure", "figcaption", "hr",
+  "div",
+  "section",
+  "main",
+  "header",
+  "footer",
+  "nav",
+  "article",
+  "aside",
+  "span",
+  "p",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "ul",
+  "ol",
+  "li",
+  "blockquote",
+  "figure",
+  "figcaption",
+  "hr",
   // Tables and interactive controls are also required to use the kit. `strong`/`em`/`b`/`i`
   // are deliberately left out for now: the kit has no bold/italic text
   // component yet, and the Markdown parser uses those inline elements for
   // semantics (issue #110).
-  "table", "thead", "tbody", "tfoot", "tr", "td", "th", "caption",
-  "colgroup", "col", "form", "fieldset", "legend", "button", "label",
-  "a", "input", "select", "textarea", "option", "optgroup", "img",
+  "table",
+  "thead",
+  "tbody",
+  "tfoot",
+  "tr",
+  "td",
+  "th",
+  "caption",
+  "colgroup",
+  "col",
+  "form",
+  "fieldset",
+  "legend",
+  "button",
+  "label",
+  "a",
+  "input",
+  "select",
+  "textarea",
+  "option",
+  "optgroup",
+  "img",
 ]);
 const EXEMPT_FILES = new Set(["src/app/layout.tsx"]);
-
 
 // Contract component names (single source kelir-kit/kit-*.ts — same derivation
 // as check-grit-sync): prop rules apply only to these names. The §5 contract is
@@ -378,8 +521,10 @@ const KIT_SOURCES = readdirSync(KIT_DIR)
   .map((f) => readFileSync(join(KIT_DIR, f), "utf8"))
   .join("\n");
 const KELIR_NAMES = new Set(
-  [...KIT_SOURCES.matchAll(/^export interface (\w+)Props/gm)].map(
-    (m) => (m[1] === "KelirProviderProps" ? "KelirProvider" : m[1].replace(/Props$/, "")),
+  [...KIT_SOURCES.matchAll(/^export interface (\w+)Props/gm)].map((m) =>
+    m[1] === "KelirProviderProps"
+      ? "KelirProvider"
+      : m[1].replace(/Props$/, ""),
   ),
 );
 
@@ -397,7 +542,8 @@ if (config.error) {
   console.error(`kelir-guard: ${config.error}`);
   process.exit(2);
 }
-for (const note of config.invalid) console.error(`kelir-guard: ignoring ${note}`);
+for (const note of config.invalid)
+  console.error(`kelir-guard: ignoring ${note}`);
 
 // kelir-allow: <reason> on the flagged line or up to 2 lines above it.
 // Parsing lives in kelir-report.mjs so CRLF checkouts keep working (issue #118).
@@ -431,8 +577,9 @@ function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
     const p = join(dir, e);
     const s = statSync(p);
-    if (s.isDirectory()) { if (e !== "node_modules") walk(p, out); }
-    else if (/\.(tsx?|jsx?|css|mdx?)$/.test(e)) out.push(p);
+    if (s.isDirectory()) {
+      if (e !== "node_modules") walk(p, out);
+    } else if (/\.(tsx?|jsx?|css|mdx?)$/.test(e)) out.push(p);
   }
   return out;
 }
@@ -453,13 +600,22 @@ const add = (list, file, line, msg, rule, suggestion) => {
   }
   // A WARN rule listed in .kelirrc is reported as ALLOW (never hidden).
   if (list === warn && suppressedBy(config, "kelir-guard", rule)) {
-    suppressed.push({ file, line, msg, rule, suggestion, reason: CONFIG_REASON });
+    suppressed.push({
+      file,
+      line,
+      msg,
+      rule,
+      suggestion,
+      reason: CONFIG_REASON,
+    });
     return;
   }
   list.push({ file, line, msg, rule, suggestion });
 };
 
-function lineNo(src, idx) { return src.slice(0, idx).split("\n").length; }
+function lineNo(src, idx) {
+  return src.slice(0, idx).split("\n").length;
+}
 
 // 1+2. Consumer: files outside kelir that import kelir-* + banned props.
 // Syntax level (issue #27): blank comments + string/regex contents first
@@ -486,40 +642,117 @@ function blankNonCode(src) {
     const s = cur().t;
     if (s === "code" || s === "tplExpr" || s === "regex") {
       if (s === "regex") {
-        if (c === "\\") { out[i] = " "; out[i + 1] = " "; i += 2; continue; }
-        if (c === "[") { cur().cls = true; out[i] = " "; i++; continue; }
-        if (c === "]") { cur().cls = false; out[i] = " "; i++; continue; }
-        if (c === "/" && !cur().cls) { out[i] = " "; i++; st.pop(); continue; }
+        if (c === "\\") {
+          out[i] = " ";
+          out[i + 1] = " ";
+          i += 2;
+          continue;
+        }
+        if (c === "[") {
+          cur().cls = true;
+          out[i] = " ";
+          i++;
+          continue;
+        }
+        if (c === "]") {
+          cur().cls = false;
+          out[i] = " ";
+          i++;
+          continue;
+        }
+        if (c === "/" && !cur().cls) {
+          out[i] = " ";
+          i++;
+          st.pop();
+          continue;
+        }
         out[i] = c === "\n" ? "\n" : " ";
         i++;
         continue;
       }
-      if (two === "//") { st.push({ t: "line" }); out[i] = " "; out[i + 1] = " "; i += 2; continue; }
-      if (two === "/*") { st.push({ t: "block" }); out[i] = " "; out[i + 1] = " "; i += 2; continue; }
-      if (c === "'" || c === '"' || c === "`") { st.push({ t: c === "'" ? "sq" : c === '"' ? "dq" : "tpl" }); out[i] = c; i++; continue; }
-      if (c === "/" && "=(,:[!&|?{};".includes(prevCode())) { st.push({ t: "regex", cls: false }); out[i] = " "; i++; continue; }
-      if (s === "tplExpr" && c === "{") { cur().d++; out[i] = c; i++; continue; }
+      if (two === "//") {
+        st.push({ t: "line" });
+        out[i] = " ";
+        out[i + 1] = " ";
+        i += 2;
+        continue;
+      }
+      if (two === "/*") {
+        st.push({ t: "block" });
+        out[i] = " ";
+        out[i + 1] = " ";
+        i += 2;
+        continue;
+      }
+      if (c === "'" || c === '"' || c === "`") {
+        st.push({ t: c === "'" ? "sq" : c === '"' ? "dq" : "tpl" });
+        out[i] = c;
+        i++;
+        continue;
+      }
+      if (c === "/" && "=(,:[!&|?{};".includes(prevCode())) {
+        st.push({ t: "regex", cls: false });
+        out[i] = " ";
+        i++;
+        continue;
+      }
+      if (s === "tplExpr" && c === "{") {
+        cur().d++;
+        out[i] = c;
+        i++;
+        continue;
+      }
       if (s === "tplExpr" && c === "}") {
-        out[i] = c; i++;
+        out[i] = c;
+        i++;
         if (--cur().d === 0) st.pop();
         continue;
       }
-      out[i] = c; i++; continue;
+      out[i] = c;
+      i++;
+      continue;
     }
     if (s === "line") {
-      if (c === "\n") { out[i] = c; st.pop(); } else out[i] = " ";
-      i++; continue;
+      if (c === "\n") {
+        out[i] = c;
+        st.pop();
+      } else out[i] = " ";
+      i++;
+      continue;
     }
     if (s === "block") {
-      if (two === "*/") { out[i] = " "; out[i + 1] = " "; i += 2; st.pop(); }
-      else { out[i] = c === "\n" ? "\n" : " "; i++; }
+      if (two === "*/") {
+        out[i] = " ";
+        out[i + 1] = " ";
+        i += 2;
+        st.pop();
+      } else {
+        out[i] = c === "\n" ? "\n" : " ";
+        i++;
+      }
       continue;
     }
     // sq | dq | tpl: blank the content, keep the delimiters.
-    if (c === "\\") { out[i] = " "; out[i + 1] = " "; i += 2; continue; }
+    if (c === "\\") {
+      out[i] = " ";
+      out[i + 1] = " ";
+      i += 2;
+      continue;
+    }
     const q = s === "sq" ? "'" : s === "dq" ? '"' : "`";
-    if (c === q) { out[i] = c; st.pop(); i++; continue; }
-    if (s === "tpl" && two === "${") { out[i] = "$"; out[i + 1] = "{"; i += 2; st.push({ t: "tplExpr", d: 1 }); continue; }
+    if (c === q) {
+      out[i] = c;
+      st.pop();
+      i++;
+      continue;
+    }
+    if (s === "tpl" && two === "${") {
+      out[i] = "$";
+      out[i + 1] = "{";
+      i += 2;
+      st.push({ t: "tplExpr", d: 1 });
+      continue;
+    }
     out[i] = c === "\n" ? "\n" : " ";
     i++;
   }
@@ -532,8 +765,9 @@ function blankNonCode(src) {
 function scanJsxTags(blank) {
   const hits = [];
   const re = /<([A-Za-z][\w.]*)/g;
-  let m;
-  while ((m = re.exec(blank)) !== null) {
+  for (;;) {
+    const m = re.exec(blank);
+    if (m === null) break;
     const tag = m[1];
     let i = m.index + 1 + tag.length;
     let depth = 0;
@@ -541,9 +775,12 @@ function scanJsxTags(blank) {
     while (i < blank.length) {
       const c = blank[i];
       if (c === "{" || c === "(" || c === "[") depth++;
-      else if (c === "}" || c === ")" || c === "]") depth = Math.max(0, depth - 1);
-      else if (c === ">" && depth === 0) { end = i; break; }
-      else if (c === "<" && depth === 0) break;
+      else if (c === "}" || c === ")" || c === "]")
+        depth = Math.max(0, depth - 1);
+      else if (c === ">" && depth === 0) {
+        end = i;
+        break;
+      } else if (c === "<" && depth === 0) break;
       i++;
     }
     if (end === -1) continue;
@@ -614,10 +851,17 @@ function planTagFix(tag, occurrences, src, blank) {
     if (reason) return { reason: `${reason} (line ${lineNo(src, occ.index)})` };
     if (!spec.void) {
       const close = blank.indexOf(`</${tag}`, occ.end + 1);
-      if (close === -1) return { reason: `unclosed <${tag}> (line ${lineNo(src, occ.index)})` };
+      if (close === -1)
+        return { reason: `unclosed <${tag}> (line ${lineNo(src, occ.index)})` };
       if (spec.textOnly && /[<{]/.test(src.slice(occ.end + 1, close)))
-        return { reason: `children are not plain text (line ${lineNo(src, occ.index)})` };
-      edits.push({ start: close, end: close + 2 + tag.length, text: `</${spec.component}` });
+        return {
+          reason: `children are not plain text (line ${lineNo(src, occ.index)})`,
+        };
+      edits.push({
+        start: close,
+        end: close + 2 + tag.length,
+        text: `</${spec.component}`,
+      });
     }
     edits.push({
       start: occ.index,
@@ -634,8 +878,9 @@ function injectImport(src, name, spec) {
   const importRe = /^import\s+([^;]*?)\s+from\s+["']([^"']+)["'];?/gm;
   let lastEnd = 0;
   let named = null;
-  let m;
-  while ((m = importRe.exec(src)) !== null) {
+  for (;;) {
+    const m = importRe.exec(src);
+    if (m === null) break;
     lastEnd = importRe.lastIndex;
     if (m[2] !== spec) continue;
     const clause = m[1].trim();
@@ -699,26 +944,43 @@ function applyFixes(src, blank, tags) {
 
   edits.sort((a, b) => b.start - a.start);
   let next = src;
-  for (const edit of edits) next = next.slice(0, edit.start) + edit.text + next.slice(edit.end);
-  for (const component of components) next = injectImport(next, component, importSpec(component));
+  for (const edit of edits)
+    next = next.slice(0, edit.start) + edit.text + next.slice(edit.end);
+  for (const component of components)
+    next = injectImport(next, component, importSpec(component));
   return { applied, skipped, next };
 }
 
 for (const f of walk(SRC)) {
-  if (inKelir(f)) { if (/\.(tsx|jsx)$/.test(f)) scope.kitInternal++; continue; }
+  if (inKelir(f)) {
+    if (/\.(tsx|jsx)$/.test(f)) scope.kitInternal++;
+    continue;
+  }
   if (!/\.(tsx|jsx)$/.test(f)) continue;
   const src = readFileSync(f, "utf8");
-  if (!/from\s+["'][^"']*kelir[^"']*["']/.test(src) && !/from\s+["']@\/views\/kelir/.test(src)) { scope.noImport++; continue; }
+  if (
+    !/from\s+["'][^"']*kelir[^"']*["']/.test(src) &&
+    !/from\s+["']@\/views\/kelir/.test(src)
+  ) {
+    scope.noImport++;
+    continue;
+  }
   scope.scanned++;
   // Identifiers imported from kelir (validates kit-owned <style>).
   const kelirImports = new Set();
-  for (const im of src.matchAll(/import\s+([\s\S]*?)\s+from\s+["'][^"']*kelir[^"']*["']/g)) {
+  for (const im of src.matchAll(
+    /import\s+([\s\S]*?)\s+from\s+["'][^"']*kelir[^"']*["']/g,
+  )) {
     const def = /^\s*([A-Za-z_$][\w$]*)/.exec(im[1]);
     if (def) kelirImports.add(def[1]);
     const braces = /\{([^}]*)\}/.exec(im[1]);
     if (braces)
       for (const part of braces[1].split(",")) {
-        const name = part.trim().split(/\s+as\s+/).pop().trim();
+        const name = part
+          .trim()
+          .split(/\s+as\s+/)
+          .pop()
+          .trim();
         if (name) kelirImports.add(name);
       }
   }
@@ -792,7 +1054,9 @@ for (const f of walk(SRC)) {
         "move these rules into a kit prop (e.g. Stack gap, Card title) or the theme",
       );
   }
-  const dataAttrs = [...src.matchAll(/data-[a-z-]+\s*=/g)].map((m) => m[0].split("=")[0].trim());
+  const dataAttrs = [...src.matchAll(/data-[a-z-]+\s*=/g)].map((m) =>
+    m[0].split("=")[0].trim(),
+  );
   const foreignData = dataAttrs.filter((a) => !a.startsWith("data-kelir-"));
   if (foreignData.length > 0 && /(style|StyleSheet|css)/.test(src))
     add(
@@ -810,15 +1074,30 @@ for (const f of walk(SRC)) {
   if (FIX && !exempt) {
     const { applied, skipped, next } = applyFixes(src, blank, tags);
     for (const change of applied) {
-      fixes.push({ file: f, tag: change.tag, component: change.component, count: change.count, line: change.line });
+      fixes.push({
+        file: f,
+        tag: change.tag,
+        component: change.component,
+        count: change.count,
+        line: change.line,
+      });
       for (let i = err.length - 1; i >= 0; i--) {
         const entry = err[i];
-        if (entry.file === f && entry.rule === "raw-tag" && entry.msg.includes(`<${change.tag}>`))
+        if (
+          entry.file === f &&
+          entry.rule === "raw-tag" &&
+          entry.msg.includes(`<${change.tag}>`)
+        )
           err.splice(i, 1);
       }
     }
     for (const skip of skipped)
-      skips.push({ file: f, tag: skip.tag, reason: skip.reason, count: skip.count });
+      skips.push({
+        file: f,
+        tag: skip.tag,
+        reason: skip.reason,
+        count: skip.count,
+      });
     if (applied.length > 0) {
       if (DRY_RUN) planned.add(f);
       else {
@@ -969,7 +1248,11 @@ printReport({
     "without kelir import": scope.noImport,
     "warn suppressed (.kelirrc)": suppressed.length,
     ...(fixes.length > 0
-      ? { [DRY_RUN ? "files planned" : "files rewritten"]: DRY_RUN ? planned.size : rewritten.size }
+      ? {
+          [DRY_RUN ? "files planned" : "files rewritten"]: DRY_RUN
+            ? planned.size
+            : rewritten.size,
+        }
       : {}),
   },
 });
@@ -993,7 +1276,7 @@ if (fixes.length > 0) {
 
 if (skips.length > 0) {
   console.log("");
-  console.log(BOLD + "Skipped (manual review)" + RESET);
+  console.log(`${BOLD}Skipped (manual review)${RESET}`);
   printTable(
     [
       { key: "location", label: "LOCATION" },

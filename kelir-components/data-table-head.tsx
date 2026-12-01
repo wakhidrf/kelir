@@ -1,18 +1,14 @@
 "use client";
 
+import MuiTableCell from "@mui/material/TableCell";
 import MuiTableHead from "@mui/material/TableHead";
 import MuiTableRow from "@mui/material/TableRow";
-import MuiTableCell from "@mui/material/TableCell";
-import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
+import type { DataTableProps } from "../kelir-kit/kit-data-display-data";
 
 const textSecondary = css.colors.textSecondary;
 
-export function TableHead({
-  columns,
-}: {
-  columns: DataTableProps["columns"];
-}) {
+export function TableHead({ columns }: { columns: DataTableProps["columns"] }) {
   return (
     <MuiTableHead>
       <MuiTableRow>

@@ -1,7 +1,7 @@
-import MuiSwitch from "@mui/material/Switch";
 import Box from "@mui/material/Box";
-import type { SwitchProps } from "../kelir-kit/kit-forms-choice";
+import MuiSwitch from "@mui/material/Switch";
 import { css } from "../kelir-kit/kit-create-css";
+import type { SwitchProps } from "../kelir-kit/kit-forms-choice";
 
 const textPrimary = css.colors.textPrimary;
 

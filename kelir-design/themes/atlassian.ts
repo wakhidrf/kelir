@@ -1,6 +1,7 @@
-import { minimalMotion } from "../../kelir-kit/kit-motion-tokens";
 import { createCss } from "../../kelir-kit/kit-create-css";
+import { minimalMotion } from "../../kelir-kit/kit-motion-tokens";
 import { rounded, typography } from "./atlassian-scale";
+
 export { rounded, typography };
 
 // Atlassian Design System: clarity, consistency, and purposeful density.
@@ -43,7 +44,8 @@ export const css = createCss(variants, shadows, rounded, minimalMotion);
 export const tokens = {
   version: "alpha",
   name: "Atlassian Design System",
-  description: "Clarity, consistency, and purposeful density for enterprise UI.",
+  description:
+    "Clarity, consistency, and purposeful density for enterprise UI.",
   colors: {
     primary: variants.primary,
     secondary: variants.secondary,

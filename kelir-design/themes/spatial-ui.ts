@@ -1,6 +1,7 @@
-import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { createCss } from "../../kelir-kit/kit-create-css";
+import { springMotion } from "../../kelir-kit/kit-motion-tokens";
 import { rounded, typography } from "./spatial-ui-scale";
+
 export { rounded, typography };
 // Spatial UI (VisionOS): frosted white glass primary #FFFFFF per DESIGN.md
 // front matter (only primary is defined; the rest are derived). Light scheme

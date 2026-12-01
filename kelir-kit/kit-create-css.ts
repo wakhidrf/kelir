@@ -2,16 +2,16 @@
 // Split out of kelir-variants.ts (SRP, <= 100 lines); the kelir-variants.ts
 // barrel re-exports them. Behavior is unchanged.
 
-import { layout } from "./kit-layout-tokens";
-import type { KelirMotionTokens } from "./kit-motion-types";
-import { easeMotion } from "./kit-motion-tokens";
 import { buildMotionTokens, buildTypographyTokens } from "./kit-css-sections";
+import { layout } from "./kit-layout-tokens";
+import { easeMotion } from "./kit-motion-tokens";
+import type { KelirMotionTokens } from "./kit-motion-types";
+import { overlay, rounded, shadows, variants } from "./kit-variant-values";
 import type {
   KelirRounded,
   KelirShadows,
   KelirVariants,
 } from "./kit-variants-types";
-import { rounded, shadows, variants, overlay } from "./kit-variant-values";
 
 const color = (name: string, fallback: string) =>
   `var(--color-${name}, ${fallback})`;
