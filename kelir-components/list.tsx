@@ -1,3 +1,5 @@
+"use client";
+
 import MuiBox from "@mui/material/Box";
 import type { ListProps } from "../kelir-kit/kit-data-display-text";
 import { css } from "../kelir-kit/kit-create-css";

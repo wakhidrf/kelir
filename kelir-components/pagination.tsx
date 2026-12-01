@@ -1,3 +1,5 @@
+"use client";
+
 import MuiPagination from "@mui/material/Pagination";
 import type { PaginationProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";

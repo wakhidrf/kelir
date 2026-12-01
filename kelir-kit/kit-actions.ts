@@ -34,11 +34,12 @@ export interface ButtonProps {
   // Content alignment (full-width buttons e.g. nav): center (default), start,
   // or end. Logical values (LTR+RTL). `justify` excluded (never a full-width block).
   align?: Extract<KitAlign, "start" | "center" | "end">;
-  // Kit-owned sizes (shared KitSize): xs tightest (in-table), sm tight, md
-  // (default) = today, lg roomy; xl..3xl degrade to lg. Closed, no free numbers.
+  // Kit-owned sizes: xs tightest, sm tight, md default, lg roomy; xl..3xl degrade to lg.
   size?: KitSize;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   type?: KitButtonType;
+  // Outer <form> id: native submit + validation.
+  form?: string;
   disabled?: boolean;
   // Allowed, BUT must prefix the visible text (WCAG 2.5.3 Label in Name).
   // React 19 types tolerate all aria-* so rejection can't be type-tested
@@ -47,7 +48,6 @@ export interface ButtonProps {
   "aria-describedby"?: string;
   id?: string;
 }
-
 // 10c. Icon - decorative icon wrapper (P1c STYLE.md 6): color from token
 // (`tone`) + size from kit scale (`size`); icon element via `children`. No
 // `aria-label` = decorative; accessible label stays with the parent link/button.

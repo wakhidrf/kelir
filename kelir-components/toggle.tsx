@@ -1,3 +1,5 @@
+"use client";
+
 import MuiToggleButton from "@mui/material/ToggleButton";
 import * as React from "react";
 import type { ToggleProps } from "../kelir-kit/kit-forms-choice";
