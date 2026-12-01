@@ -1,4 +1,4 @@
-import { grid } from "./kelir-atmosphere-types";
+import { grid } from "./types";
 
 export const ATMOSPHERE_GROUP_A = {
   atlassian: {
