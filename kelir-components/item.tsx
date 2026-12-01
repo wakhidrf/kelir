@@ -2,8 +2,8 @@ import MuiBox from "@mui/material/Box";
 import MuiListItem from "@mui/material/ListItem";
 import MuiListItemAvatar from "@mui/material/ListItemAvatar";
 import MuiListItemText from "@mui/material/ListItemText";
-import type { ItemProps } from "../kelir-kit/kit-data-display-content";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ItemProps } from "../kelir-kit/kit-data-display-content";
 
 export function Item({
   title,

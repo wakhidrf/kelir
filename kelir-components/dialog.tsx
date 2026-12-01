@@ -2,8 +2,8 @@ import MuiDialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import type { DialogProps } from "../kelir-kit/kit-misc-overlay";
 import { css } from "../kelir-kit/kit-create-css";
+import type { DialogProps } from "../kelir-kit/kit-misc-overlay";
 
 const convexShadow = css.shadows.convex;
 const neumorphicBg = css.colors.surface;

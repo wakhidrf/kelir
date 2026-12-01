@@ -3,8 +3,8 @@
 // into the final kit stylesheet. Behavior is unchanged.
 
 import { layoutVars } from "../kelir-kit/kit-layout-vars";
-import { hideBeforeReadyCss } from "./kelir-style-constants";
 import { typographyVars } from "../kelir-kit/kit-typography";
+import { hideBeforeReadyCss } from "./kelir-style-constants";
 
 // Base stylesheet that makes Kelir the single source of appearance. The
 // page-level (body) colors and font follow the active theme's CSS variables,

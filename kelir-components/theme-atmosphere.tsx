@@ -1,7 +1,6 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import * as React from "react";
 import { KELIR_ATMOSPHERE_SIGNATURES } from "../kelir-design/kelir-atmosphere-signatures";
 import { KELIR_ATMOSPHERES } from "../kelir-design/kelir-atmospheres";
 import { useKelir } from "../kelir-provider";

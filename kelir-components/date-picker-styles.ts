@@ -20,9 +20,7 @@ export function getModeButtonStyle(): React.CSSProperties {
   };
 }
 
-export function getOptionButtonStyle(
-  isSelected: boolean,
-): React.CSSProperties {
+export function getOptionButtonStyle(isSelected: boolean): React.CSSProperties {
   return {
     display: "flex",
     alignItems: "center",

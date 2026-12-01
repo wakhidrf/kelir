@@ -1,21 +1,21 @@
 "use client";
 
-import MenuItem from "@mui/material/MenuItem";
 import Box from "@mui/material/Box";
+import MenuItem from "@mui/material/MenuItem";
 import MuiSelect from "@mui/material/Select";
 import { useRef, useState } from "react";
 import type { SelectProps } from "../kelir-kit/kit-forms-select";
 
 import { getControlSurfaceStyle } from "./input-styles";
-import { Stack } from "./stack";
-import { Typography } from "./typography";
 import { KelirSelectInput } from "./select-input";
 import {
-  getSelectSx,
   getMenuItemStyle,
   getMenuItemSx,
+  getSelectSx,
 } from "./select-menu-props";
 import { getMenuSlotProps } from "./select-menu-slot-props";
+import { Stack } from "./stack";
+import { Typography } from "./typography";
 
 export function Select({
   options,
@@ -50,11 +50,9 @@ export function Select({
         style={width ? { width } : undefined}
         renderValue={(v) =>
           v === "" ? (
-            <Box component="span">
-              {placeholder ?? selectedLabel ?? ""}
-            </Box>
+            <Box component="span">{placeholder ?? selectedLabel ?? ""}</Box>
           ) : (
-            (selectedLabel ?? v) as string
+            ((selectedLabel ?? v) as string)
           )
         }
         sx={getSelectSx(size)}

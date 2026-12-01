@@ -2,13 +2,19 @@
 
 import Box from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
-import { WEEKDAYS, isSameDay } from "./calendar-utils";
+import { isSameDay, WEEKDAYS } from "./calendar-utils";
 
 const concaveShadow = css.shadows.concave;
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
 
-export function CalendarGrid({ year, month, value, today, onChange }: {
+export function CalendarGrid({
+  year,
+  month,
+  value,
+  today,
+  onChange,
+}: {
   year: number;
   month: number;
   value: Date | null;
@@ -59,13 +65,20 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
               border: "none",
               borderRadius: css.radius.button,
               backgroundColor: isSelected ? css.colors.primary : "transparent",
-              color: isSelected ? css.on.primary : isToday ? css.colors.primary : textPrimary,
+              color: isSelected
+                ? css.on.primary
+                : isToday
+                  ? css.colors.primary
+                  : textPrimary,
               boxShadow: isSelected ? concaveShadow : "none",
               cursor: "pointer",
               fontSize: "13px",
               fontWeight: isToday || isSelected ? 700 : 400,
               fontFamily: "inherit",
-              outline: isToday && !isSelected ? `1px solid ${css.colors.primary}` : "none",
+              outline:
+                isToday && !isSelected
+                  ? `1px solid ${css.colors.primary}`
+                  : "none",
               transition: `all ${css.motion.duration.hover} ${css.motion.easing.curve}`,
             }}
           >
@@ -73,24 +86,6 @@ export function CalendarGrid({ year, month, value, today, onChange }: {
           </Box>
         );
       })}
-    </Box>
-  );
-}
-
-export function CalendarContainer({ children }: { children: React.ReactNode }) {
-  return (
-    <Box
-      sx={{
-        backgroundColor: css.colors.surface,
-        borderRadius: css.radius.card,
-        boxShadow: css.shadows.convex,
-        border: `1px solid ${css.border.light}`,
-        padding: css.layout.space.lg,
-        color: textPrimary,
-        fontFamily: "inherit",
-      }}
-    >
-      {children}
     </Box>
   );
 }

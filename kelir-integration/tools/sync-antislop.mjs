@@ -15,8 +15,8 @@ import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
-  readFileSync,
   readdirSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -149,7 +149,8 @@ async function sync() {
   }
 
   // Fresh managed paths: drop the old tree so removed files do not linger.
-  for (const d of MANAGED_DIRS) rmSync(join(mirrorDir, d), { recursive: true, force: true });
+  for (const d of MANAGED_DIRS)
+    rmSync(join(mirrorDir, d), { recursive: true, force: true });
   for (const f of MANAGED_FILES) rmSync(join(mirrorDir, f), { force: true });
 
   const files = {};
@@ -160,7 +161,9 @@ async function sync() {
     files[node.path] = { blob: node.sha, sha256: sha256(buf) };
   }
 
-  const version = (readFileSync(join(mirrorDir, VERSION_PATH), "utf8") || "").trim();
+  const version = (
+    readFileSync(join(mirrorDir, VERSION_PATH), "utf8") || ""
+  ).trim();
 
   const lock = {
     repo: PIN.repo,
@@ -220,4 +223,5 @@ function check() {
 const args = process.argv.slice(2);
 if (args.includes("--check")) check();
 else if (args.length === 0) await sync();
-else die(2, `unknown argument: ${args.join(" ")} (use --check or no argument).`);
+else
+  die(2, `unknown argument: ${args.join(" ")} (use --check or no argument).`);

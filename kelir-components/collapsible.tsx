@@ -1,7 +1,7 @@
 "use client";
 
-import MuiCollapse from "@mui/material/Collapse";
 import Box from "@mui/material/Box";
+import MuiCollapse from "@mui/material/Collapse";
 import * as React from "react";
 import type { CollapsibleProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";

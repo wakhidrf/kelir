@@ -25,7 +25,16 @@ export interface StackProps {
   direction?: "row" | "column";
   directionMd?: "row" | "column";
   reverseMd?: boolean;
-  minHeight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "screen";
+  minHeight?:
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl"
+    | "2xl"
+    | "3xl"
+    | "4xl"
+    | "screen";
   align?: "start" | "center" | "end" | "stretch";
   justify?: "start" | "center" | "end" | "space-between";
   wrap?: boolean;

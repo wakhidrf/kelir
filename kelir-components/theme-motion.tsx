@@ -39,7 +39,7 @@ export function ThemeMotion() {
     return () => {
       animation.cancel();
     };
-  }, [profile, reduced]);
+  }, [reduced]);
 
   React.useEffect(() => {
     if (reduced) return;

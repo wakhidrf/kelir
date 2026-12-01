@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { InputGroupProps } from "../kelir-kit/kit-forms-input";
 import { css } from "../kelir-kit/kit-create-css";
+import type { InputGroupProps } from "../kelir-kit/kit-forms-input";
 
 export function InputGroup({
   prefix,
@@ -37,9 +37,7 @@ export function InputGroup({
           {prefix}
         </MuiBox>
       )}
-      <MuiBox sx={{ flex: 1, display: "flex", minWidth: 0 }}>
-        {children}
-      </MuiBox>
+      <MuiBox sx={{ flex: 1, display: "flex", minWidth: 0 }}>{children}</MuiBox>
       {suffix && (
         <MuiBox component="span" sx={adornmentSx}>
           {suffix}

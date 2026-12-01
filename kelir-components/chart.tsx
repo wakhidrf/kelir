@@ -1,14 +1,11 @@
 import Box from "@mui/material/Box";
-import type { ChartProps } from "../kelir-kit/kit-data-display-data";
 import { css } from "../kelir-kit/kit-create-css";
-import { getSeriesLabel, getValue } from "./chart-utils";
+import type { ChartProps } from "../kelir-kit/kit-data-display-data";
 import { BarChart } from "./chart-bar";
+import { ChartLegend } from "./chart-legend";
 import { LineChart } from "./chart-line";
-
-const convexShadow = css.shadows.convex;
-const neumorphicBg = css.colors.surface;
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
+import { convexShadow, neumorphicBg, textPrimary } from "./chart-styles";
+import { getSeriesLabel, getValue } from "./chart-utils";
 
 type ChartRow = Record<string, unknown>;
 
@@ -27,7 +24,9 @@ export function Chart<TDatum extends object = ChartRow>({
 
   const seriesKeys = categoriesAreSeries ? categories : [dataKey];
   const labels = rows.map((row, i) =>
-    categoriesAreSeries ? getSeriesLabel(row, dataKey, "", i) : (categories[i] ?? String(i)),
+    categoriesAreSeries
+      ? getSeriesLabel(row, dataKey, "", i)
+      : (categories[i] ?? String(i)),
   );
   const allValues = rows.flatMap((row) =>
     seriesKeys.map((key) => getValue(row, key)),
@@ -63,29 +62,22 @@ export function Chart<TDatum extends object = ChartRow>({
       )}
       <Box sx={{ position: "relative", height: 180 }}>
         {type === "bar" ? (
-          <BarChart rows={rows} seriesKeys={seriesKeys} labels={labels} maxValue={maxValue} />
+          <BarChart
+            rows={rows}
+            seriesKeys={seriesKeys}
+            labels={labels}
+            maxValue={maxValue}
+          />
         ) : (
-          <LineChart rows={rows} seriesKeys={seriesKeys} maxValue={maxValue} type={type} />
+          <LineChart
+            rows={rows}
+            seriesKeys={seriesKeys}
+            maxValue={maxValue}
+            type={type}
+          />
         )}
       </Box>
-      <Box sx={{ display: "flex", gap: css.layout.space.sm }}>
-        {labels.map((label) => (
-          <Box
-            key={`label-${String(label)}`}
-            sx={{
-              flex: 1,
-              textAlign: "center",
-              fontSize: "11px",
-              color: textSecondary,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {label}
-          </Box>
-        ))}
-      </Box>
+      <ChartLegend labels={labels} />
     </Box>
   );
 }

@@ -1,19 +1,20 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import * as React from "react";
+import type * as React from "react";
 import { MONTHS } from "./date-picker-constants";
 import { getModeButtonStyle, getNavButtonStyle } from "./date-picker-styles";
 
 export function CalendarHeader({
-  pickerMode,
   setPickerMode,
   year,
   month,
   onChangeMonth,
 }: {
   pickerMode: "days" | "months" | "years";
-  setPickerMode: React.Dispatch<React.SetStateAction<"days" | "months" | "years">>;
+  setPickerMode: React.Dispatch<
+    React.SetStateAction<"days" | "months" | "years">
+  >;
   year: number;
   month: number;
   onChangeMonth: (delta: number) => void;
@@ -30,7 +31,8 @@ export function CalendarHeader({
         marginBottom: "10px",
       }}
     >
-      <Box component="button"
+      <Box
+        component="button"
         type="button"
         aria-label="Previous month"
         onClick={() => onChangeMonth(-1)}
@@ -39,7 +41,8 @@ export function CalendarHeader({
         ‹
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: "2px" }}>
-        <Box component="button"
+        <Box
+          component="button"
           type="button"
           aria-label="Choose month"
           onClick={() =>
@@ -49,7 +52,8 @@ export function CalendarHeader({
         >
           {MONTHS[month]} ▾
         </Box>
-        <Box component="button"
+        <Box
+          component="button"
           type="button"
           aria-label="Choose year"
           onClick={() =>
@@ -60,7 +64,8 @@ export function CalendarHeader({
           {year} ▾
         </Box>
       </Box>
-      <Box component="button"
+      <Box
+        component="button"
         type="button"
         aria-label="Next month"
         onClick={() => onChangeMonth(1)}

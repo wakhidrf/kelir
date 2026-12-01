@@ -144,6 +144,7 @@ Each design language carries its own typography, and the fonts ship with the kit
 Project Kelir has **86 components** organized into several main categories to make it easier to design structured and consistent user interfaces.
 
 ### 1. Inputs & Forms
+
 Components that capture user interaction and data input with integrated controls.
 
 1. **Button**: Displays an interactive button that follows the active theme, with the shared closed KitSize scale (xs = in-table row action; lg roomy; xl..3xl degrade to lg).
@@ -168,6 +169,7 @@ Components that capture user interaction and data input with integrated controls
 20. **Questionnaire**: A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions, complete with a progress indicator and a completion screen.
 
 ### 2. Data Display
+
 Components for displaying static data, visualizations, and message structures.
 
 21. **Accordion**: A stacked vertical content panel that can be collapsed or expanded.
@@ -200,6 +202,7 @@ Components for displaying static data, visualizations, and message structures.
 48. **Typography**: Dedicated text styling for headings, paragraphs, and small labels for consistency, with inline decorative segments for one heading.
 
 ### 3. Navigation
+
 Components that guide user movement while exploring the application.
 
 49. **Breadcrumb**: A trail of the active page hierarchy as a guide for navigating back.
@@ -210,6 +213,7 @@ Components that guide user movement while exploring the application.
 54. **Sidebar**: A customizable side navigation panel with header, menu body, and footer.
 
 ### 4. Feedback & Overlays
+
 Components for status notifications, interruption dialogs, and floating guides.
 
 55. **Alert**: Contextual warnings to draw important user attention (info, success, critical).
@@ -226,6 +230,7 @@ Components for status notifications, interruption dialogs, and floating guides.
 66. **Tooltip**: A mini text explanation that appears when hovering over an element.
 
 ### 5. Layout
+
 Components that shape the structure and placement of elements.
 
 67. **Direction**: A context provider for text reading direction (LTR - Left to Right, or RTL - Right to Left).

@@ -5,7 +5,9 @@ import type { KitAxis } from "./kit-axis";
 // 14. Carousel - sealed carousel (Gel.3c-10 STYLE.md §6).
 // `items` slide slots[]; `autoPlay?`/`interval?` rotate BEHAVIOR.
 // Navigation + dots + visuals owned by the kit. No style/sx/className.
-export interface CarouselProps<TItem extends React.ReactNode = React.ReactNode> {
+export interface CarouselProps<
+  TItem extends React.ReactNode = React.ReactNode,
+> {
   items: TItem[];
   autoPlay?: boolean;
   interval?: number;
@@ -16,9 +18,7 @@ export interface CarouselProps<TItem extends React.ReactNode = React.ReactNode> 
 // `data` free-form rows (P2 strict generic); `categories` string[];
 // `dataKey` string; `type?` MEANING; `title?` TEXT slot.
 // Renders bar/line/area + kit-owned visuals. No style/sx/className.
-export interface ChartProps<
-  TDatum extends object = Record<string, unknown>,
-> {
+export interface ChartProps<TDatum extends object = Record<string, unknown>> {
   data: TDatum[];
   categories: string[];
   dataKey: string;
@@ -60,7 +60,9 @@ export interface PaginationProps {
 // 46. Resizable
 // 46. Resizable - sealed sliding panel (Gel.3c-10 STYLE.md §6).
 // `panels` slots[]; `directions?` MEANING. Drag + visuals owned by the kit.
-export interface ResizableProps<TPanel extends React.ReactNode = React.ReactNode> {
+export interface ResizableProps<
+  TPanel extends React.ReactNode = React.ReactNode,
+> {
   panels: TPanel[];
   directions?: KitAxis;
 }

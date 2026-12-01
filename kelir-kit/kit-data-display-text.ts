@@ -20,7 +20,10 @@ export interface BubbleProps {
 // No style/className/HTML events — all visuals from kit tokens.
 export interface MarkerProps {
   variant?: "status" | "note" | "border" | "separator";
-  tone?: Extract<KitIdentity | KitStatus, "primary" | "secondary" | "success" | "warning" | "error">;
+  tone?: Extract<
+    KitIdentity | KitStatus,
+    "primary" | "secondary" | "success" | "warning" | "error"
+  >;
   children: React.ReactNode;
   id?: string;
   "aria-label"?: string;
@@ -81,19 +84,6 @@ export interface QuoteProps {
   children: React.ReactNode;
   variant?: "default" | "plain";
   align?: KitAlign;
-  id?: string;
-  "aria-label"?: string;
-}
-
-// 81. CodeBlock — sealed code block + kit-owned copy button.
-// `code` code text (required); `language?` language label (none = "code");
-// `copyLabel?`/`copiedLabel?` button labels (default "Copy"/"Copied");
-// copy behavior (clipboard + fallback) owned by the kit. No ...rest/style/sx/className.
-export interface CodeBlockProps {
-  code: string;
-  language?: string;
-  copyLabel?: string;
-  copiedLabel?: string;
   id?: string;
   "aria-label"?: string;
 }

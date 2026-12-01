@@ -4,12 +4,10 @@ import Box from "@mui/material/Box";
 import MuiMenu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import * as React from "react";
-import type { ContextMenuProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ContextMenuProps } from "../kelir-kit/kit-navigation-menu";
+import { contextMenuPaperSx } from "./context-menu-styles";
 
-const convexShadow = css.shadows.convex;
-const neumorphicBg = css.colors.surface;
-const surfaceBlur = css.motion.blur.backdrop;
 const textPrimary = css.colors.textPrimary;
 const textSecondary = css.colors.textSecondary;
 
@@ -59,16 +57,7 @@ export function ContextMenu({
         anchorPosition={anchorPosition ?? undefined}
         slotProps={{
           paper: {
-            sx: {
-              backgroundColor: neumorphicBg,
-              borderRadius: css.radius.surface,
-              boxShadow: convexShadow,
-              border: `1px solid ${css.border.light}`,
-              backdropFilter: surfaceBlur,
-              WebkitBackdropFilter: surfaceBlur,
-              fontFamily: "inherit",
-              padding: css.layout.space.xs,
-            },
+            sx: contextMenuPaperSx,
           },
         }}
       >
@@ -87,7 +76,10 @@ export function ContextMenu({
             }}
           >
             {item.icon && (
-              <Box component="span" sx={{ color: textSecondary, display: "inline-flex" }}>
+              <Box
+                component="span"
+                sx={{ color: textSecondary, display: "inline-flex" }}
+              >
                 {item.icon}
               </Box>
             )}

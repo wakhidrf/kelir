@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { TileProps } from "../kelir-kit/kit-misc-misc";
 import { css } from "../kelir-kit/kit-create-css";
+import type { TileProps } from "../kelir-kit/kit-misc-misc";
 
 // Kit-owned fixed sizes (aligned with Image sm/md/lg heights); without `size` =
 // flexible icon tile (padding token).

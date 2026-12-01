@@ -1,9 +1,9 @@
-import type { KelirMotionTokens, MotionFamily } from "./kit-motion-types";
 import {
   easeMotion,
   liquidGlassMotion,
   springMotion,
 } from "./kit-motion-tokens";
+import type { KelirMotionTokens, MotionFamily } from "./kit-motion-types";
 
 /** Duration + easing families shared with kelir-design/kelir-styles.css theme filter. */
 export function motionFamily(theme: string): MotionFamily {

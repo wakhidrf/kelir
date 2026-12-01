@@ -1,8 +1,8 @@
 "use client";
 
 import MuiInputBase from "@mui/material/InputBase";
-import { forwardRef } from "react";
 import type { CSSProperties } from "react";
+import { forwardRef } from "react";
 
 export const KelirSelectInput = forwardRef<
   HTMLDivElement,

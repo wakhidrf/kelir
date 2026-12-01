@@ -1,7 +1,7 @@
-import MuiTooltip from "@mui/material/Tooltip";
 import Box from "@mui/material/Box";
-import type { TooltipProps } from "../kelir-kit/kit-typography-props";
+import MuiTooltip from "@mui/material/Tooltip";
 import { css } from "../kelir-kit/kit-create-css";
+import type { TooltipProps } from "../kelir-kit/kit-typography-props";
 
 export function Tooltip({
   title,
@@ -18,7 +18,9 @@ export function Tooltip({
     typeof children.type === "string" ? (
       children
     ) : (
-      <Box component="span" sx={{ display: "inline-flex" }}>{children}</Box>
+      <Box component="span" sx={{ display: "inline-flex" }}>
+        {children}
+      </Box>
     );
   return (
     <MuiTooltip

@@ -1,5 +1,5 @@
+import { css } from "../kelir-kit/kit-create-css";
 import { scrollbarClass } from "../kelir-kit/kit-scrollbar";
- import { css } from "../kelir-kit/kit-create-css";
 
 export const menuScrollbarSx = {
   scrollbarWidth: "thin",

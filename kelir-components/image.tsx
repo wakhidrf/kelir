@@ -1,6 +1,6 @@
 import NextImage from "next/image";
-import type { ImageProps } from "../kelir-kit/kit-misc-misc";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ImageProps } from "../kelir-kit/kit-media-image";
 
 const heights = {
   xs: 24,

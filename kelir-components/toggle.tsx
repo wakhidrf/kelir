@@ -2,10 +2,10 @@
 
 import MuiToggleButton from "@mui/material/ToggleButton";
 import * as React from "react";
-import type { ToggleProps } from "../kelir-kit/kit-forms-choice";
 import { css } from "../kelir-kit/kit-create-css";
-import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
+import type { ToggleProps } from "../kelir-kit/kit-forms-choice";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
 
 export function Toggle({
   pressed: pressedProp,

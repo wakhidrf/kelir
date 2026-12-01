@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Select } from "./kelir-components/select";
-import { useKelir } from "./kelir-provider";
 import type { Theme } from "./kelir-kit/kit-provider";
+import { useKelir } from "./kelir-provider";
 
 export function KelirSwitcher() {
   const { theme, setTheme, themes, registerSwitcher, unregisterSwitcher } =

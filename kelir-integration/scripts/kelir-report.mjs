@@ -6,7 +6,8 @@
 //   { level, location, rule, message, suggestion }
 // and calls printReport with its counts + scope metrics.
 
-const ANSI = /\x1b\[[0-9;]*m/g;
+const ESC = String.fromCharCode(27);
+const ANSI = new RegExp(`${ESC}\\[[0-9;]*m`, "g");
 export const RESET = "\x1b[0m";
 export const BOLD = "\x1b[1m";
 const DIM = "\x1b[2m";
@@ -91,7 +92,7 @@ export function printReport({
   scope,
   emptyText,
 }) {
-  console.log(BOLD + `${gate} v${version}` + RESET);
+  console.log(`${BOLD}${gate} v${version}${RESET}`);
   console.log("");
 
   // FIXED only appears when a gate actually rewrote something (--fix), so the
@@ -109,7 +110,7 @@ export function printReport({
       {
         gate,
         status:
-          status === "OK" ? GREEN + "OK" + RESET : RED + String(status) + RESET,
+          status === "OK" ? `${GREEN}OK${RESET}` : RED + String(status) + RESET,
         errors: counts.error ?? 0,
         warnings: counts.warn ?? 0,
         allowed: counts.allow ?? 0,
@@ -119,7 +120,7 @@ export function printReport({
   );
 
   console.log("");
-  console.log(BOLD + "FINDINGS" + RESET);
+  console.log(`${BOLD}FINDINGS${RESET}`);
   renderTable(
     columns ?? [
       { key: "level", label: "LEVEL" },
@@ -137,7 +138,7 @@ export function printReport({
 
   if (scope && Object.keys(scope).length > 0) {
     console.log("");
-    console.log(BOLD + "SCOPE" + RESET);
+    console.log(`${BOLD}SCOPE${RESET}`);
     renderTable(
       [
         { key: "label", label: "METRIC" },

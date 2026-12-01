@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
-import type { NavigationMenuProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
+import type { NavigationMenuProps } from "../kelir-kit/kit-navigation-menu";
 
 const textSecondary = css.colors.textSecondary;
 

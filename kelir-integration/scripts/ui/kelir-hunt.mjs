@@ -29,15 +29,28 @@ import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..", "..");
+const ROOT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+  "..",
+);
 const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
 const STRICT = process.argv.includes("--strict");
 const ALL_FILES = process.argv.includes("--all-files");
 const NO_CONFIG = process.argv.includes("--no-config");
-const scopeArg = process.argv.find((a) => a.startsWith("--scope="))?.slice("--scope=".length);
+const scopeArg = process.argv
+  .find((a) => a.startsWith("--scope="))
+  ?.slice("--scope=".length);
 const SCOPE_DIRS = scopeArg
-  ? scopeArg.split(",").map((s) => s.trim().replace(/^\/+|\/+$/g, "")).filter(Boolean)
+  ? scopeArg
+      .split(",")
+      .map((s) => s.trim().replace(/^\/+|\/+$/g, ""))
+      .filter(Boolean)
   : null;
 // Basename heuristic: server/logic modules, not UI (issue #116).
 const NON_UI_RE =
@@ -46,7 +59,8 @@ const NON_UI_RE =
 const CODE_RE = /\.(tsx?|jsx?)$/;
 const CSS_RE = /\.(css|scss|sass|less)$/;
 const TEST_RE = /\.(test|spec|test-d|stories)\.(tsx?|jsx?)$/;
-const SKIP_DIR_RE = /(^|\/)(__tests__|__mocks__|__fixtures__|fixtures|\.storybook)(\/|$)/;
+const SKIP_DIR_RE =
+  /(^|\/)(__tests__|__mocks__|__fixtures__|fixtures|\.storybook)(\/|$)/;
 const GENERATED = new Set([join(SRC, "views", "kelir-docs.ts")]);
 
 const ROUTE_BASES = new Set([
@@ -173,7 +187,8 @@ if (config.error) {
   console.error(`kelir-hunt: ${config.error}`);
   process.exit(2);
 }
-for (const note of config.invalid) console.error(`kelir-hunt: ignoring ${note}`);
+for (const note of config.invalid)
+  console.error(`kelir-hunt: ignoring ${note}`);
 
 if (!existsSync(SRC)) {
   console.error(
@@ -186,7 +201,8 @@ if (!existsSync(SRC)) {
 }
 
 const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
-const lineAt = (src, idx) => (idx < 0 ? 1 : src.slice(0, idx).split("\n").length);
+const lineAt = (src, idx) =>
+  idx < 0 ? 1 : src.slice(0, idx).split("\n").length;
 // `kelir-docs.ts` must not be treated as kit-internal just because of its name prefix.
 const inKit = (p) => p.startsWith(KELIR + sep);
 
@@ -205,7 +221,10 @@ function walk(dir, out = []) {
 function blankNonCode(src) {
   return src
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
-    .replace(/(^|[^:])\/\/[^\n]*/g, (m, p1) => p1 + m.slice(p1.length).replace(/[^\n]/g, " "))
+    .replace(
+      /(^|[^:])\/\/[^\n]*/g,
+      (m, p1) => p1 + m.slice(p1.length).replace(/[^\n]/g, " "),
+    )
     .replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, (m) => m.replace(/[^\n]/g, " "));
 }
 
@@ -219,11 +238,13 @@ function isRoute(relFromSrc) {
 }
 
 const importsKelir = (src) =>
-  /from\s+["'][^"']*kelir[^"']*["']/.test(src) || /from\s+["']@\/views\/kelir/.test(src);
+  /from\s+["'][^"']*kelir[^"']*["']/.test(src) ||
+  /from\s+["']@\/views\/kelir/.test(src);
 
 function importsOf(src) {
   const out = [];
-  for (const m of src.matchAll(/from\s+["']([^"']+)["']/g)) out.push({ spec: m[1], idx: m.index });
+  for (const m of src.matchAll(/from\s+["']([^"']+)["']/g))
+    out.push({ spec: m[1], idx: m.index });
   for (const m of src.matchAll(/import\s*\(\s*["']([^"']+)["']\s*\)/g))
     out.push({ spec: m[1], idx: m.index });
   return out;
@@ -231,7 +252,9 @@ function importsOf(src) {
 
 function packageMatches(spec, list) {
   return list.find((p) =>
-    p.endsWith("/") ? spec.startsWith(p) : spec === p || spec.startsWith(`${p}/`),
+    p.endsWith("/")
+      ? spec.startsWith(p)
+      : spec === p || spec.startsWith(`${p}/`),
   );
 }
 
@@ -249,7 +272,10 @@ function allowReason(src) {
 
 function tagList(tags) {
   const unique = [...new Set(tags)];
-  const shown = unique.slice(0, 8).map((t) => `<${t}>`).join(", ");
+  const shown = unique
+    .slice(0, 8)
+    .map((t) => `<${t}>`)
+    .join(", ");
   return unique.length > 8 ? `${shown}, +${unique.length - 8}` : shown;
 }
 
@@ -257,7 +283,12 @@ function commit(f, src, findings) {
   if (findings.length === 0) return;
   const allow = allowReason(src);
   if (allow) {
-    allowed.push({ f, line: allow.line, msg: `${findings.length} finding(s) - ${allow.reason}`, rule: "kelir-allow" });
+    allowed.push({
+      f,
+      line: allow.line,
+      msg: `${findings.length} finding(s) - ${allow.reason}`,
+      rule: "kelir-allow",
+    });
     return;
   }
   for (const x of findings) {
@@ -266,7 +297,12 @@ function commit(f, src, findings) {
       suppressed.push({ f, line: x.line, msg: x.msg, rule: x.rule });
       continue;
     }
-    (x.level === "error" ? err : warn).push({ f, line: x.line, msg: x.msg, rule: x.rule });
+    (x.level === "error" ? err : warn).push({
+      f,
+      line: x.line,
+      msg: x.msg,
+      rule: x.rule,
+    });
   }
 }
 
@@ -289,7 +325,12 @@ for (const f of walk(SRC)) {
 
   // Scope filters (issue #116): explicit --scope dirs, then the non-UI name
   // heuristic. Both only decide what is worth reporting, never what is legal.
-  if (SCOPE_DIRS && !SCOPE_DIRS.some((dir) => relFromSrc === dir || relFromSrc.startsWith(`${dir}/`))) {
+  if (
+    SCOPE_DIRS &&
+    !SCOPE_DIRS.some(
+      (dir) => relFromSrc === dir || relFromSrc.startsWith(`${dir}/`),
+    )
+  ) {
     scope.outOfScope++;
     continue;
   }
@@ -398,7 +439,12 @@ for (const f of walk(SRC)) {
   for (const [re, label] of cssInJs) {
     const m = re.exec(masked);
     if (m) {
-      findings.push({ level: "warn", line: lineAt(src, m.index), rule: "css-in-js", msg: `CSS outside Kelir: ${label}` });
+      findings.push({
+        level: "warn",
+        line: lineAt(src, m.index),
+        rule: "css-in-js",
+        msg: `CSS outside Kelir: ${label}`,
+      });
     }
   }
   if (!kelir) {
@@ -408,7 +454,12 @@ for (const f of walk(SRC)) {
     ]) {
       const m = re.exec(masked);
       if (m) {
-        findings.push({ level: "warn", line: lineAt(src, m.index), rule: "css-outside", msg: `CSS outside Kelir: ${label}` });
+        findings.push({
+          level: "warn",
+          line: lineAt(src, m.index),
+          rule: "css-outside",
+          msg: `CSS outside Kelir: ${label}`,
+        });
       }
     }
   }
@@ -450,7 +501,11 @@ printReport({
   gate: "kelir-hunt",
   version: TOOLS_VERSION,
   status: err.length > 0 ? "FAIL" : "OK",
-  counts: { error: err.length, warn: warn.length, allow: allowed.length + suppressed.length },
+  counts: {
+    error: err.length,
+    warn: warn.length,
+    allow: allowed.length + suppressed.length,
+  },
   rows: [
     ...allowed.map((a) => ({
       level: "ALLOW",

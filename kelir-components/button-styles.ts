@@ -33,7 +33,11 @@ export function getButtonStyles(
     : isLg
       ? css.layout.space.md
       : metrics.paddingBlock;
-  const inlinePadding = isXs ? "0.5rem" : isLg ? "1.5rem" : metrics.paddingInline;
+  const inlinePadding = isXs
+    ? "0.5rem"
+    : isLg
+      ? "1.5rem"
+      : metrics.paddingInline;
 
   const base: React.CSSProperties = {
     borderRadius: css.radius.button,
@@ -85,4 +89,4 @@ export function getButtonStyles(
   return base;
 }
 
-export { convexShadow, concaveShadow, neumorphicBg, textPrimary };
+export { concaveShadow, convexShadow, neumorphicBg, textPrimary };

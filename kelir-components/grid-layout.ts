@@ -22,7 +22,10 @@ export const columnsCss = (n: number) => `repeat(${n}, minmax(0, 1fr))`;
 // Aside panel: fixed width from the kit scale + collapse threshold (900px =
 // internal Sidebar threshold so aside & shell collapse together).
 export const asideWidths = { sm: 240, md: 280, lg: 320 } as const;
-export const collapsePx = { md: css.layout.breakpoints.heroCollapse, lg: "900px" } as const;
+export const collapsePx = {
+  md: css.layout.breakpoints.heroCollapse,
+  lg: "900px",
+} as const;
 export const PIN_HEIGHT = 680;
 export const PIN_MAX = "calc(100dvh - 48px)";
 

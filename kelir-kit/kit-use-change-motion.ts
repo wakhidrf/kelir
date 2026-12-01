@@ -14,6 +14,7 @@ export function useChangeMotion<T extends HTMLElement>(
   const [, , , duration, ease] = profile;
 
   React.useEffect(() => {
+    void changeKey;
     const node = ref.current;
     if (!node || reduced) return;
     const animation = animate(node, {

@@ -21,7 +21,6 @@ const pageButtonSx = (disabled: boolean) => ({
 export function DataTablePagination({
   page,
   pageCount,
-  rowsPerPage,
   onPageChange,
 }: {
   page: number;
@@ -43,7 +42,10 @@ export function DataTablePagination({
         borderTop: `1px solid ${css.divider}`,
       }}
     >
-      <Box component="span" sx={{ fontSize: "12px", color: css.colors.textSecondary }}>
+      <Box
+        component="span"
+        sx={{ fontSize: "12px", color: css.colors.textSecondary }}
+      >
         Page {safePage + 1} of {pageCount}
       </Box>
       <Box sx={{ display: "flex", gap: css.layout.space.sm }}>

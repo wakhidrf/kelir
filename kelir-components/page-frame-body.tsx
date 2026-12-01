@@ -9,7 +9,11 @@ type PageFrameBodyProps = {
   children: React.ReactNode;
 };
 
-export function PageFrameBody({ header, footer, children }: PageFrameBodyProps) {
+export function PageFrameBody({
+  header,
+  footer,
+  children,
+}: PageFrameBodyProps) {
   return (
     <MuiBox
       sx={{

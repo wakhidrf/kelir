@@ -4,9 +4,9 @@
 // context) and the DOM attribute stay in agreement. Cookie mode never calls
 // this. Split out of kelir-provider-state.ts (SRP, <= 100 lines).
 
+import type { Theme } from "../kelir-kit/kit-provider";
 import { themeRegistry } from "./kelir-registry";
 import { THEME_STORAGE_KEY } from "./kelir-style-constants";
-import type { Theme } from "../kelir-kit/kit-provider";
 
 // The stored slug is validated against the registry so a stale/foreign value
 // falls back to the server default instead of matching no theme selector.

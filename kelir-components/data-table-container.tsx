@@ -1,13 +1,16 @@
 "use client";
 
-import MuiTable from "@mui/material/Table";
 import Box from "@mui/material/Box";
+import MuiTable from "@mui/material/Table";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 
 const textPrimary = css.colors.textPrimary;
 
-export function TableContainer({ children, title }: {
+export function TableContainer({
+  children,
+  title,
+}: {
   children: React.ReactNode;
   title?: string;
 }) {

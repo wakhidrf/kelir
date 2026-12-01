@@ -41,7 +41,8 @@ const rel = (p) => relative(ROOT, p).split(sep).join("/");
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     const stat = statSync(full);
     if (stat.isDirectory()) walk(full, out);
@@ -73,7 +74,10 @@ function allowReason(file) {
   return null;
 }
 
-const withReason = violations.map((v) => ({ ...v, reason: allowReason(v.file) }));
+const withReason = violations.map((v) => ({
+  ...v,
+  reason: allowReason(v.file),
+}));
 const blocked = withReason.filter((v) => !v.reason);
 const allowed = withReason.filter((v) => v.reason);
 
@@ -95,7 +99,8 @@ printReport({
       location: rel(file),
       rule: "file-length",
       message: `${lines} lines (limit ${MAX})`,
-      suggestion: "split by responsibility (do not raise the limit without a reason)",
+      suggestion:
+        "split by responsibility (do not raise the limit without a reason)",
     })),
   ],
   emptyText: `(all files are <= ${MAX} lines)`,

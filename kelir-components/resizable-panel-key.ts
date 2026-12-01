@@ -2,8 +2,9 @@
 
 import * as React from "react";
 
-export function usePanelKey<TPanel extends React.ReactNode>(
-): (panel: TPanel) => string {
+export function usePanelKey<TPanel extends React.ReactNode>(): (
+  panel: TPanel,
+) => string {
   const elementIdCache = React.useRef(new WeakMap<object, string>());
   const nextElementId = React.useRef(0);
 

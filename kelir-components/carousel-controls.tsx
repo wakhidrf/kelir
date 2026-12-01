@@ -50,9 +50,12 @@ export function CarouselDots({ index, count, onSelect }: CarouselDotsProps) {
         marginTop: css.layout.space.md,
       }}
     >
-      {Array.from({ length: count }, (_, slideIndex) => (
+      {Array.from({ length: count }, (_, slideIndex) => ({
+        id: `dot-${slideIndex}`,
+        slideIndex,
+      })).map(({ id, slideIndex }) => (
         <Box
-          key={`dot-${slideIndex}`}
+          key={id}
           component="button"
           type="button"
           aria-label={`Go to slide ${slideIndex + 1}`}

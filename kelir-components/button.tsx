@@ -4,8 +4,8 @@ import MuiBox from "@mui/material/Box";
 import MuiButton from "@mui/material/Button";
 import type * as React from "react";
 import type { ButtonProps } from "../kelir-kit/kit-actions";
-import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
+import { useFeedbackMotion } from "../kelir-kit/kit-use-motion-feedback";
 import { getButtonStyles } from "./button-styles";
 import { getButtonSx } from "./button-sx";
 export function Button({
@@ -26,7 +26,8 @@ export function Button({
 }: ButtonProps) {
   const profile = useKelirMotion();
   const ref = useFeedbackMotion<HTMLButtonElement>(profile);
-  const getStyles = (): React.CSSProperties => getButtonStyles(variant, size, align);
+  const getStyles = (): React.CSSProperties =>
+    getButtonStyles(variant, size, align);
   return (
     <MuiButton
       ref={ref}

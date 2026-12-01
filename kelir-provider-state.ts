@@ -5,11 +5,14 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { persistThemeCookie } from "@/controllers/theme-actions";
-import { KELIR_THEMES } from "./kelir-design/kelir-theme-list";
-import { readStoredTheme, writeStoredTheme } from "./kelir-design/kelir-theme-storage";
 import { THEME_ATTRIBUTE } from "./kelir-design/kelir-style-constants";
-import { useSwitcherRegistry } from "./kelir-switcher-registry";
+import { KELIR_THEMES } from "./kelir-design/kelir-theme-list";
+import {
+  readStoredTheme,
+  writeStoredTheme,
+} from "./kelir-design/kelir-theme-storage";
 import type { Theme, ThemeMode } from "./kelir-kit/kit-provider";
+import { useSwitcherRegistry } from "./kelir-switcher-registry";
 
 export function useKelirThemeState(defaultTheme: Theme, themeMode: ThemeMode) {
   // Cookie mode: server-driven — the provider starts at the theme the server

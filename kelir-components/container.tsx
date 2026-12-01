@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { ContainerProps } from "../kelir-kit/kit-layout";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ContainerProps } from "../kelir-kit/kit-layout";
 
 const maxWidths = {
   sm: "640px",

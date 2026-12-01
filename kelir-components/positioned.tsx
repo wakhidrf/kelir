@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { PositionedProps } from "../kelir-kit/kit-layout-shell";
 import { css } from "../kelir-kit/kit-create-css";
+import type { PositionedProps } from "../kelir-kit/kit-layout-shell";
 
 // Kit mobile breakpoint (single source: the layout.mobile token, 600px).
 const MOBILE_MAX = `@media (max-width: calc(${css.layout.breakpoints.mobile} - 0.02px))`;

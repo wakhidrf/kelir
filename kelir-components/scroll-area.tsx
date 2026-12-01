@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
+import { css } from "../kelir-kit/kit-create-css";
 import type { ScrollAreaProps } from "../kelir-kit/kit-data-display-data";
 import { scrollbarClass, scrollbarCss } from "../kelir-kit/kit-scrollbar";
- import { css } from "../kelir-kit/kit-create-css";
 
 const textPrimary = css.colors.textPrimary;
 

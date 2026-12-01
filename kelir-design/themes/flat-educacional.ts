@@ -1,5 +1,6 @@
 import { createCss } from "../../kelir-kit/kit-create-css";
 import { rounded, typography } from "./flat-educacional-scale";
+
 export { rounded, typography };
 
 // Flat Education Vibrant: shadow-free flat surfaces, saturated primaries and a

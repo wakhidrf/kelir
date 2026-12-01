@@ -4,7 +4,12 @@ import { getValue } from "./chart-utils";
 
 const seriesColors = [css.colors.primary, css.colors.secondary];
 
-export function LineChart({ rows, seriesKeys, maxValue, type }: {
+export function LineChart({
+  rows,
+  seriesKeys,
+  maxValue,
+  type,
+}: {
   rows: Record<string, unknown>[];
   seriesKeys: string[];
   maxValue: number;

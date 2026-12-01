@@ -33,7 +33,16 @@ export function Questionnaire({
     onChange,
     onComplete,
   });
-  const { answers, current, total, step, completed, canProceed, isLast, answeredCount } = state;
+  const {
+    answers,
+    current,
+    total,
+    step,
+    completed,
+    canProceed,
+    isLast,
+    answeredCount,
+  } = state;
 
   return (
     <div style={questionnaireSurfaceStyle}>

@@ -61,7 +61,8 @@ const lineOf = (text, idx) => text.slice(0, idx).split(/\r?\n/).length;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     if (IGNORE.some((s) => rel(full).includes(s) || name === s)) continue;
     const stat = statSync(full);
@@ -243,8 +244,11 @@ function parseCacheKeys(keysFile) {
   const decl = /(?:export\s+)?const\s+(\w+)\s*=\s*\{/.exec(source);
   const name = decl ? decl[1] : null;
   const re = /(\w+)\s*:\s*["'`]([^"'`]*)["'`]/g;
-  let m;
-  while ((m = re.exec(source))) map.set(m[1], m[2]);
+  for (;;) {
+    const m = re.exec(source);
+    if (!m) break;
+    map.set(m[1], m[2]);
+  }
   return { name, map };
 }
 
@@ -303,8 +307,9 @@ for (const file of files) {
 
   // useSWR(...)
   const swrRe = /\buseSWR\b/g;
-  let m;
-  while ((m = swrRe.exec(text))) {
+  for (;;) {
+    const m = swrRe.exec(text);
+    if (!m) break;
     const open = findCallOpen(text, m.index + 5);
     if (open < 0) continue;
     const close = findMatchingParen(text, open);
@@ -391,7 +396,9 @@ for (const file of files) {
 
   // mutate(...) / mutate<Type>(...)
   const mutRe = /\bmutate\b/g;
-  while ((m = mutRe.exec(text))) {
+  for (;;) {
+    const m = mutRe.exec(text);
+    if (!m) break;
     const open = findCallOpen(text, m.index + 6);
     if (open < 0) continue;
     const close = findMatchingParen(text, open);

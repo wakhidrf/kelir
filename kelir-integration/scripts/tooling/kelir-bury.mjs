@@ -27,8 +27,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOOLS_VERSION } from "../kelir-version.mjs";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
+import { TOOLS_VERSION } from "../kelir-version.mjs";
 
 // tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -85,7 +85,8 @@ const inKit = (p) => p === KIT || p.startsWith(KIT + sep);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git") continue;
+    if (name === "node_modules" || name === ".next" || name === ".git")
+      continue;
     const full = join(dir, name);
     const stat = statSync(full);
     if (stat.isDirectory()) walk(full, out);
@@ -96,10 +97,13 @@ function walk(dir, out = []) {
 
 const allFiles = walk(SRC);
 const graphFiles = allFiles.filter(
-  (file) => !TEST_RE.test(file) && !NON_APP_RE.test(file) && !GENERATED.has(file),
+  (file) =>
+    !TEST_RE.test(file) && !NON_APP_RE.test(file) && !GENERATED.has(file),
 );
 const byPath = new Set(graphFiles);
-const sources = new Map(allFiles.map((file) => [file, readFileSync(file, "utf8")]));
+const sources = new Map(
+  allFiles.map((file) => [file, readFileSync(file, "utf8")]),
+);
 const sourceLines = new Map(
   [...sources].map(([file, src]) => [file, src.split(/\r?\n/)]),
 );
@@ -180,7 +184,8 @@ for (const file of graphFiles) {
     const name = match[1];
     if (NEXT_SPECIAL.has(name) || seenExports.has(name)) continue;
     seenExports.add(name);
-    const count = (allContent.match(new RegExp(`\\b${name}\\b`, "g")) ?? []).length;
+    const count = (allContent.match(new RegExp(`\\b${name}\\b`, "g")) ?? [])
+      .length;
     if (count <= 1) {
       deadExports.push({ file, line: lineOf(source, match.index), name });
     }
@@ -189,7 +194,10 @@ for (const file of graphFiles) {
 
 const LOGIC_PATTERNS = [
   { re: /\bif\s*\(\s*(?:true|false)\s*\)/g, label: "constant if condition" },
-  { re: /\bwhile\s*\(\s*(?:true|false)\s*\)/g, label: "constant while condition" },
+  {
+    re: /\bwhile\s*\(\s*(?:true|false)\s*\)/g,
+    label: "constant while condition",
+  },
   {
     re: /\?\s*([A-Za-z0-9_$.]+)\s*:\s*\1(?=\s*[,;)\]}])/g,
     label: "identical ternary branches",
@@ -220,7 +228,9 @@ if (RUN_TSC) {
   );
   unused = (result.stdout ?? "")
     .split(/\r?\n/)
-    .filter((line) => /is declared but|never read/.test(line) && !/kelir/.test(line));
+    .filter(
+      (line) => /is declared but|never read/.test(line) && !/kelir/.test(line),
+    );
 }
 
 const rows = [];

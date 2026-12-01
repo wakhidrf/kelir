@@ -1,7 +1,7 @@
 import MuiBox from "@mui/material/Box";
 import type * as React from "react";
-import type { MarkerProps } from "../kelir-kit/kit-data-display-text";
 import { css } from "../kelir-kit/kit-create-css";
+import type { MarkerProps } from "../kelir-kit/kit-data-display-text";
 import { getMarkerContainer, markerPalettes } from "./marker-styles";
 
 // Sealed semantic marker (P1c STYLE.md §6): MUI basis (MuiBox) for
@@ -24,7 +24,8 @@ export function Marker({
   return (
     <MuiBox id={id} aria-label={ariaLabel} style={container}>
       {variant === "status" && (
-        <MuiBox component="span"
+        <MuiBox
+          component="span"
           sx={{
             display: "inline-block",
             width: "10px",
@@ -36,7 +37,8 @@ export function Marker({
         />
       )}
       {variant === "note" && (
-        <MuiBox component="span"
+        <MuiBox
+          component="span"
           sx={{
             display: "inline-block",
             width: "10px",
@@ -47,7 +49,8 @@ export function Marker({
         />
       )}
       {variant === "separator" && (
-        <MuiBox component="span"
+        <MuiBox
+          component="span"
           sx={{
             flex: 1,
             height: "1px",
@@ -57,7 +60,8 @@ export function Marker({
       )}
       <MuiBox component="span">{children}</MuiBox>
       {variant === "separator" && (
-        <MuiBox component="span"
+        <MuiBox
+          component="span"
           sx={{
             flex: 1,
             height: "1px",

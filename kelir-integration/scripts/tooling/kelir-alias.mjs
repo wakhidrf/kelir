@@ -38,7 +38,11 @@ const inKit = (p) => p === KIT || p.startsWith(KIT + sep);
 
 async function walk(dir, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === ".next" || entry.name === ".git") {
+    if (
+      entry.name === "node_modules" ||
+      entry.name === ".next" ||
+      entry.name === ".git"
+    ) {
       continue;
     }
     const full = join(dir, entry.name);

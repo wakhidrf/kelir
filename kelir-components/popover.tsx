@@ -1,11 +1,11 @@
 "use client";
 
-import MuiPopover from "@mui/material/Popover";
 import Box from "@mui/material/Box";
+import MuiPopover from "@mui/material/Popover";
 import { useTheme } from "@mui/material/styles";
 import * as React from "react";
-import type { PopoverProps } from "../kelir-kit/kit-misc-overlay";
 import { css } from "../kelir-kit/kit-create-css";
+import type { PopoverProps } from "../kelir-kit/kit-misc-overlay";
 
 type TriggerElementProps = {
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;

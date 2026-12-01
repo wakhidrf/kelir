@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { SwatchProps } from "../kelir-kit/kit-data-display-content";
 import { css } from "../kelir-kit/kit-create-css";
+import type { SwatchProps } from "../kelir-kit/kit-data-display-content";
 
 const SWATCH_PX = {
   xs: 20,

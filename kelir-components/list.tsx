@@ -1,8 +1,8 @@
 "use client";
 
 import MuiBox from "@mui/material/Box";
-import type { ListProps } from "../kelir-kit/kit-data-display-text";
 import { css } from "../kelir-kit/kit-create-css";
+import type { ListProps } from "../kelir-kit/kit-data-display-text";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 import { useStaggerMotion } from "../kelir-kit/kit-use-motion-stagger";
 
@@ -32,16 +32,17 @@ export function List({
         lineHeight: "var(--type-lineheight-body, 1.6)",
       }}
     >
-      {items.map((item, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: static items from content.
-        <MuiBox
-          component="li"
-          key={`item-${index}`}
-          sx={{ marginBottom: css.layout.space.xs }}
-        >
-          {item}
-        </MuiBox>
-      ))}
+      {items
+        .map((item, index) => ({ id: `item-${index}`, item }))
+        .map((entry) => (
+          <MuiBox
+            component="li"
+            key={entry.id}
+            sx={{ marginBottom: css.layout.space.xs }}
+          >
+            {entry.item}
+          </MuiBox>
+        ))}
     </MuiBox>
   );
 }

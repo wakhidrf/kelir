@@ -1,5 +1,6 @@
 import { createCss } from "../../kelir-kit/kit-create-css";
 import { rounded, typography } from "./edtech-plataforma-scale";
+
 export { rounded, typography };
 
 // EdTech Course Platform: vibrant gamified learning, orange CTA, purple/blue

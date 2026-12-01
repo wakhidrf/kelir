@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import type { BadgeProps } from "../kelir-kit/kit-data-display-content";
 import { css } from "../kelir-kit/kit-create-css";
+import type { BadgeProps } from "../kelir-kit/kit-data-display-content";
 
 export function Badge({
   variant = "primary",

@@ -1,25 +1,23 @@
 "use client";
 
-import MuiPopover from "@mui/material/Popover";
 import Box from "@mui/material/Box";
+import MuiPopover from "@mui/material/Popover";
 import { useTheme } from "@mui/material/styles";
 import * as React from "react";
 import type { DatePickerProps } from "../kelir-kit/kit-forms-choice";
-import {
-  generateCells,
-  getYearOptions,
-} from "./date-picker-constants";
-import { DatePickerTrigger } from "./date-picker-trigger";
+import { generateCells, getYearOptions } from "./date-picker-constants";
 import { DatePickerPanel } from "./date-picker-panel";
+import { DatePickerTrigger } from "./date-picker-trigger";
+import { useYearScroll } from "./date-picker-years";
 
-export function DatePicker({
-  value,
-  onChange,
-  placeholder,
-}: DatePickerProps) {
-  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
+export function DatePicker({ value, onChange, placeholder }: DatePickerProps) {
+  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(
+    null,
+  );
   const [viewDate, setViewDate] = React.useState<Date>(value ?? new Date());
-  const [pickerMode, setPickerMode] = React.useState<"days" | "months" | "years">("days");
+  const [pickerMode, setPickerMode] = React.useState<
+    "days" | "months" | "years"
+  >("days");
   const yearsListRef = React.useRef<HTMLDivElement>(null);
 
   const open = Boolean(anchorEl);
@@ -31,16 +29,7 @@ export function DatePicker({
   const cells = generateCells(year, month);
   const yearOptions = getYearOptions(thisYear);
 
-  React.useEffect(() => {
-    if (pickerMode === "years" && yearsListRef.current) {
-      const container = yearsListRef.current;
-      const selected = container.querySelector("[data-selected='true']");
-      if (selected instanceof HTMLElement) {
-        container.scrollTop =
-          selected.offsetTop - container.clientHeight / 2 + selected.clientHeight / 2;
-      }
-    }
-  }, [pickerMode]);
+  useYearScroll(pickerMode, yearsListRef);
 
   const openCalendar = (e: React.MouseEvent<HTMLButtonElement>) => {
     const target = e.currentTarget;
@@ -65,7 +54,11 @@ export function DatePicker({
 
   return (
     <Box sx={{ width: "100%", fontFamily: "inherit" }}>
-      <DatePickerTrigger value={value ?? null} placeholder={placeholder} onOpen={openCalendar} />
+      <DatePickerTrigger
+        value={value ?? null}
+        placeholder={placeholder}
+        onOpen={openCalendar}
+      />
       <MuiPopover
         open={open}
         anchorEl={anchorEl}
