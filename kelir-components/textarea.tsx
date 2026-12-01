@@ -4,7 +4,7 @@ import MuiBox from "@mui/material/Box";
 import * as React from "react";
 import type { TextareaProps } from "../kelir-kit/kit-forms-input";
 import { css } from "../kelir-kit/kit-create-css";
-import { getControlMetrics } from "./input";
+import { getControlMetrics } from "./input-styles";
 import { Typography } from "./typography";
 
 export function Textarea({

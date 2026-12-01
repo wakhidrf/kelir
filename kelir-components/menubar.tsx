@@ -6,9 +6,9 @@ import Box from "@mui/material/Box";
 import * as React from "react";
 import type { MenubarProps } from "../kelir-kit/kit-navigation-menu";
 import { css } from "../kelir-kit/kit-create-css";
+import { MenubarTrigger } from "./menubar-trigger";
 
 const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
 
 export function Menubar({ menus }: MenubarProps) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
@@ -40,29 +40,13 @@ export function Menubar({ menus }: MenubarProps) {
     >
       {menus.map((menu, index) => (
         <React.Fragment key={menu.trigger}>
-          <Box
-            component="button"
-            type="button"
+          <MenubarTrigger
+            label={menu.trigger}
+            active={openIndex === index}
             onClick={(e) =>
               openIndex === index ? closeMenu() : openMenu(e, index)
             }
-            sx={{
-              border: "none",
-              background: "none",
-              cursor: "pointer",
-              padding: `6px ${css.layout.space.md}`,
-              borderRadius: css.radius.button,
-              fontSize: "13px",
-              fontWeight: 600,
-              color: openIndex === index ? css.on.primary : textSecondary,
-              backgroundColor:
-                openIndex === index ? css.colors.primary : "transparent",
-              boxShadow: openIndex === index ? css.shadows.concave : "none",
-              fontFamily: "inherit",
-            }}
-          >
-            {menu.trigger}
-          </Box>
+          />
           <Menu
             open={openIndex === index}
             anchorEl={anchorEl}

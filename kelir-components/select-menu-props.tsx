@@ -2,7 +2,7 @@
 
 import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
-import { getControlMetrics } from "./input";
+import { getControlMetrics } from "./input-styles";
 import { menuScrollbarSx, scrollbarClass } from "./select-menu-styles";
 
 const convexShadow = css.shadows.convex;
@@ -49,6 +49,7 @@ export function getSelectSx(size: KitSize) {
       padding: `${paddingBlock} ${iconGutter(small)} ${paddingBlock} ${paddingInline}`,
       fontSize,
       lineHeight: 1.4375,
+      color: css.colors.textPrimary,
       border: `1px solid ${css.border.light}`,
     },
     "& .MuiSelect-icon": {

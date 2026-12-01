@@ -4,30 +4,10 @@ import { animate } from "animejs";
 import * as React from "react";
 import type { MotionProfile } from "../kelir-design/kelir-motion-profiles";
 import { useReducedMotion } from "../kelir-kit/kit-reduced-motion";
-
-const INTERACTIVE = [
-  ".MuiButton-root",
-  ".MuiIconButton-root",
-  ".MuiCard-root",
-  "[data-kelir-motion]",
-  ".MuiAccordionSummary-root",
-  ".MuiTab-root",
-  ".MuiToggleButton-root",
-  ".MuiChip-root",
-  ".MuiSwitch-root",
-  ".MuiCheckbox-root",
-  ".MuiSlider-root",
-  ".MuiInputBase-root",
-  ".MuiSelect-root",
-  ".MuiNativeSelect-root",
-  ".MuiPaginationItem-root",
-  ".MuiMenuItem-root",
-  ".MuiDialog-paper",
-  ".MuiDrawer-paper",
-  ".MuiPopover-paper",
-  ".MuiMenu-paper",
-].join(",");
-const SKIP = "[data-kelir-no-motion]";
+import {
+  closestMotionTarget,
+  isStableSurface,
+} from "./theme-motion-targets";
 
 export function useThemeInteractions(profile: MotionProfile) {
   const [hoverScale, pressScale, lift, duration, ease] = profile;
@@ -36,16 +16,8 @@ export function useThemeInteractions(profile: MotionProfile) {
   React.useEffect(() => {
     if (reduced) return;
 
-    const closest = (target: EventTarget | null) => {
-      if (!(target instanceof Element)) return null;
-      const element = target.closest<HTMLElement>(INTERACTIVE);
-      if (!element || element.closest(SKIP)) return null;
-      return element;
-    };
-const isStableSurface = (element: HTMLElement) =>
-        element.matches(".MuiCard-root, .MuiDialog-paper");
-      const over = (event: PointerEvent) => {
-        const element = closest(event.target);
+    const over = (event: PointerEvent) => {
+        const element = closestMotionTarget(event.target);
         if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
         if (
           event.relatedTarget instanceof Node &&
@@ -68,7 +40,7 @@ const isStableSurface = (element: HTMLElement) =>
         });
       };
       const out = (event: PointerEvent) => {
-        const element = closest(event.target);
+        const element = closestMotionTarget(event.target);
         if (!element) return;
         if (isStableSurface(element)) {
           animate(element, {
@@ -86,7 +58,7 @@ const isStableSurface = (element: HTMLElement) =>
         });
       };
       const down = (event: PointerEvent) => {
-        const element = closest(event.target);
+        const element = closestMotionTarget(event.target);
         if (!element || element.matches(":disabled, [aria-disabled='true']")) return;
         if (isStableSurface(element)) return;
         animate(element, {
@@ -96,7 +68,7 @@ const isStableSurface = (element: HTMLElement) =>
         });
       };
       const up = (event: PointerEvent) => {
-        const element = closest(event.target);
+        const element = closestMotionTarget(event.target);
         if (!element || isStableSurface(element)) return;
         animate(element, {
           scale: [pressScale, hoverScale],

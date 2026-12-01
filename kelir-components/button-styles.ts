@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { ButtonProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";
-import { getControlMetrics } from "./input";
+import { getControlMetrics } from "./input-styles";
 
 const convexShadow = css.shadows.convex;
 const concaveShadow = css.shadows.concave;

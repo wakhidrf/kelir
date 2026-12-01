@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import MuiInputBase from "@mui/material/InputBase";
 import type { ComboboxProps } from "../kelir-kit/kit-forms-select";
 import { css } from "../kelir-kit/kit-create-css";
-import { getInputStyle, inputRootSx } from "./input";
+import { getInputStyle, inputRootSx } from "./input-styles";
 import { Label } from "./label";
 
 const convexShadow = css.shadows.convex;

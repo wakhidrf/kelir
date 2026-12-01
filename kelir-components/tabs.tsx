@@ -6,7 +6,7 @@ import MuiTabs from "@mui/material/Tabs";
 import * as React from "react";
 import type { TabsProps } from "../kelir-kit/kit-navigation-chrome";
 import { css } from "../kelir-kit/kit-create-css";
-import { useChangeMotion } from "../kelir-kit/kit-use-motion-feedback";
+import { useChangeMotion } from "../kelir-kit/kit-use-change-motion";
 import { useKelirMotion } from "../kelir-kit/kit-use-kelir-motion";
 
 export function Tabs({

@@ -10,7 +10,7 @@ import {
   textPrimary,
   textSecondary,
 } from "./date-picker-constants";
-import { getControlMetrics } from "./input";
+import { getControlMetrics } from "./input-styles";
 
 export function DatePickerTrigger({
   value,

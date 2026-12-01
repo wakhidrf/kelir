@@ -1,6 +1,6 @@
 import type { KitSize } from "../kelir-kit/kit-size";
 import { css } from "../kelir-kit/kit-create-css";
-import { getControlMetrics } from "./input";
+import { getControlMetrics } from "./input-styles";
 
 export function groupSx(joined: boolean) {
   return {
