@@ -28,7 +28,7 @@ const mirrorDir = join(root, "antislop");
 const lockPath = join(mirrorDir, "upstream.lock.json");
 
 // Pin: a release tag (never "main"). Bump this, then re-run the sync.
-const PIN = { repo: "miqdadbadjuber/anti-slop", ref: "v3.2.30" };
+const PIN = { repo: "miqdadbadjuber/anti-slop", ref: "v4.0.1" };
 
 // What gets mirrored, verbatim. Everything else upstream (assets, cli,
 // plugin manifests) is intentionally skipped. The upstream version literal

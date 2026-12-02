@@ -21,12 +21,13 @@
 // (suppressed findings are reported as ALLOW, never silent).
 //
 // Mode: --strict -> exit 1 when any ERROR. Default is report-only.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import { rel, walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -200,22 +201,10 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
 const lineAt = (src, idx) =>
   idx < 0 ? 1 : src.slice(0, idx).split("\n").length;
 // `kelir-docs.ts` must not be treated as kit-internal just because of its name prefix.
 const inKit = (p) => p.startsWith(KELIR + sep);
-
-function walk(dir, out = []) {
-  for (const e of readdirSync(dir)) {
-    if (e === "node_modules" || e === ".next" || e === ".git") continue;
-    const p = join(dir, e);
-    const s = statSync(p);
-    if (s.isDirectory()) walk(p, out);
-    else if (CODE_RE.test(e) || CSS_RE.test(e)) out.push(p);
-  }
-  return out;
-}
 
 // Blank comments + string/regex contents so signals come only from code.
 function blankNonCode(src) {
@@ -306,7 +295,9 @@ function commit(f, src, findings) {
   }
 }
 
-for (const f of walk(SRC)) {
+for (const f of walkSync(SRC).filter(
+  (p) => CODE_RE.test(p) || CSS_RE.test(p),
+)) {
   if (inKit(f)) {
     if (CODE_RE.test(f)) scope.kit++;
     continue;
@@ -509,33 +500,34 @@ printReport({
   rows: [
     ...allowed.map((a) => ({
       level: "ALLOW",
-      location: `${rel(a.f)}:${a.line}`,
+      location: `${rel(ROOT, a.f)}:${a.line}`,
       rule: a.rule,
       message: a.msg,
       suggestion: "allowed by kelir-allow",
     })),
     ...suppressed.map((s) => ({
       level: "ALLOW",
-      location: `${rel(s.f)}:${s.line}`,
+      location: `${rel(ROOT, s.f)}:${s.line}`,
       rule: s.rule,
       message: s.msg,
       suggestion: `${CONFIG_REASON} suppressed (config)`,
     })),
     ...warn.map((w) => ({
       level: "WARN",
-      location: `${rel(w.f)}:${w.line}`,
+      location: `${rel(ROOT, w.f)}:${w.line}`,
       rule: w.rule,
       message: w.msg,
       suggestion: "use the Kelir equivalent",
     })),
     ...err.map((e) => ({
       level: "ERROR",
-      location: `${rel(e.f)}:${e.line}`,
+      location: `${rel(ROOT, e.f)}:${e.line}`,
       rule: e.rule,
       message: e.msg,
       suggestion: "use the Kelir component",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(no hunt violations)",
   scope: {
     "consumer UI files": scope.ui,
@@ -550,4 +542,4 @@ printReport({
     "warn suppressed (.kelirrc)": suppressed.length,
   },
 });
-if (STRICT && err.length > 0) process.exit(1);
+if (err.length > 0 || (STRICT && warn.length > 0)) process.exit(1);

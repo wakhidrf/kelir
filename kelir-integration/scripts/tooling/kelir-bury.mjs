@@ -1,8 +1,9 @@
 // kelir-bury.mjs - dead-code gate (issue #110, #114).
 //
-//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc]
+//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--fix] [--ignore=<s>]... [--root=<dir>]
 //
 //   --tsc  also run `tsc --noUnusedLocals --noUnusedParameters`
+//   --fix  remove dead exports and delete dead files (dead logic stays report-only)
 //
 // Detects:
 //   A. Dead files   - unreachable from a Next.js entry point.
@@ -24,19 +25,28 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  lineAt,
+  listValue,
+  rel,
+  takeValue,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-// tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const argv = process.argv.slice(2);
+const ROOT = takeValue(argv, "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 const GENERATED = new Set([join(SRC, "views", "kelir-docs.ts")]);
 const RUN_TSC = process.argv.includes("--tsc");
+const FIX = process.argv.includes("--fix");
+// --ignore <s> (repeatable): skip files/dirs whose path contains s.
+const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
 const ENTRY_RE =
   /^(?:page|layout|route|loading|error|global-error|not-found|template|default|proxy|middleware|instrumentation|robots|sitemap|manifest|icon|apple-icon|opengraph-image|twitter-image|favicon)\.(?:ts|tsx|js|jsx|mjs|mts)$/;
@@ -79,23 +89,10 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-const lineOf = (src, index) => src.slice(0, index).split("\n").length;
 const inKit = (p) => p === KIT || p.startsWith(KIT + sep);
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (SOURCE_RE.test(name)) out.push(full);
-  }
-  return out;
-}
-
-const allFiles = walk(SRC);
+const allFiles = walkSync(SRC, { ext: SOURCE_RE, skipDir });
 const graphFiles = allFiles.filter(
   (file) =>
     !TEST_RE.test(file) && !NON_APP_RE.test(file) && !GENERATED.has(file),
@@ -187,7 +184,7 @@ for (const file of graphFiles) {
     const count = (allContent.match(new RegExp(`\\b${name}\\b`, "g")) ?? [])
       .length;
     if (count <= 1) {
-      deadExports.push({ file, line: lineOf(source, match.index), name });
+      deadExports.push({ file, line: lineAt(source, match.index), name });
     }
   }
 }
@@ -211,7 +208,7 @@ for (const file of graphFiles) {
     for (const match of source.matchAll(re)) {
       deadLogic.push({
         file,
-        line: lineOf(source, match.index),
+        line: lineAt(source, match.index),
         label,
         text: match[0],
       });
@@ -235,6 +232,52 @@ if (RUN_TSC) {
 
 const rows = [];
 let allowedTotal = 0;
+
+// --fix: remove dead export declarations and delete dead files (dead logic stays
+// report-only - removing a branch needs a real parser). Snapshot + rollback on
+// any write error, so a partial fix never leaves the tree broken.
+let fixedCount = 0;
+let deadExportsToReport = deadExports;
+let deadFilesToReport = deadFiles;
+let fixError = null;
+if (FIX && (deadExports.length > 0 || deadFiles.length > 0)) {
+  const byFile = new Map();
+  for (const e of deadExports) {
+    if (!byFile.has(e.file)) byFile.set(e.file, []);
+    byFile.get(e.file).push(e.line);
+  }
+  const snapshot = new Map();
+  const fixedKeys = new Set();
+  try {
+    for (const [file, lines] of byFile) {
+      snapshot.set(file, readFileSync(file, "utf8"));
+      const arr = readFileSync(file, "utf8").split(/\r?\n/);
+      const drop = new Set(lines);
+      writeFileSync(file, arr.filter((_, i) => !drop.has(i + 1)).join("\n"));
+      for (const ln of lines) fixedKeys.add(`export:${file}:${ln}`);
+    }
+    for (const file of deadFiles) {
+      snapshot.set(file, readFileSync(file, "utf8"));
+      unlinkSync(file);
+      fixedKeys.add(`file:${file}`);
+    }
+    fixedCount = fixedKeys.size;
+    deadExportsToReport = deadExports.filter(
+      (e) => !fixedKeys.has(`export:${e.file}:${e.line}`),
+    );
+    deadFilesToReport = deadFiles.filter((f) => !fixedKeys.has(`file:${f}`));
+  } catch (e) {
+    for (const [p, c] of snapshot) {
+      try {
+        writeFileSync(p, c);
+      } catch {
+        /* best-effort rollback */
+      }
+    }
+    fixedCount = 0;
+    fixError = e;
+  }
+}
 
 function push(item, rule, message, suggestion) {
   const a = item.file
@@ -263,23 +306,31 @@ function push(item, rule, message, suggestion) {
   });
 }
 
-for (const file of deadFiles)
+for (const file of deadFilesToReport)
   push(
-    { file, line: 1, location: rel(file) },
+    { file, line: 1, location: rel(ROOT, file) },
     "dead-file",
     "unreachable from an entry point",
     "remove or wire it",
   );
-for (const e of deadExports)
+for (const e of deadExportsToReport)
   push(
-    { file: e.file, line: e.line, location: `${rel(e.file)}:${e.line}` },
+    {
+      file: e.file,
+      line: e.line,
+      location: `${rel(ROOT, e.file)}:${e.line}`,
+    },
     "dead-export",
     `export '${e.name}' is only referenced at its declaration`,
     "remove or export it",
   );
 for (const l of deadLogic)
   push(
-    { file: l.file, line: l.line, location: `${rel(l.file)}:${l.line}` },
+    {
+      file: l.file,
+      line: l.line,
+      location: `${rel(ROOT, l.file)}:${l.line}`,
+    },
     "dead-logic",
     `${l.label} -> ${l.text}`,
     "remove the dead branch",
@@ -294,14 +345,29 @@ if (RUN_TSC)
       suggestion: "remove or use it",
     });
 
+if (fixError)
+  rows.push({
+    level: "ERROR",
+    location: "fix",
+    rule: "fix",
+    message: `fix failed, rolled back: ${fixError.message}`,
+    suggestion: "fix the error and re-run",
+  });
+
 const errors = rows.filter((r) => r.level === "ERROR").length;
 
 printReport({
   gate: "kelir-bury",
   version: TOOLS_VERSION,
   status: errors > 0 ? "FAIL" : "OK",
-  counts: { error: errors, warn: 0, allow: allowedTotal },
+  counts: {
+    error: errors,
+    warn: 0,
+    allow: allowedTotal,
+    ...(FIX ? { fixed: fixedCount } : {}),
+  },
   rows,
+  json: process.argv.includes("--json"),
   emptyText: "(no dead code or logic detected)",
   scope: { "files scanned": allFiles.length, "graph files": graphFiles.length },
 });

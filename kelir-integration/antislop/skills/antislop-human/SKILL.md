@@ -1,10 +1,8 @@
 ---
-
 name: antislop-human
-description: "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker."
+description: "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core."
 allowed-tools: Bash(python *), Bash(python3 *), Read, Write, Edit, Glob, Grep
 ---
-
 # antislop-human
 
 > Anti Slop: Rules for AI Coding Agents. Human skill
@@ -47,7 +45,9 @@ allowed-tools: Bash(python *), Bash(python3 *), Read, Write, Edit, Glob, Grep
 
 ### The Contrast Checker
 
-The home of the contrast checker. Three layers, from most to least convenient:
+The home of the contrast checker. Four layers, from most to least convenient:
+
+**The MCP tool.** When this skill is loaded through the Claude plugin, call the `check_contrast` tool. It takes two required arguments, `foreground` and `background`, both hex colors (for example `foreground: "#777777"`, `background: "#FFFFFF"`), and returns the ratio and the verdict for both text sizes. Only the Claude plugin ships this tool; when it is unavailable, use the script.
 
 **The script.** When a script runtime is available and the file is present, run it instead of computing by hand. The script ships in this skill's folder (`contrast-check.py`, next to this `SKILL.md`). Run it with `python3` on macOS and Linux, `python` on Windows:
 
@@ -69,16 +69,16 @@ If the `${CLAUDE_SKILL_DIR}` variable is not available in this agent, point the 
 **The reference table** (common pairings, computed with the formula):
 
 | Pairing (text on background) | Ratio | Normal text (4.5) | Large text (3.0) |
-| ---------------------------- | ----- | ----------------- | ---------------- |
-| Black on white               | 21.00 | Pass              | Pass             |
-| White on black               | 21.00 | Pass              | Pass             |
-| White on #333333             | 12.63 | Pass              | Pass             |
-| White on #666666             | 5.74  | Pass              | Pass             |
-| #777777 on white             | 4.48  | Fail              | Pass             |
-| #777777 on #070707           | 4.50  | Fail              | Pass             |
-| White on #888888             | 3.54  | Fail              | Pass             |
-| White on #999999             | 2.85  | Fail              | Fail             |
-| #555555 on black             | 2.82  | Fail              | Fail             |
+|------------------------------|-------|-------------------|------------------|
+| Black on white | 21.00 | Pass | Pass |
+| White on black | 21.00 | Pass | Pass |
+| White on #333333 | 12.63 | Pass | Pass |
+| White on #666666 | 5.74 | Pass | Pass |
+| #777777 on white | 4.48 | Fail | Pass |
+| #777777 on #070707 | 4.50 | Fail | Pass |
+| White on #888888 | 3.54 | Fail | Pass |
+| White on #999999 | 2.85 | Fail | Fail |
+| #555555 on black | 2.82 | Fail | Fail |
 
 The `#777777 on #070707` row is the near-threshold case: 4.4983:1 rounds to 4.50 for display and still fails 4.5:1.
 

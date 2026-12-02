@@ -25,25 +25,34 @@
 //
 // Exit: 1 on any ERROR (and on WARN with --strict), 2 on bad usage.
 // No dependencies.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { isAbsolute, join, relative, sep } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { isAbsolute, join } from "node:path";
+import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { allowReasonNear, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  lineAt,
+  listValue,
+  rel,
+  takeValue,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-function takeValue(flag) {
-  const i = process.argv.indexOf(flag);
-  if (i < 0 || i + 1 >= process.argv) return null;
-  return process.argv[i + 1];
-}
-
-const ROOT = takeValue("--root") ?? process.cwd();
+const argv = process.argv.slice(2);
 const STRICT = process.argv.includes("--strict");
 const JSON_OUT = process.argv.includes("--json");
-const IGNORE = process.argv.reduce((acc, arg, i) => {
-  if (arg === "--ignore" && process.argv[i + 1]) acc.push(process.argv[i + 1]);
-  return acc;
-}, []);
-const KEYS_FILE = takeValue("--keys");
+const ROOT = takeValue(argv, "--root") ?? findProjectRoot();
+const IGNORE = listValue(argv, "--ignore");
+const KEYS_FILE = takeValue(argv, "--keys");
+
+// Per-project .kelirrc: WARN rules this project suppresses (reported as ALLOW).
+const config = loadConfig({ root: ROOT });
+if (config.error) {
+  console.error(`kelir-swr: ${config.error}`);
+  process.exit(2);
+}
+for (const note of config.invalid) console.warn(`kelir: ${note}`);
 
 // Source dir: prefer <root>/src (Next default), else the root itself.
 const SRC = existsSync(join(ROOT, "src")) ? join(ROOT, "src") : ROOT;
@@ -56,21 +65,8 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-const lineOf = (text, idx) => text.slice(0, idx).split(/\r?\n/).length;
-
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    if (IGNORE.some((s) => rel(full).includes(s) || name === s)) continue;
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (/\.(?:ts|tsx|mts|cts)$/.test(name)) out.push(full);
-  }
-  return out;
-}
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
+const walk = (dir) => walkSync(dir, { ext: /\.(?:ts|tsx|mts|cts)$/, skipDir });
 
 // --- lightweight TS scanners (strings, comments, brackets, generics) ---------
 
@@ -290,13 +286,15 @@ const metrics = {
 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
-  const reason = allowReasonNear(text.split(/\r?\n/), lineOf(text, idx));
+  const line = lineAt(text, idx);
+  const reason = allowReasonNear(text.split(/\r?\n/), line);
+  const suppressed = suppressedBy(config, "kelir-swr", rule);
   rows.push({
-    level: reason ? "ALLOW" : level,
-    location: `${rel(file)}:${lineOf(text, idx)}`,
+    level: reason || suppressed ? "ALLOW" : level,
+    location: `${rel(ROOT, file)}:${line}`,
     rule,
     message,
-    suggestion: reason ?? suggestion,
+    suggestion: reason ?? (suppressed ? CONFIG_REASON : suggestion),
   });
 }
 
@@ -426,13 +424,20 @@ for (const file of files) {
           keys.add(key.value); // canonical registry: any adminCacheKeys.* is valid
         } else if (!keys.has(key.value)) {
           // keys set may still be growing; re-check after the full pass below.
+          const line = lineAt(text, m.index);
+          const suppressed = suppressedBy(
+            config,
+            "kelir-swr",
+            "mutate-key-mismatch",
+          );
           rows.push({
-            level: "ERROR",
-            location: `${rel(file)}:${lineOf(text, m.index)}`,
+            level: suppressed ? "ALLOW" : "ERROR",
+            location: `${rel(ROOT, file)}:${line}`,
             rule: "mutate-key-mismatch",
             message: `mutate("${key.value}") matches no useSWR key`,
-            suggestion:
-              "mutating an unknown key does not refresh any list; align the key string",
+            suggestion: suppressed
+              ? CONFIG_REASON
+              : "mutating an unknown key does not refresh any list; align the key string",
             _pendingKey: key.value,
           });
         }
@@ -446,8 +451,8 @@ for (const file of files) {
       const window = text
         .split(/\r?\n/)
         .slice(
-          Math.max(0, lineOf(text, m.index) - 1),
-          lineOf(text, m.index) + 16,
+          Math.max(0, lineAt(text, m.index) - 1),
+          lineAt(text, m.index) + 16,
         )
         .join("\n");
       const hasRollback =
@@ -494,21 +499,16 @@ const scope = {
   "focus refetch": metrics.focusRefetch,
 };
 
-if (JSON_OUT) {
-  console.log(
-    JSON.stringify({ counts: { errors, warns, allows }, rows, scope }, null, 2),
-  );
-} else {
-  rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
-  printReport({
-    gate: "kelir-swr",
-    version: TOOLS_VERSION,
-    status: failed ? "FAIL" : "OK",
-    counts: { error: errors, warn: warns, allow: allows },
-    rows,
-    emptyText: "(no SWR issues detected)",
-    scope,
-  });
-}
+rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
+printReport({
+  gate: "kelir-swr",
+  version: TOOLS_VERSION,
+  status: failed ? "FAIL" : "OK",
+  counts: { error: errors, warn: warns, allow: allows },
+  rows,
+  emptyText: "(no SWR issues detected)",
+  scope,
+  json: JSON_OUT,
+});
 
 process.exit(failed ? 1 : 0);

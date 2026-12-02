@@ -26,26 +26,35 @@
 //
 // Exit: 1 on any ERROR (and on WARN with --strict), 2 on bad usage.
 // No dependencies.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { allowReasonNear, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  lineAt,
+  listValue,
+  rel,
+  takeValue,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
 // --- args -------------------------------------------------------------------
 
-function takeValue(flag) {
-  const i = process.argv.indexOf(flag);
-  if (i < 0 || i + 1 >= process.argv) return null;
-  return process.argv[i + 1];
-}
-
+const argv = process.argv.slice(2);
 const STRICT = process.argv.includes("--strict");
 const JSON_OUT = process.argv.includes("--json");
-const ROOT = takeValue("--root") ?? process.cwd();
-const IGNORE = process.argv.reduce((acc, arg, i) => {
-  if (arg === "--ignore" && process.argv[i + 1]) acc.push(process.argv[i + 1]);
-  return acc;
-}, []);
+const ROOT = takeValue(argv, "--root") ?? findProjectRoot();
+const IGNORE = listValue(argv, "--ignore");
+
+// Per-project .kelirrc: WARN rules this project suppresses (reported as ALLOW).
+const config = loadConfig({ root: ROOT });
+if (config.error) {
+  console.error(`kelir-perf: ${config.error}`);
+  process.exit(2);
+}
+for (const note of config.invalid) console.warn(`kelir: ${note}`);
 
 // Source dir: prefer <root>/src (Next default), else the root itself.
 const SRC = existsSync(join(ROOT, "src")) ? join(ROOT, "src") : ROOT;
@@ -58,26 +67,14 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-const lineOf = (text, idx) => text.slice(0, idx).split(/\r?\n/).length;
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
 
-function walk(dir, out = []) {
-  let entries;
-  try {
-    entries = readdirSync(dir);
-  } catch {
-    return out;
-  }
-  for (const name of entries) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    if (IGNORE.some((s) => rel(full).includes(s) || name === s)) continue;
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (/\.(?:ts|tsx|mts|cts|js|jsx)$/.test(name)) out.push(full);
-  }
-  return out;
+function walk(dir) {
+  return walkSync(dir, {
+    ext: /\.(?:ts|tsx|mts|cts|js|jsx)$/,
+    skipDir,
+    safe: true,
+  });
 }
 
 // --- scanning helpers -------------------------------------------------------
@@ -151,13 +148,15 @@ const rows = [];
 const metrics = { files: files.length, tsx: 0, tags: 0, dns: 0 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
-  const reason = allowReasonNear(text.split(/\r?\n/), lineOf(text, idx));
+  const line = lineAt(text, idx);
+  const reason = allowReasonNear(text.split(/\r?\n/), line);
+  const suppressed = suppressedBy(config, "kelir-perf", rule);
   rows.push({
-    level: reason ? "ALLOW" : level,
-    location: `${rel(file)}:${lineOf(text, idx)}`,
+    level: reason || suppressed ? "ALLOW" : level,
+    location: `${rel(ROOT, file)}:${line}`,
     rule,
     message,
-    suggestion: reason ?? suggestion,
+    suggestion: reason ?? (suppressed ? CONFIG_REASON : suggestion),
   });
 }
 
@@ -291,21 +290,16 @@ const scope = {
   "dns files": metrics.dns,
 };
 
-if (JSON_OUT) {
-  console.log(
-    JSON.stringify({ counts: { errors, warns, allows }, rows, scope }, null, 2),
-  );
-} else {
-  rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
-  printReport({
-    gate: "kelir-perf",
-    version: TOOLS_VERSION,
-    status: failed ? "FAIL" : "OK",
-    counts: { error: errors, warn: warns, allow: allows },
-    rows,
-    emptyText: "(no performance issues detected)",
-    scope,
-  });
-}
+rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
+printReport({
+  gate: "kelir-perf",
+  version: TOOLS_VERSION,
+  status: failed ? "FAIL" : "OK",
+  counts: { error: errors, warn: warns, allow: allows },
+  rows,
+  emptyText: "(no performance issues detected)",
+  scope,
+  json: JSON_OUT,
+});
 
 process.exit(failed ? 1 : 0);

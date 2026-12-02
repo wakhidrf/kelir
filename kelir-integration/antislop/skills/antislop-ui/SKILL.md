@@ -1,10 +1,8 @@
 ---
-
 name: antislop-ui
 description: "UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
-
 # antislop-ui
 
 > Anti Slop: Rules for AI Coding Agents. UI & Visual skill

@@ -101,6 +101,17 @@ const GATES = [
     checks: "Next.js performance",
     profiles: ["extra", "all"],
   },
+  {
+    id: "kelir-gang",
+    file: "tooling/kelir-gang.mjs",
+    checks: "file grouping",
+    profiles: ["extra", "all"],
+    // kelir-gang is a codemod: dry-run by default, --apply writes, --skip
+    // takes path substrings. Translate the runner's --fix/--ignore so the
+    // shared flags drive it too.
+    applyFlag: "--apply",
+    skipFlag: "--skip",
+  },
 ];
 
 const PROFILES = ["ui", "extra", "all"];
@@ -164,7 +175,20 @@ console.log(
 console.log("");
 
 for (const gate of selected) {
-  const run = spawnSync(process.execPath, [join(HERE, gate.file), ...forward], {
+  // Per-gate flag translation: a codemod (kelir-gang) uses --apply/--skip
+  // where the shared flags are --fix/--ignore.
+  let args = forward;
+  if (gate.applyFlag || gate.skipFlag) {
+    args = [];
+    for (const a of forward) {
+      if (gate.applyFlag && a === "--fix") args.push(gate.applyFlag);
+      else if (gate.skipFlag && a === "--ignore") args.push(gate.skipFlag);
+      else if (gate.skipFlag && a.startsWith("--ignore="))
+        args.push(`${gate.skipFlag}=${a.slice("--ignore=".length)}`);
+      else args.push(a);
+    }
+  }
+  const run = spawnSync(process.execPath, [join(HERE, gate.file), ...args], {
     stdio: "inherit",
   });
   results.push({

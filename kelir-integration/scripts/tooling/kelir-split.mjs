@@ -5,27 +5,34 @@
 // too.
 //
 // Usage:
-//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-split.mjs [--max=100]
+//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-split.mjs [--max=100] [--ignore=<s>]...
 //
 // When a file is over the limit the gate prints SPLIT_GUIDE below: the correct
 // way to split (by responsibility, pieces in a same-named subfolder, the
 // original kept as a thin compositor - never a barrel or index.ts).
 //
 // No dependencies. Exits 1 when a file exceeds the limit.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  listValue,
+  readLines,
+  rel,
+  takeValue,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-// tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const ROOT = takeValue(process.argv.slice(2), "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 
 const EXT_RE = /\.(?:ts|tsx|mts|cts)$/;
 const maxArg = process.argv.find((arg) => arg.startsWith("--max="));
 const MAX = maxArg ? Number(maxArg.slice("--max=".length)) : 100;
+// --ignore <s> (repeatable): skip files/dirs whose path contains s.
+const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
 if (!existsSync(SRC)) {
   console.error(
@@ -41,8 +48,6 @@ if (!Number.isInteger(MAX) || MAX < 1) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-
 // Printed when the gate fails so the fix follows one convention (issue #110).
 const SPLIT_GUIDE = [
   `How to split a file over ${MAX} lines (kelir-split):`,
@@ -51,34 +56,17 @@ const SPLIT_GUIDE = [
   `       foo.ts  ->  foo/alpha.ts, foo/beta.ts, foo/types.ts`,
   `  3. Keep foo.ts as a thin compositor: import the pieces and combine them`,
   `     (a declaration such as: export const X = { ...a, ...b }).`,
-  `     Do NOT turn it into a pure re-export barrel and do NOT add an index.ts -`,
+  `   Do not turn it into a pure re-export barrel and do not add an index.ts -`,
   `     barrels are banned (kelir-barrel).`,
   `  4. Point consumers at the concrete files and update their imports.`,
   `  5. A "kelir-allow: <reason>" line in the first 3 lines is only for generated`,
   `     or vendored files that must stay single-file - never to dodge a real split.`,
 ].join("\n");
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (EXT_RE.test(name)) out.push(full);
-  }
-  return out;
-}
-
-function countLines(file) {
-  const lines = readFileSync(file, "utf8").split(/\r?\n/);
-  if (lines.length > 0 && lines.at(-1) === "") lines.pop();
-  return lines.length;
-}
-
-const files = walk(SRC);
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
+const files = walkSync(SRC, { ext: EXT_RE, skipDir });
 const violations = files
-  .map((file) => ({ file, lines: countLines(file) }))
+  .map((file) => ({ file, lines: readLines(file).length }))
   .filter((entry) => entry.lines > MAX)
   .sort((a, b) => b.lines - a.lines);
 
@@ -108,19 +96,20 @@ printReport({
   rows: [
     ...allowed.map(({ file, lines, reason }) => ({
       level: "ALLOW",
-      location: rel(file),
+      location: rel(ROOT, file),
       rule: "file-length",
       message: `${lines} lines (limit ${MAX})`,
       suggestion: reason,
     })),
     ...blocked.map(({ file, lines }) => ({
       level: "ERROR",
-      location: rel(file),
+      location: rel(ROOT, file),
       rule: "file-length",
       message: `${lines} lines (limit ${MAX})`,
       suggestion: "split by responsibility - see the guide below",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: `(all files are <= ${MAX} lines)`,
   scope: { "files scanned": files.length, "line limit": MAX },
 });

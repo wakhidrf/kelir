@@ -8,13 +8,15 @@
 // Suppressed findings are reported as ALLOW (never silent) with the reason
 // ".kelirrc". ERROR rules cannot be suppressed: only the "warn" level is
 // accepted, so a typo or an attempt to hide an error is reported instead of
-// silently ignored.
+// silently ignored. A "skip" level carries a per-gate string list (e.g. path
+// substrings a gate should ignore) and is validated the same way.
 //
 // Usage from a gate:
-//   import { loadConfig, suppressedBy } from "./kelir-config.mjs";
+//   import { loadConfig, suppressedBy, skipBy } from "./kelir-config.mjs";
 //   const config = loadConfig();                  // --no-config disables
 //   if (config.error) { console.error(config.error); process.exit(2); }
 //   for (const note of config.invalid) console.warn(`kelir: ${note}`);
+//   const skips = skipBy(config, "kelir-gang");   // string[] (may be empty)
 //
 // No dependencies.
 import { existsSync, readFileSync } from "node:fs";
@@ -32,7 +34,7 @@ const ROOT = join(
 );
 
 const CANDIDATES = [".kelirrc", ".kelirrc.json"];
-const SUPPRESSIBLE_LEVELS = new Set(["warn"]);
+const SUPPRESSIBLE_LEVELS = new Set(["warn", "skip"]);
 
 // First existing config file in the project root, or null.
 export function configPath(root = ROOT) {
@@ -50,7 +52,8 @@ export function configPath(root = ROOT) {
 // malformed rule list) that the caller should surface without aborting.
 export function loadConfig({ root = ROOT, enabled = true } = {}) {
   const path = enabled ? configPath(root) : null;
-  if (!path) return { path: null, warn: new Map(), invalid: [] };
+  if (!path)
+    return { path: null, warn: new Map(), skip: new Map(), invalid: [] };
 
   let raw;
   try {
@@ -59,6 +62,7 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     return {
       path,
       warn: new Map(),
+      skip: new Map(),
       invalid: [],
       error: `cannot read ${path}: ${e.message}`,
     };
@@ -71,6 +75,7 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     return {
       path,
       warn: new Map(),
+      skip: new Map(),
       invalid: [],
       error: `invalid JSON in ${path}: ${e.message}`,
     };
@@ -80,12 +85,14 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     return {
       path,
       warn: new Map(),
+      skip: new Map(),
       invalid: [],
       error: `invalid ${path}: expected a JSON object keyed by gate`,
     };
   }
 
   const warn = new Map();
+  const skip = new Map();
   const invalid = [];
   for (const [gate, body] of Object.entries(json)) {
     if (body === null || typeof body !== "object" || Array.isArray(body)) {
@@ -95,25 +102,31 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     for (const [level, rules] of Object.entries(body)) {
       if (!SUPPRESSIBLE_LEVELS.has(level)) {
         invalid.push(
-          `${gate}.${level}: only "warn" can be suppressed; ERROR rules stay visible`,
+          `${gate}.${level}: only "warn" or "skip" are accepted; ERROR rules stay visible`,
         );
         continue;
       }
       if (!Array.isArray(rules) || rules.some((r) => typeof r !== "string")) {
-        invalid.push(`${gate}.${level}: expected an array of rule ids`);
+        invalid.push(`${gate}.${level}: expected an array of strings`);
         continue;
       }
-      const set = warn.get(gate) ?? new Set();
+      const target = level === "skip" ? skip : warn;
+      const set = target.get(gate) ?? new Set();
       for (const rule of rules) set.add(rule);
-      warn.set(gate, set);
+      target.set(gate, set);
     }
   }
-  return { path, warn, invalid };
+  return { path, warn, skip, invalid };
 }
 
 // True when `rule` of `gate` is suppressed for this project.
 export function suppressedBy(config, gate, rule) {
   return config?.warn?.get(gate)?.has(rule) === true;
+}
+
+// String list configured under `gate.skip` (empty array when unset).
+export function skipBy(config, gate) {
+  return [...(config?.skip?.get(gate) ?? [])];
 }
 
 // "..." reason stored on suppressed rows (always visible in the report).

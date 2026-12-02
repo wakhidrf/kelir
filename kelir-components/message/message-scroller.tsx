@@ -2,9 +2,9 @@
 
 import Box from "@mui/material/Box";
 import * as React from "react";
-import { css } from "../kelir-kit/kit-create-css";
-import type { MessageScrollerProps } from "../kelir-kit/kit-data-display-text";
-import { scrollbarClass, scrollbarCss } from "../kelir-kit/kit-scrollbar";
+import { css } from "../../kelir-kit/kit-create-css";
+import type { MessageScrollerProps } from "../../kelir-kit/kit-data-display-text";
+import { scrollbarClass, scrollbarCss } from "../../kelir-kit/kit-scrollbar";
 
 const textSecondary = css.colors.textSecondary;
 
