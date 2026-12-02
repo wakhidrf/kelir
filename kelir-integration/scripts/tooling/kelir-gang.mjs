@@ -32,7 +32,8 @@
 //   --tree      tree file path (default <root>/project-tree.txt).
 //   --skip      substring; skip any directory whose path contains it (repeatable).
 //               Added to the built-in flat-dir skips (kelir-kit, kelir-dev,
-//               kelir-integration/scripts, kelir-design/themes).
+//               kelir-integration/scripts, kelir-design/themes) and any
+//               "kelir-gang": { "skip": [...] } list in <root>/.kelirrc.
 //   --smart     also fix confusing / non-proportional folder names (kebab-case,
 //               <= --max-name chars, not a generic name like "misc"/"utils").
 //   --max-name  max folder-name length before it is "too long" (default 24).
@@ -41,8 +42,10 @@
 // Files are never grouped when they are Next.js special files (layout, page,
 // route, ...), test files (*.test/ *.spec/ *.test-d.), or already live in a
 // folder named after their family (context-menu/ holds the "context" family).
-// Rewrites both "@/..." alias imports and relative imports across the project's
-// src tree. No dependencies. Exits 0 on success (2 on bad usage / IO error).
+// --apply is transactional: a failure mid-run rolls every rename and rewrite
+// back, so the tree is left exactly as it was. Rewrites both "@/..." alias
+// imports and relative imports across the project. No dependencies. Exits 0 on
+// success (2 on bad usage / IO error, 1 on collision or failed apply).
 import {
   existsSync,
   mkdirSync,
@@ -62,6 +65,7 @@ import {
   sep,
 } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadConfig, skipBy } from "../kelir-config.mjs";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 
@@ -208,11 +212,20 @@ const TREE = arg("tree")
   ? resolve(process.cwd(), arg("tree"))
   : join(ROOT, "project-tree.txt");
 
+// Per-project .kelirrc: extra path substrings kelir-gang must ignore.
+const kelirConfig = loadConfig({ root: ROOT });
+if (kelirConfig.error) {
+  console.error(`kelir-gang: ${kelirConfig.error}`);
+  process.exit(2);
+}
+for (const note of kelirConfig.invalid) console.warn(`kelir: ${note}`);
+const CONFIG_SKIPS = skipBy(kelirConfig, "kelir-gang");
+
 const rel = (p) => relative(process.cwd(), p).split(sep).join("/");
 const posix = (p) => p.split(sep).join("/");
 
 // A config override maps a file base name (no extension) to a family.
-let config = {};
+let familyConfig = {};
 if (BY === "config") {
   const cfgPath = arg("config");
   if (!cfgPath || !existsSync(resolve(process.cwd(), cfgPath))) {
@@ -221,7 +234,9 @@ if (BY === "config") {
     );
     process.exit(2);
   }
-  config = JSON.parse(readFileSync(resolve(process.cwd(), cfgPath), "utf8"));
+  familyConfig = JSON.parse(
+    readFileSync(resolve(process.cwd(), cfgPath), "utf8"),
+  );
 }
 
 // --- Phase A: regenerate the project tree -------------------------------
@@ -293,17 +308,19 @@ const dirs = parseTree(TREE);
 
 const familyOf = (file) => {
   const base = basename(file, extname(file));
-  if (BY === "config") return config[base];
+  if (BY === "config") return familyConfig[base];
   const dash = base.indexOf("-");
   return dash === -1 ? base : base.slice(0, dash);
 };
 
 // A directory is skipped when it holds this script, matches a default flat
-// dir, or matches a --skip substring.
+// dir, a .kelirrc skip, or a --skip substring.
 const skipMatch = (dir) => {
   const p = posix(dir);
   if (p === posix(HERE)) return true;
-  return [...DEFAULT_SKIPS, ...SKIPS].some((s) => p.includes(s));
+  return [...DEFAULT_SKIPS, ...CONFIG_SKIPS, ...SKIPS].some((s) =>
+    p.includes(s),
+  );
 };
 
 // First token of a folder name ("context-menu" -> "context"): a folder whose
@@ -519,35 +536,88 @@ function rewriteImports() {
   return touched;
 }
 
+// Snapshot every code file so a failed apply can be rolled back.
+function snapshotCode() {
+  const snap = new Map();
+  const walk = (d) => {
+    for (const name of readdirSync(d)) {
+      if (EXCLUDE_DIRS.has(name)) continue;
+      const full = join(d, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (EXTS.includes(extname(name)))
+        snap.set(full, readFileSync(full, "utf8"));
+    }
+  };
+  if (existsSync(ROOT)) walk(ROOT);
+  return snap;
+}
+
 const collisions = rows.filter((r) => r.level === "ERROR").length;
 const warns = rows.filter((r) => r.level === "WARN").length;
 let touched = 0;
+let applyError = null;
 if (hasFlag("apply") && collisions === 0 && movedMap.size > 0) {
-  touched = rewriteImports();
-  // Rename whole folders first so their files land at the new paths.
-  for (const [oldDir, newDir] of dirRenames) {
-    if (!existsSync(dirname(newDir)))
-      mkdirSync(dirname(newDir), { recursive: true });
-    renameSync(oldDir, newDir);
+  const snapshot = snapshotCode();
+  const done = []; // [from, to] in the order performed
+  try {
+    touched = rewriteImports();
+    // Rename whole folders first so their files land at the new paths.
+    for (const [oldDir, newDir] of dirRenames) {
+      if (!existsSync(dirname(newDir)))
+        mkdirSync(dirname(newDir), { recursive: true });
+      renameSync(oldDir, newDir);
+      done.push([oldDir, newDir]);
+    }
+    // Then move individual files into their family subfolders.
+    const subs = new Set([...movedMap.values()].map((t) => dirname(t)));
+    for (const sub of subs)
+      if (!existsSync(sub)) mkdirSync(sub, { recursive: true });
+    for (const [from, to] of movedMap) {
+      if (existsSync(from)) {
+        renameSync(from, to);
+        done.push([from, to]);
+      }
+    }
+  } catch (e) {
+    // Roll back: reverse the renames, then restore every code file.
+    for (let i = done.length - 1; i >= 0; i--) {
+      try {
+        renameSync(done[i][1], done[i][0]);
+      } catch {
+        /* best-effort rollback */
+      }
+    }
+    for (const [p, c] of snapshot) {
+      try {
+        writeFileSync(p, c);
+      } catch {
+        /* best-effort rollback */
+      }
+    }
+    touched = 0;
+    applyError = e;
   }
-  // Then move individual files into their family subfolders.
-  const subs = new Set([...movedMap.values()].map((t) => dirname(t)));
-  for (const sub of subs)
-    if (!existsSync(sub)) mkdirSync(sub, { recursive: true });
-  for (const [from, to] of movedMap) {
-    if (existsSync(from)) renameSync(from, to);
-  }
+}
+
+if (applyError) {
+  rows.push({
+    level: "ERROR",
+    location: rel(ROOT),
+    rule: "apply",
+    message: `apply failed, rolled back: ${applyError.message}`,
+    suggestion: "fix the error and re-run",
+  });
 }
 
 printReport({
   gate: "kelir-gang",
   version: TOOLS_VERSION,
-  status: collisions > 0 ? "FAIL" : "OK",
+  status: collisions > 0 || applyError ? "FAIL" : "OK",
   counts: {
-    error: collisions,
+    error: collisions + (applyError ? 1 : 0),
     warn: warns,
     allow: 0,
-    ...(hasFlag("apply") ? { fixed: movedMap.size } : {}),
+    ...(hasFlag("apply") && !applyError ? { fixed: movedMap.size } : {}),
   },
   rows,
   scope: {
@@ -561,4 +631,4 @@ printReport({
   },
   emptyText: `(no family has >= ${MIN} files)`,
 });
-if (collisions > 0) process.exit(1);
+if (collisions > 0 || applyError) process.exit(1);
