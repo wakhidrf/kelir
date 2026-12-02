@@ -1,44 +1,44 @@
 {
   "repo": "miqdadbadjuber/anti-slop",
-  "ref": "v3.2.30",
-  "commit": "5e1108f74c537cfa05dee6cdfecc1302606c8ca6",
-  "version": "3.2.30",
+  "ref": "v4.0.1",
+  "commit": "6437589dbe16b664f2f4e09ec93d66ab3452b3b5",
+  "version": "4.0.1",
   "files": {
     "antislop.md": {
-      "blob": "968c31195812fc32df90b21a750120babd58d88d",
-      "sha256": "c2341728e54e12db4f969f748c3431c701bbbccf67f276efa585a01e99e400d8"
+      "blob": "74123d98c9b73107dedd3cc3a6556d55421f9512",
+      "sha256": "bb51a1e4f272b50e49dda4ad1bb85ff95fab873a9213e4929ddda3f8238d0cee"
     },
     "rules/antislop.md": {
-      "blob": "9c8e68f0e9b310ba5fb74f9b7f3bb85a997d6c9d",
-      "sha256": "f0084dbb37f1c2064ff6b0bbe94154ed30cd21db67e1160c8830003370147dcc"
+      "blob": "f9649327b0908823c1cdca39bb1323512d1acb25",
+      "sha256": "fc38771f86da277cfb7f20afe9d5ff8da49f5196de6cb83d76ecffb32d5a9e3f"
     },
     "rules/antislop.mdc": {
-      "blob": "a5781f5c97e44fd5250ecfd6a9d66e09bae49d51",
-      "sha256": "80d21fe52c5d7707eca3f35bfdfc65d4a9a1c97a41d0064e366c14ac70865a06"
+      "blob": "ba3567efd4ea4ac48d33fe7c95582235bc762f71",
+      "sha256": "55db82ad8c2c13dc903223e6897a6211f9c0c5dc5a84e1d1f6268f78571bea0c"
     },
     "skills/antislop-code/SKILL.md": {
-      "blob": "f53a5dab9edc8e3004d2d7e45dfdbe446710e24a",
-      "sha256": "cac8f34af374f085900fd9b211a92fdfb387f63826571e1221cfb927fb31a5ca"
+      "blob": "fc5ac35e7532acdde401250d292b4c9ebdfe735b",
+      "sha256": "ea786f750bc5b7359854ab3ff49f169a03cb611388f164e42d236dad9ebb274f"
     },
     "skills/antislop-copywriting/SKILL.md": {
-      "blob": "19612e0111909eb5d8effbfd8eefeecff174a702",
-      "sha256": "568efd8c763ce95a6ea123288e80f9a1ffdf1883143c1fad6e546a45a17659fc"
+      "blob": "ccdeb14c078e269340667b9d1dd7d908ceebbe4f",
+      "sha256": "7c038c3e4cf5d563acb60b3386938f7bad67108a76bb7f2f924ec94bffdba076"
     },
     "skills/antislop-human/LICENSE-web-quality-skills": {
       "blob": "90715bb429f374dcc4e05c35535b049d3c077313",
       "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
     },
     "skills/antislop-human/SKILL.md": {
-      "blob": "dd37c1857771b6e3338ca155122c3005280272fa",
-      "sha256": "6cdd6f26d4f77ed629abe269fc423863edd063347c38fa6ce990a77914c1d8e6"
+      "blob": "8622a0e0a9c1181439670d5ba29d3844c83cd679",
+      "sha256": "3fb3bb27fa196d1ab4e1515ea0d201c25f015462aad31b702c20c536e25f1d4b"
     },
     "skills/antislop-human/contrast-check.py": {
       "blob": "63287d6b974c381fda3cb474281508f3753482b2",
       "sha256": "393e6433d120632aa11184792a16cd7b325924dbc9993477825d9aa67fdbfe6e"
     },
     "skills/antislop-human/contrast-mcp.py": {
-      "blob": "da55ee3ca1b3c807ef239a9596f436c5c3f5de9b",
-      "sha256": "6879466e7c3704575f25faa79adaf4c954bf37ade7f1289adda4eeb3af83ad1f"
+      "blob": "22f8d42c12de674aa4216c6337fc84126f0679f2",
+      "sha256": "94a508b6533c04ddb8bb20f3749fd71f559896ea13ca124f57bc43b2003dcf4c"
     },
     "skills/antislop-human/references/A11Y-PATTERNS.md": {
       "blob": "3c8a4fdece461711b9abb81292b23b0086b5ab9f",
@@ -51,6 +51,54 @@
     "skills/antislop-layoutmobile/SKILL.md": {
       "blob": "403605f9a44e43179ef5fd0ff8e52bc86632c1b4",
       "sha256": "205c8e0785b4baa5ea53815526ff11e0225c53a4d8c97c3cfa29f2f58a1ed7ce"
+    },
+    "skills/antislop-pixel/SKILL.md": {
+      "blob": "139a4ed255e571e02cd4b7346fc323d7b5dd0802",
+      "sha256": "dbb0ec1703a6f9b6271563f3f2a178480183c7b2695a22bac90c9cf96bd313f0"
+    },
+    "skills/antislop-pixel/requirements.txt": {
+      "blob": "160db3bf0348d9771b00b96b9c684e1132b1e3b6",
+      "sha256": "f991c86dc87cd36e5c0621f991b07f5c64ae0c9aa4959f184456919760e94d96"
+    },
+    "skills/antislop-pixel/scripts/capture.py": {
+      "blob": "da4ca2c282a9fb1a6b0c535b3c24953d674aee89",
+      "sha256": "532ede2c95f9055eb6fde386f16b57a905c9c693d6efb2b9cbe68d0c5e828acd"
+    },
+    "skills/antislop-pixel/scripts/diff.py": {
+      "blob": "61e4084d0457133c5a7fb0b1280d62fbe4065441",
+      "sha256": "f025759f1f094e0177dc210aa6710506291a7d3eb8f7d7e78d88783daec3313d"
+    },
+    "skills/antislop-pixel/scripts/doctor.py": {
+      "blob": "f65fba95bbdb01017aea9c8c438b36ac7754d955",
+      "sha256": "b7463ee65a52b69cda00e65695d84769816f084935972a5f2b98a2d2e9518a09"
+    },
+    "skills/antislop-pixel/scripts/freeze.py": {
+      "blob": "5b7941cd51512727f1c4ca4afea2a9b2222e7fc0",
+      "sha256": "9b54565899e4755cfa3075704bfe1211ee562c57c957e2bf91ad9a831cc78d7b"
+    },
+    "skills/antislop-pixel/scripts/gate.py": {
+      "blob": "21986b080303e40c6d384f9177cc19d97315e8da",
+      "sha256": "4a7b97a278d786cff41a05a817dc03df732dc5d7cc8d9ac88d1939a5abb6ac2a"
+    },
+    "skills/antislop-pixel/scripts/measure.py": {
+      "blob": "dba43a914a508edbcbd473fad49e2567c950cca2",
+      "sha256": "6ed4c1851a614e5cb266e6007a5fcff8f2b05e4749d8eac9eca64ef7e9aae5a3"
+    },
+    "skills/antislop-pixel/scripts/record.py": {
+      "blob": "62bc80211ad20c1caab7a4192ba75a4bb9928208",
+      "sha256": "adefc74252c96d175564f5a8ec4f68e80922bd1402b85cb90cd5b984e7345a39"
+    },
+    "skills/antislop-pixel/scripts/render.py": {
+      "blob": "0bf5aa28bd66ad7b00e2e6942d0b2ffa793203d7",
+      "sha256": "26d0610dcec11def94ad3b1ef7647a720b50c98902666455cd4a52fdff3bb041"
+    },
+    "skills/antislop-pixel/scripts/shots.py": {
+      "blob": "42c21f22bf73e283a7430ac4f4627bc66c68356c",
+      "sha256": "f76c5432c2eaebcaafc961ff45ddf48c9c7df9afd8ce5a4d8bd5669c322cde0c"
+    },
+    "skills/antislop-pixel/scripts/spec.py": {
+      "blob": "d033de32c7fcaf7233bbd2495a91325e131d4938",
+      "sha256": "d2dfc51bde53b6723f7899576e40ce4663385f97d857e36b6721600430e349d7"
     },
     "skills/antislop-ui/LICENSE-web-quality-skills": {
       "blob": "90715bb429f374dcc4e05c35535b049d3c077313",
@@ -69,12 +117,12 @@
       "sha256": "f9a4c8d71a6e2ddf5ad0e46a11553eb188617c36f0bfb331e3d3930aecf772a2"
     },
     "skills/antislop/SKILL.md": {
-      "blob": "2b4bddd66553f49e2315d68c6597cd200c566c12",
-      "sha256": "7f6f6396ef7f4d5f6b76d585d143c7da6c3d949247b6f8d1666c4c093cfe5697"
+      "blob": "f7ebb39a9931cea97d0f00f8c0578532679e5f44",
+      "sha256": "2cbdc8c7b5acca92d9edf2406663502eb801f8abe62681f21ec97257e722c44b"
     },
     "skills/antislop/VERSION": {
-      "blob": "6b5085b9c552f6de107370e947403b935a3b808e",
-      "sha256": "ebebdd520c062db8d51e4411f02b45274a44306cbc6acde260ccd452edf97bb8"
+      "blob": "1454f6ed4b751b190ba93ad2c721979cc0977fbc",
+      "sha256": "cd6321af37482f49efc326524a9fcd7fc86902a48da8d4bbd3dc718d290c3fea"
     }
   }
 }

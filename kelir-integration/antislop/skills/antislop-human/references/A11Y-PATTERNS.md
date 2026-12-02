@@ -11,32 +11,14 @@ Practical, copy-paste-ready patterns for common accessibility requirements. Each
 Set once, in the base CSS layer, so no component has to remember it (R-39). A CSS reset such as Tailwind preflight sets `button` to `cursor: default`, so this layer comes after the reset.
 
 ```css
-a[href],
-button,
-summary,
-select,
-label[for],
+a[href], button, summary, select, label[for],
 label:has(> input[type="checkbox"], > input[type="radio"]),
-[role="button"],
-[role="link"],
-[role="tab"],
-[role="menuitem"],
-[role="option"],
-[role="switch"],
-input[type="checkbox"],
-input[type="radio"],
-input[type="file"],
-input[type="submit"],
-input[type="button"],
-input[type="reset"],
-input[type="range"],
-input[type="color"] {
+[role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"],
+input[type="checkbox"], input[type="radio"], input[type="file"],
+input[type="submit"], input[type="button"], input[type="reset"], input[type="range"], input[type="color"] {
   cursor: pointer;
 }
-:disabled,
-[aria-disabled="true"] {
-  cursor: not-allowed;
-}
+:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 ```
 
 Text inputs keep `cursor: text`, and drag handles use `grab` / `grabbing`. An implicit label that wraps a checkbox or radio is included, since clicking it toggles the control.
@@ -48,7 +30,7 @@ Trap keyboard focus inside a modal dialog so Tab/Shift+Tab cycle through its foc
 ```javascript
 function trapFocus(modal, onClose) {
   const focusable = modal.querySelectorAll(
-    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
   );
   if (focusable.length === 0) return () => {};
 
@@ -56,8 +38,8 @@ function trapFocus(modal, onClose) {
   const last = focusable[focusable.length - 1];
 
   function onKeydown(e) {
-    if (e.key === "Escape") return onClose();
-    if (e.key !== "Tab") return;
+    if (e.key === 'Escape') return onClose();
+    if (e.key !== 'Tab') return;
     if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
@@ -67,9 +49,9 @@ function trapFocus(modal, onClose) {
     }
   }
 
-  modal.addEventListener("keydown", onKeydown);
+  modal.addEventListener('keydown', onKeydown);
   first.focus();
-  return () => modal.removeEventListener("keydown", onKeydown);
+  return () => modal.removeEventListener('keydown', onKeydown);
 }
 ```
 
@@ -77,7 +59,7 @@ Call the returned function when the dialog closes, or a second open stacks a sec
 
 ```javascript
 const release = trapFocus(dialog, () => dialog.close());
-dialog.addEventListener("close", release, { once: true });
+dialog.addEventListener('close', release, { once: true });
 ```
 
 The native `<dialog>` element handles focus trapping automatically, prefer it when browser support allows.
@@ -136,15 +118,16 @@ Announce errors to screen readers and focus the first invalid field on submit.
 ```
 
 ```javascript
-const form = document.querySelector("form");
-const summary = document.getElementById("error-summary");
+const form = document.querySelector('form');
+const summary = document.getElementById('error-summary');
 
-form.addEventListener("submit", (e) => {
+form.addEventListener('submit', (e) => {
   const invalid = [...form.querySelectorAll('[aria-invalid="true"]')];
   if (invalid.length === 0) return;
 
   e.preventDefault();
-  summary.textContent = `${invalid.length} errors found. Please fix them and try again.`;
+  summary.textContent =
+    `${invalid.length} errors found. Please fix them and try again.`;
   summary.hidden = false;
   invalid[0].focus();
 });
@@ -254,9 +237,9 @@ Use `aria-live` to announce dynamic content changes to screen readers without mo
 ```
 
 ```javascript
-function showNotification(message, type = "polite") {
+function showNotification(message, type = 'polite') {
   const container = document.getElementById(`${type}-announcer`);
-  container.textContent = "";
+  container.textContent = '';
   requestAnimationFrame(() => {
     container.textContent = message;
   });

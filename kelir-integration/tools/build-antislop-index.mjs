@@ -10,7 +10,8 @@
 //   core (antislop): 40 rules `#### R-NN - Title` under `### Group N: ...`,
 //     principles `### C-N - Title`, Delivery Gate `### Block N: ...`.
 //   sub-skills: `## Section` -> `### Pattern Name` blocks that open with
-//     `- **Tell:**` (or `- **The pattern:**`).
+//     `- **Tell:**` (or `- **The pattern:**`). antislop-pixel is a workflow
+//     skill (modes / outputs) and is catalogued with zero patterns.
 //
 //   node kelir-integration/tools/build-antislop-index.mjs          # write index.json
 //   node kelir-integration/tools/build-antislop-index.mjs --check  # fail if stale
@@ -29,6 +30,7 @@ const SUB_SKILLS = [
   "antislop-human",
   "antislop-layoutmobile",
   "antislop-code",
+  "antislop-pixel",
 ];
 
 // Target surface per skill (the "what does this filter" axis).
@@ -39,6 +41,7 @@ const TARGETS = {
   "antislop-human": "a11y",
   "antislop-layoutmobile": "mobile",
   "antislop-code": "code",
+  "antislop-pixel": "pixel",
 };
 
 // Core rule gates -> (gate slug, severity). Groups come from the `### Group N:`
@@ -280,9 +283,13 @@ function build() {
   }
 
   const skills = SUB_SKILLS.map(parseSubSkill);
+  // antislop-pixel is a workflow skill (modes / outputs), not a pattern catalogue,
+  // so it legitimately yields zero `- **Tell:**` patterns.
+  const NO_PATTERN_SKILLS = new Set(["antislop-pixel"]);
   for (const s of skills) {
     const n = s.sections.reduce((a, x) => a + x.patterns.length, 0);
-    if (n === 0) die(`skill ${s.name} has no pattern in '- **Tell:**' format.`);
+    if (n === 0 && !NO_PATTERN_SKILLS.has(s.name))
+      die(`skill ${s.name} has no pattern in '- **Tell:**' format.`);
   }
 
   return {
