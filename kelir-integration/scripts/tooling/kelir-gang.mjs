@@ -31,11 +31,16 @@
 //   --root      project root (contains src/). Default: nearest ancestor with src/.
 //   --tree      tree file path (default <root>/project-tree.txt).
 //   --skip      substring; skip any directory whose path contains it (repeatable).
+//               Added to the built-in flat-dir skips (kelir-kit, kelir-dev,
+//               kelir-integration/scripts, kelir-design/themes).
 //   --smart     also fix confusing / non-proportional folder names (kebab-case,
 //               <= --max-name chars, not a generic name like "misc"/"utils").
 //   --max-name  max folder-name length before it is "too long" (default 24).
 //
 // The directory that holds this script is always skipped (anti self-regroup).
+// Files are never grouped when they are Next.js special files (layout, page,
+// route, ...), test files (*.test/ *.spec/ *.test-d.), or already live in a
+// folder named after their family (context-menu/ holds the "context" family).
 // Rewrites both "@/..." alias imports and relative imports across the project's
 // src tree. No dependencies. Exits 0 on success (2 on bad usage / IO error).
 import {
@@ -148,6 +153,36 @@ const GENERIC_DIRS = new Set([
 ]);
 // Never renamed: the project root, src, and framework entry folders.
 const PROTECTED_DIRS = new Set(["src", "app", "pages"]);
+// Directories Kelir ships flat on purpose - never regrouped. Override via --skip.
+const DEFAULT_SKIPS = [
+  "kelir-kit",
+  "kelir-dev",
+  "kelir-integration/scripts",
+  "kelir-design/themes",
+];
+// Next.js App Router special files - must stay at their route's root.
+const NEXT_CONVENTION = new Set([
+  "layout",
+  "page",
+  "route",
+  "loading",
+  "error",
+  "global-error",
+  "not-found",
+  "template",
+  "default",
+  "head",
+  "icon",
+  "apple-icon",
+  "opengraph-image",
+  "manifest",
+  "robots",
+  "sitemap",
+  "middleware",
+  "instrumentation",
+]);
+// Test files are conventionally flat / colocated - never grouped.
+const TEST_RE = /(\.|-)(test|spec)(-d)?\./;
 
 // Project root = --root, else nearest ancestor (from cwd) that contains src/.
 function findRoot(start) {
@@ -263,11 +298,20 @@ const familyOf = (file) => {
   return dash === -1 ? base : base.slice(0, dash);
 };
 
-// A directory is skipped when it holds this script, or matches a --skip.
+// A directory is skipped when it holds this script, matches a default flat
+// dir, or matches a --skip substring.
 const skipMatch = (dir) => {
   const p = posix(dir);
   if (p === posix(HERE)) return true;
-  return SKIPS.some((s) => p.includes(s));
+  return [...DEFAULT_SKIPS, ...SKIPS].some((s) => p.includes(s));
+};
+
+// First token of a folder name ("context-menu" -> "context"): a folder whose
+// first token equals a family is already that family's folder.
+const familyOfDir = (dir) => {
+  const base = basename(dir);
+  const dash = base.indexOf("-");
+  return dash === -1 ? base : base.slice(0, dash);
 };
 
 // --- Smart foldering: normalize confusing / non-proportional names -------
@@ -342,14 +386,19 @@ const isUnderRename = (dir) => {
   return false;
 };
 
-// Detect candidate families project-wide (direct code files only).
+// Detect candidate families project-wide (direct code files only). A file is
+// left alone when it is a Next convention file, a test file, or its family
+// already names the folder (the directory is that family's folder).
 const plan = [];
 for (const [dir, files] of dirs) {
-  if (skipMatch(dir) || isUnderRename(dir) || files.length < MIN) continue;
+  if (skipMatch(dir) || isUnderRename(dir)) continue;
+  const dirFam = familyOfDir(dir);
   const groups = new Map();
   for (const file of files) {
+    const base = basename(file, extname(file));
+    if (NEXT_CONVENTION.has(base) || TEST_RE.test(base)) continue;
     const fam = familyOf(file);
-    if (!fam) continue;
+    if (!fam || fam === dirFam) continue;
     if (!groups.has(fam)) groups.set(fam, []);
     groups.get(fam).push(file);
   }
