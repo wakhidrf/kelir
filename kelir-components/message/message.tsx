@@ -1,6 +1,6 @@
 import MuiBox from "@mui/material/Box";
-import { css } from "../kelir-kit/kit-create-css";
-import type { MessageProps } from "../kelir-kit/kit-data-display-text";
+import { css } from "../../kelir-kit/kit-create-css";
+import type { MessageProps } from "../../kelir-kit/kit-data-display-text";
 
 export function Message({
   avatar,

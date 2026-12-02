@@ -3,9 +3,9 @@ import MuiDialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import { css } from "../kelir-kit/kit-create-css";
-import type { AlertDialogProps } from "../kelir-kit/kit-feedback";
-import { Button } from "./button/button";
+import { css } from "../../kelir-kit/kit-create-css";
+import type { AlertDialogProps } from "../../kelir-kit/kit-feedback";
+import { Button } from "../button/button";
 
 const convexShadow = css.shadows.convex;
 const neumorphicBg = css.colors.surface;

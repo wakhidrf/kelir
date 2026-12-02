@@ -467,14 +467,17 @@ function resolveSpec(fromFile, spec) {
   return null;
 }
 
-// Rewrite every import/export specifier under src that points at a moved file.
+// Rewrite import/export specifiers across the project (src + tests + ...). Two
+// cases are handled:
+//   - a file that stays put: only specifiers pointing at a moved file change;
+//   - a file that moves: EVERY relative specifier is rebased onto the new
+//     location (its own depth changed), and moved targets are followed.
 function rewriteImports() {
-  if (!existsSync(SRC)) return 0;
+  if (!existsSync(ROOT)) return 0;
   let touched = 0;
   const walk = (d) => {
     for (const name of readdirSync(d)) {
-      if (name === "node_modules" || name === ".next" || name === ".git")
-        continue;
+      if (EXCLUDE_DIRS.has(name)) continue;
       const full = join(d, name);
       if (statSync(full).isDirectory()) walk(full);
       else if (EXTS.includes(extname(name))) rewriteFile(full);
@@ -483,22 +486,27 @@ function rewriteImports() {
   const specRe = /(\bfrom\s*["']|\bimport\s*\(?\s*["'])([^"']+)(["'])/g;
   function rewriteFile(file) {
     const src = readFileSync(file, "utf8");
+    const movedTo = movedMap.get(file); // undefined when this file stays put
+    const baseDir = movedTo ? dirname(movedTo) : dirname(file);
     let changed = false;
     const out = src.replace(specRe, (m, pre, spec, post) => {
       const abs = resolveSpec(file, spec);
-      if (!abs || !movedMap.has(abs)) return m;
-      const newAbs = movedMap.get(abs);
-      const newNoExt = EXTS.reduce(
+      if (!abs) return m;
+      const targetMoved = movedMap.has(abs);
+      if (!movedTo && !targetMoved) return m; // nothing changes for this file
+      const target = targetMoved ? movedMap.get(abs) : abs;
+      const targetNoExt = EXTS.reduce(
         (p, e) => (p.endsWith(e) ? p.slice(0, -e.length) : p),
-        newAbs,
+        target,
       );
-      const importerDir = dirname(file); // file itself does not move here
       let next;
-      if (spec.startsWith("@/")) next = `@/${posix(relative(SRC, newNoExt))}`;
-      else {
-        const r = posix(relative(importerDir, newNoExt));
+      if (spec.startsWith("@/")) {
+        next = `@/${posix(relative(SRC, targetNoExt))}`;
+      } else {
+        const r = posix(relative(baseDir, targetNoExt));
         next = r.startsWith(".") ? r : `./${r}`;
       }
+      if (next === spec) return m;
       changed = true;
       return pre + next + post;
     });
@@ -507,7 +515,7 @@ function rewriteImports() {
       touched++;
     }
   }
-  walk(SRC);
+  walk(ROOT);
   return touched;
 }
 
