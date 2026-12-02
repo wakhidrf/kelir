@@ -6,7 +6,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import MuiBox from "@mui/material/Box";
 import { createPortal } from "react-dom";
 import { css } from "../../kelir-kit/kit-create-css";
-import { IconButton } from "../icon/icon-button";
+import { IconButton } from "../icon-button/icon-button";
 
 const SIDEBAR_WIDTH = "var(--sidebar-width, 260px)";
 const OVERLAY_WIDTH = `min(${SIDEBAR_WIDTH}, 75vw)`;

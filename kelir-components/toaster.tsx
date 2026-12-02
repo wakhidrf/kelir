@@ -5,7 +5,7 @@ import Portal from "@mui/material/Portal";
 import * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
 import type { ToastApi, ToasterProps } from "../kelir-kit/kit-feedback";
-import { Toast, ToastStackContext } from "./toast";
+import { Toast, ToastStackContext } from "./toast/toast";
 import {
   close,
   dismiss,
@@ -13,9 +13,9 @@ import {
   getSnapshot,
   notify,
   subscribe,
-} from "./toast-store";
+} from "./toast/toast-store";
 
-export { TOAST_QUEUE_LIMIT } from "./toast-store";
+export { TOAST_QUEUE_LIMIT } from "./toast/toast-store";
 
 const TOAST_AUTO_HIDE_DURATION = 6000;
 

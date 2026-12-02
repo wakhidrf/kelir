@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import type { SelectProps } from "../../kelir-kit/kit-forms-select";
 
 import { getControlSurfaceStyle } from "../input/input-styles";
-import { Stack } from "../stack";
+import { Stack } from "../stack/stack";
 import { Typography } from "../typography/typography";
 import { KelirSelectInput } from "./select-input";
 import {
