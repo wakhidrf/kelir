@@ -1,8 +1,16 @@
-// kelir-gang.mjs - file-grouping codemod (issue #110).
+// kelir-gang.mjs - project-wide file-grouping codemod (issue #110).
 //
-// Groups flat files in a directory into per-family subfolders and rewrites the
-// imports that point at them, so a project can tidy a mega-directory the same
-// way Kelir does (markdown-*, app-*, home-* -> <family>/<family>-*).
+// Two phases run in one command:
+//   A. Regenerate <root>/project-tree.txt - an indented tree of the project
+//      with heavy dirs (node_modules, .next, ...) excluded.
+//   B. Parse that tree, detect directories whose DIRECT code files cluster into
+//      families (the token before the first "-"), then PLAN or APPLY moves into
+//      <dir>/<family>/<file>, rewriting "@/..." and relative imports.
+//
+// With --smart it also fixes confusing / non-proportional folder names (not
+// kebab-case, too long, or a generic name like "misc"/"utils") by renaming the
+// folder to a normalized kebab-case name, moving every file under it and
+// rewriting the imports that cross the old path.
 //
 // A "family" is the token before the first "-": markdown-blocks.tsx -> markdown.
 // Files without a "-" form a one-file family and are skipped unless --min=1.
@@ -11,16 +19,23 @@
 // file, now one level deeper.
 //
 // Usage:
-//   node kelir-gang.mjs --dir=src/controllers [--apply] [--min=2]
-//                        [--by=prefix] [--config=file.json] [--root=<project>]
+//   node kelir-gang.mjs [--apply] [--min=2] [--by=prefix|config]
+//                       [--config=file.json] [--root=<project>]
+//                       [--tree=<path>] [--skip=<substr>]...
+//                       [--smart] [--max-name=24]
 //
-//   --dir     directory to group (scanned top-level only). Required.
-//   --apply   perform the moves + import rewrites. Without it: dry-run plan.
-//   --min     minimum files in a family to group it (default 2).
-//   --by      grouping rule: prefix (default) | config.
-//   --config  JSON { "<fileBase>": "<family>" } used with --by=config.
-//   --root    project root (contains src/). Default: walk up from --dir.
+//   --apply     perform the moves + import rewrites. Without it: dry-run plan.
+//   --min       minimum files in a family to group it (default 2).
+//   --by        grouping rule: prefix (default) | config.
+//   --config    JSON { "<fileBase>": "<family>" } used with --by=config.
+//   --root      project root (contains src/). Default: nearest ancestor with src/.
+//   --tree      tree file path (default <root>/project-tree.txt).
+//   --skip      substring; skip any directory whose path contains it (repeatable).
+//   --smart     also fix confusing / non-proportional folder names (kebab-case,
+//               <= --max-name chars, not a generic name like "misc"/"utils").
+//   --max-name  max folder-name length before it is "too long" (default 24).
 //
+// The directory that holds this script is always skipped (anti self-regroup).
 // Rewrites both "@/..." alias imports and relative imports across the project's
 // src tree. No dependencies. Exits 0 on success (2 on bad usage / IO error).
 import {
@@ -41,23 +56,42 @@ import {
   resolve,
   sep,
 } from "node:path";
+import { fileURLToPath } from "node:url";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 
 const EXTS = [".ts", ".tsx", ".mts", ".cts"];
-const SKIP = new Set(["index.ts", "index.tsx", "index.mts", "index.cts"]);
+const SKIP_FILES = new Set(["index.ts", "index.tsx", "index.mts", "index.cts"]);
+const EXCLUDE_DIRS = new Set([
+  "node_modules",
+  ".next",
+  ".git",
+  "dist",
+  "build",
+  "out",
+  "coverage",
+  ".vitest",
+  "strix_runs",
+  ".shots",
+  ".vercel",
+  ".pnp",
+  ".yarn",
+]);
+const EXCLUDE_FILE_RE = /\.tsbuildinfo$|^next-env\.d\.ts$|^\.env/;
+const TREE_HEADER = "# kelir-gang tree v1";
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 function arg(name) {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
   return hit ? hit.slice(name.length + 3) : undefined;
 }
+function allArgs(name) {
+  return process.argv
+    .filter((a) => a.startsWith(`--${name}=`))
+    .map((a) => a.slice(name.length + 3));
+}
 const hasFlag = (name) => process.argv.includes(`--${name}`);
 
-const dirArg = arg("dir");
-if (!dirArg) {
-  console.error("kelir-gang: --dir=<path> is required.");
-  process.exit(2);
-}
 const MIN = Number(arg("min") ?? "2");
 if (!Number.isInteger(MIN) || MIN < 1) {
   console.error(
@@ -70,14 +104,52 @@ if (BY !== "prefix" && BY !== "config") {
   console.error(`kelir-gang: --by must be 'prefix' or 'config' (got '${BY}').`);
   process.exit(2);
 }
-
-const DIR = resolve(process.cwd(), dirArg);
-if (!existsSync(DIR) || !statSync(DIR).isDirectory()) {
-  console.error(`kelir-gang: --dir not found or not a directory: ${DIR}`);
+const SKIPS = allArgs("skip");
+const SMART = hasFlag("smart");
+const MAX_NAME = Number(arg("max-name") ?? "24");
+if (!Number.isInteger(MAX_NAME) || MAX_NAME < 4) {
+  console.error(
+    `kelir-gang: --max-name must be an integer >= 4 (got '${arg("max-name")}').`,
+  );
   process.exit(2);
 }
 
-// Project root = nearest ancestor that contains src/; srcRoot = <root>/src.
+// Folder names a senior dev would call ambiguous / non-descriptive.
+const GENERIC_DIRS = new Set([
+  "misc",
+  "stuff",
+  "things",
+  "temp",
+  "tmp",
+  "data",
+  "common",
+  "shared",
+  "util",
+  "utils",
+  "helper",
+  "helpers",
+  "file",
+  "files",
+  "new",
+  "old",
+  "copy",
+  "final",
+  "v1",
+  "v2",
+  "other",
+  "others",
+  "random",
+  "foo",
+  "bar",
+  "baz",
+  "extra",
+  "extras",
+  "archive",
+]);
+// Never renamed: the project root, src, and framework entry folders.
+const PROTECTED_DIRS = new Set(["src", "app", "pages"]);
+
+// Project root = --root, else nearest ancestor (from cwd) that contains src/.
 function findRoot(start) {
   let cur = start;
   for (;;) {
@@ -87,8 +159,19 @@ function findRoot(start) {
     cur = up;
   }
 }
-const ROOT = arg("root") ? resolve(process.cwd(), arg("root")) : findRoot(DIR);
-const SRC = ROOT ? join(ROOT, "src") : null;
+const ROOT = arg("root")
+  ? resolve(process.cwd(), arg("root"))
+  : findRoot(process.cwd());
+if (!ROOT) {
+  console.error(
+    "kelir-gang: no project root found (no ancestor with src/). Use --root=<project>.",
+  );
+  process.exit(2);
+}
+const SRC = join(ROOT, "src");
+const TREE = arg("tree")
+  ? resolve(process.cwd(), arg("tree"))
+  : join(ROOT, "project-tree.txt");
 
 const rel = (p) => relative(process.cwd(), p).split(sep).join("/");
 const posix = (p) => p.split(sep).join("/");
@@ -106,10 +189,72 @@ if (BY === "config") {
   config = JSON.parse(readFileSync(resolve(process.cwd(), cfgPath), "utf8"));
 }
 
-// Scan top-level files only (a subfolder is already grouped).
-const files = readdirSync(DIR)
-  .filter((n) => EXTS.includes(extname(n)) && !SKIP.has(n))
-  .map((n) => join(DIR, n));
+// --- Phase A: regenerate the project tree -------------------------------
+function generateTree(root, outPath) {
+  const outName = basename(outPath);
+  const walk = (dir, indent) => {
+    const entries = readdirSync(dir, { withFileTypes: true });
+    const dirs = [];
+    const codeFiles = [];
+    let other = 0;
+    for (const e of entries) {
+      if (e.isDirectory()) {
+        if (!EXCLUDE_DIRS.has(e.name)) dirs.push(e.name);
+      } else if (e.isFile()) {
+        if (EXCLUDE_FILE_RE.test(e.name) || e.name === outName) continue;
+        if (EXTS.includes(extname(e.name)) && !SKIP_FILES.has(e.name))
+          codeFiles.push(e.name);
+        else other++;
+      }
+    }
+    dirs.sort((a, b) => a.localeCompare(b));
+    codeFiles.sort((a, b) => a.localeCompare(b));
+    const lines = [];
+    for (const f of codeFiles) lines.push(`${" ".repeat(indent)}${f}`);
+    let code = codeFiles.length;
+    let oth = other;
+    for (const d of dirs) {
+      const sub = walk(join(dir, d), indent + 2);
+      lines.push(
+        `${" ".repeat(indent)}${d}/ [${sub.code} code, ${sub.other} other]`,
+      );
+      lines.push(...sub.lines);
+      code += sub.code;
+      oth += sub.other;
+    }
+    return { lines, code, other: oth };
+  };
+  const info = walk(root, 2);
+  writeFileSync(outPath, `${TREE_HEADER} ${root}\n${info.lines.join("\n")}\n`);
+}
+
+// --- Phase B: parse the tree back into absolute code-file lists ---------
+function parseTree(treePath) {
+  const raw = readFileSync(treePath, "utf8").split(/\r?\n/);
+  const dirs = new Map(); // absolute dir -> absolute code file paths
+  const stack = []; // { indent, path }
+  for (const line of raw) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const indent = line.length - line.trimStart().length;
+    const body = line.trim();
+    while (stack.length && stack[stack.length - 1].indent >= indent)
+      stack.pop();
+    if (body.endsWith("/") || body.includes(" [")) {
+      const dirName = body.split(" [")[0].replace(/\/$/, "");
+      const parent = stack.length ? stack[stack.length - 1].path : ROOT;
+      const full = join(parent, dirName);
+      if (!dirs.has(full)) dirs.set(full, []);
+      stack.push({ indent, path: full });
+    } else if (stack.length) {
+      const parent = stack[stack.length - 1].path;
+      dirs.get(parent).push(join(parent, body));
+    }
+  }
+  return dirs;
+}
+
+generateTree(ROOT, TREE);
+const dirs = parseTree(TREE);
 
 const familyOf = (file) => {
   const base = basename(file, extname(file));
@@ -118,25 +263,126 @@ const familyOf = (file) => {
   return dash === -1 ? base : base.slice(0, dash);
 };
 
-// Bucket by family, keep only families with >= MIN files.
-const groups = new Map();
-for (const file of files) {
-  const fam = familyOf(file);
-  if (!fam) continue;
-  if (!groups.has(fam)) groups.set(fam, []);
-  groups.get(fam).push(file);
+// A directory is skipped when it holds this script, or matches a --skip.
+const skipMatch = (dir) => {
+  const p = posix(dir);
+  if (p === posix(HERE)) return true;
+  return SKIPS.some((s) => p.includes(s));
+};
+
+// --- Smart foldering: normalize confusing / non-proportional names -------
+function normalizeName(name) {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/[_\s]+/g, "-")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
-const plan = [...groups.entries()]
-  .filter(([, fs]) => fs.length >= MIN)
-  .sort((a, b) => a[0].localeCompare(b[0]));
+
+// Reason the folder name is confusing, or null when it is fine.
+function badNameReason(name) {
+  if (name !== normalizeName(name)) return "not kebab-case";
+  if (name.length > MAX_NAME) return `too long (> ${MAX_NAME})`;
+  if (name.length <= 1) return "too short";
+  if (GENERIC_DIRS.has(name)) return "generic/ambiguous";
+  return null;
+}
+
+const dirRenames = new Map(); // absolute old dir -> absolute new dir
+const rows = [];
+if (SMART) {
+  for (const dir of dirs.keys()) {
+    if (dir === ROOT || dir === SRC) continue;
+    const name = basename(dir);
+    // Skip dot dirs and anything under them (.github, .kilo, .vscode, ...).
+    if (
+      posix(relative(ROOT, dir))
+        .split("/")
+        .some((s) => s.startsWith("."))
+    )
+      continue;
+    if (PROTECTED_DIRS.has(name) || skipMatch(dir)) continue;
+    const reason = badNameReason(name);
+    if (!reason) continue;
+    const good = normalizeName(name);
+    if (good && good !== name && !GENERIC_DIRS.has(good)) {
+      const target = join(dirname(dir), good);
+      if (existsSync(target)) {
+        rows.push({
+          level: "ERROR",
+          location: rel(dir),
+          rule: "folder-collision",
+          message: `cannot rename to '${good}': target exists`,
+          suggestion: "rename or remove the existing folder",
+        });
+      } else {
+        dirRenames.set(dir, target);
+      }
+    } else {
+      rows.push({
+        level: "WARN",
+        location: rel(dir),
+        rule: "folder-name",
+        message: `${reason}: '${name}'`,
+        suggestion: "rename manually (no safe automatic name)",
+      });
+    }
+  }
+}
+
+// A directory is affected when it is renamed, or lives under a renamed one.
+const isUnderRename = (dir) => {
+  const p = posix(dir);
+  for (const old of dirRenames.keys()) {
+    const o = posix(old);
+    if (p === o || p.startsWith(`${o}/`)) return true;
+  }
+  return false;
+};
+
+// Detect candidate families project-wide (direct code files only).
+const plan = [];
+for (const [dir, files] of dirs) {
+  if (skipMatch(dir) || isUnderRename(dir) || files.length < MIN) continue;
+  const groups = new Map();
+  for (const file of files) {
+    const fam = familyOf(file);
+    if (!fam) continue;
+    if (!groups.has(fam)) groups.set(fam, []);
+    groups.get(fam).push(file);
+  }
+  for (const [fam, fs] of groups) {
+    if (fs.length >= MIN) plan.push({ dir, fam, files: fs });
+  }
+}
+plan.sort((a, b) => a.dir.localeCompare(b.dir) || a.fam.localeCompare(b.fam));
 
 // movedMap: absolute old path -> absolute new path (for the import rewrite).
+// Folder renames contribute every code file beneath the renamed directory.
 const movedMap = new Map();
-const rows = [];
-for (const [fam, fs] of plan) {
-  const sub = join(DIR, fam);
-  for (const file of fs) {
-    const target = join(sub, file.slice(DIR.length + 1));
+for (const [oldDir, newDir] of dirRenames) {
+  const oldP = posix(oldDir);
+  for (const [d, fs] of dirs) {
+    const dp = posix(d);
+    if (dp !== oldP && !dp.startsWith(`${oldP}/`)) continue;
+    for (const file of fs) {
+      movedMap.set(file, join(newDir, relative(oldDir, file)));
+    }
+  }
+  rows.push({
+    level: hasFlag("apply") ? "MOVED" : "PLAN",
+    location: rel(oldDir),
+    rule: "folder",
+    message: `-> ${rel(newDir)}`,
+    suggestion: `rename folder (${badNameReason(basename(oldDir))})`,
+  });
+}
+for (const { dir, fam, files } of plan) {
+  const sub = join(dir, fam);
+  for (const file of files) {
+    const target = join(sub, basename(file));
     if (existsSync(target)) {
       rows.push({
         level: "ERROR",
@@ -153,7 +399,7 @@ for (const [fam, fs] of plan) {
       location: rel(file),
       rule: "group",
       message: `-> ${rel(target)}`,
-      suggestion: `family '${fam}' (${fs.length} files)`,
+      suggestion: `family '${fam}' (${files.length} files)`,
     });
   }
 }
@@ -162,7 +408,6 @@ for (const [fam, fs] of plan) {
 function resolveSpec(fromFile, spec) {
   let abs;
   if (spec.startsWith("@/")) {
-    if (!SRC) return null;
     abs = join(SRC, spec.slice(2));
   } else if (spec.startsWith("./") || spec.startsWith("../")) {
     abs = resolve(dirname(fromFile), spec);
@@ -175,7 +420,7 @@ function resolveSpec(fromFile, spec) {
 
 // Rewrite every import/export specifier under src that points at a moved file.
 function rewriteImports() {
-  if (!SRC || !existsSync(SRC)) return 0;
+  if (!existsSync(SRC)) return 0;
   let touched = 0;
   const walk = (d) => {
     for (const name of readdirSync(d)) {
@@ -218,15 +463,22 @@ function rewriteImports() {
 }
 
 const collisions = rows.filter((r) => r.level === "ERROR").length;
+const warns = rows.filter((r) => r.level === "WARN").length;
 let touched = 0;
 if (hasFlag("apply") && collisions === 0 && movedMap.size > 0) {
   touched = rewriteImports();
-  for (const [fam] of plan) {
-    const sub = join(DIR, fam);
-    if (!existsSync(sub)) mkdirSync(sub);
+  // Rename whole folders first so their files land at the new paths.
+  for (const [oldDir, newDir] of dirRenames) {
+    if (!existsSync(dirname(newDir)))
+      mkdirSync(dirname(newDir), { recursive: true });
+    renameSync(oldDir, newDir);
   }
+  // Then move individual files into their family subfolders.
+  const subs = new Set([...movedMap.values()].map((t) => dirname(t)));
+  for (const sub of subs)
+    if (!existsSync(sub)) mkdirSync(sub, { recursive: true });
   for (const [from, to] of movedMap) {
-    renameSync(from, to);
+    if (existsSync(from)) renameSync(from, to);
   }
 }
 
@@ -236,15 +488,17 @@ printReport({
   status: collisions > 0 ? "FAIL" : "OK",
   counts: {
     error: collisions,
-    warn: 0,
+    warn: warns,
     allow: 0,
     ...(hasFlag("apply") ? { fixed: movedMap.size } : {}),
   },
   rows,
   scope: {
-    dir: rel(DIR),
+    tree: rel(TREE),
+    "candidate dirs": new Set(plan.map((p) => p.dir)).size,
     families: plan.length,
     files: movedMap.size,
+    "folders renamed": dirRenames.size,
     mode: hasFlag("apply") ? "apply" : "dry-run",
     "imports rewritten": touched,
   },
