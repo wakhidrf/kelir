@@ -36,13 +36,7 @@
 // own style (suppressed findings are reported as ALLOW, never silent).
 // Version: see kelir-version.mjs (bump the minor on rule changes that add
 // errors, so consumers can pin a known-good kit tag).
-import {
-  existsSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
@@ -54,6 +48,7 @@ import {
   RESET,
 } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import { walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -573,16 +568,6 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-function walk(dir, out = []) {
-  for (const e of readdirSync(dir)) {
-    const p = join(dir, e);
-    const s = statSync(p);
-    if (s.isDirectory()) {
-      if (e !== "node_modules") walk(p, out);
-    } else if (/\.(tsx?|jsx?|css|mdx?)$/.test(e)) out.push(p);
-  }
-  return out;
-}
 const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
 const inKelir = (p) => p.startsWith(KELIR);
 const warn = [];
@@ -951,7 +936,7 @@ function applyFixes(src, blank, tags) {
   return { applied, skipped, next };
 }
 
-for (const f of walk(SRC)) {
+for (const f of walkSync(SRC, { ext: /\.(?:tsx?|jsx?|css|mdx?)$/ })) {
   if (inKelir(f)) {
     if (/\.(tsx|jsx)$/.test(f)) scope.kitInternal++;
     continue;
@@ -1109,7 +1094,7 @@ for (const f of walk(SRC)) {
 }
 
 // 3. Global .Mui* / .kelir-* override outside kelir
-for (const f of walk(SRC)) {
+for (const f of walkSync(SRC, { ext: /\.(?:tsx?|jsx?|css|mdx?)$/ })) {
   if (inKelir(f)) continue;
   if (!/\.(css|tsx|jsx)$/.test(f)) continue;
   const src = readFileSync(f, "utf8");
@@ -1137,7 +1122,9 @@ for (const f of walk(SRC)) {
 }
 
 // 4. Hardcode in kelir-components (file allowlist + kelir-allow lines)
-for (const f of walk(KELIR_COMP)) {
+for (const f of walkSync(KELIR_COMP, {
+  ext: /\.(?:tsx?|jsx?|css|mdx?)$/,
+})) {
   const src = readFileSync(f, "utf8");
   const lines = src.split("\n");
   lines.forEach((ln, i) => {
@@ -1183,7 +1170,7 @@ for (const f of walk(KELIR_COMP)) {
 // 5. Interim wrapper: Stack/Grid/Spacer/Container/FlexItem/Shell already
 // exist → layout-token wrappers must migrate (warn→error per §8-P1b,
 // deadline 2026-11-10).
-for (const f of walk(SRC)) {
+for (const f of walkSync(SRC, { ext: /\.(?:tsx?|jsx?|css|mdx?)$/ })) {
   if (inKelir(f) || !/\.(tsx|jsx)$/.test(f)) continue;
   const src = readFileSync(f, "utf8");
   if (/css\.layout|var\(--space-|var\(--layout-/.test(src))
@@ -1291,4 +1278,4 @@ if (skips.length > 0) {
   );
 }
 
-if (STRICT && err.length > 0) process.exit(1);
+if (err.length > 0 || (STRICT && warn.length > 0)) process.exit(1);

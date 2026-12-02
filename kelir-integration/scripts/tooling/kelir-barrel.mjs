@@ -1,6 +1,6 @@
 // kelir-barrel.mjs - barrel-file gate (barrel elimination).
 //
-//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs [--strict]
+//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs [--ignore=<s>]...
 //
 // A barrel is a file whose only job is to re-export from other modules:
 //   - index.ts / index.tsx / index.mts / index.cts  (barrel by name), or
@@ -19,19 +19,22 @@
 // Escape hatch: `kelir-allow: <reason>` in the first 3 lines exempts a file
 // (reported as ALLOW, never silent). A reason is required.
 //
-// No dependencies. Exits 1 when a barrel is found (with --strict).
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+// No dependencies. Exits 1 when a barrel is found.
+import { existsSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  blankComments,
+  findProjectRoot,
+  listValue,
+  rel,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-// tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const ROOT = findProjectRoot();
 const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
-const STRICT = process.argv.includes("--strict");
 
 const EXT_RE = /\.(?:ts|tsx|mts|cts)$/;
 const DECLARATION_RE = /\.d\.(?:ts|mts|cts)$/;
@@ -42,6 +45,8 @@ const GENERATED = [
   join(KELIR, "kelir-integration", "antislop"), // upstream mirror (do not touch)
   join(SRC, "views", "kelir-docs.ts"), // generated from README/CHANGELOG
 ];
+// --ignore <s> (repeatable): skip files/dirs whose path contains s.
+const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
 if (!existsSync(SRC)) {
   console.error(
@@ -50,67 +55,6 @@ if (!existsSync(SRC)) {
       "  Run this from the project root (or a consumer that places the kit at src/views/kelir).",
   );
   process.exit(2);
-}
-
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-
-// Blank comments so commented-out exports are ignored; strings are preserved
-// because the import specifier lives inside a string.
-function blankComments(src) {
-  const out = src.split("");
-  let i = 0;
-  let state = "code";
-  while (i < src.length) {
-    const c = src[i];
-    const two = src.slice(i, i + 2);
-    if (state === "code") {
-      if (two === "//") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "line";
-        i += 2;
-        continue;
-      }
-      if (two === "/*") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "block";
-        i += 2;
-        continue;
-      }
-      if (c === "'") state = "sq";
-      else if (c === '"') state = "dq";
-      else if (c === "`") state = "tpl";
-      i++;
-      continue;
-    }
-    if (state === "line") {
-      if (c === "\n") state = "code";
-      else out[i] = " ";
-      i++;
-      continue;
-    }
-    if (state === "block") {
-      if (two === "*/") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "code";
-        i += 2;
-      } else {
-        if (c !== "\n") out[i] = " ";
-        i++;
-      }
-      continue;
-    }
-    if (c === "\\") {
-      i += 2;
-      continue;
-    }
-    const quote = state === "sq" ? "'" : state === "dq" ? '"' : "`";
-    if (c === quote) state = "code";
-    i++;
-  }
-  return out.join("");
 }
 
 // export ... from "..." (export * / export * as ns / export { ... } / export type { ... })
@@ -142,18 +86,6 @@ function isPureReExport(src) {
   return s.replace(/;/g, "").trim() === "";
 }
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (EXT_RE.test(name) && !DECLARATION_RE.test(name)) out.push(full);
-  }
-  return out;
-}
-
 // kelir-allow: <reason> in the first 3 lines exempts a file (reported as ALLOW).
 function allowReason(file) {
   const head = readFileSync(file, "utf8").split(/\r?\n/).slice(0, 3);
@@ -164,13 +96,17 @@ function allowReason(file) {
   return null;
 }
 
-const files = walk(SRC).filter(
-  (f) => !TEST_RE.test(f) && !GENERATED.some((g) => f.startsWith(g)),
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
+const files = walkSync(SRC, { ext: EXT_RE, skipDir }).filter(
+  (f) =>
+    !DECLARATION_RE.test(f) &&
+    !TEST_RE.test(f) &&
+    !GENERATED.some((g) => f.startsWith(g)),
 );
 
 const findings = [];
 for (const file of files) {
-  const base = file.slice(file.lastIndexOf(sep) + 1);
+  const base = basename(file);
   let rule = null;
   if (INDEX_RE.test(base)) {
     rule = "barrel-file"; // index.* by name (banned outright)
@@ -191,7 +127,7 @@ printReport({
   rows: [
     ...allowed.map((f) => ({
       level: "ALLOW",
-      location: rel(f.file),
+      location: rel(ROOT, f.file),
       rule: f.rule,
       message:
         f.rule === "barrel-file"
@@ -201,7 +137,7 @@ printReport({
     })),
     ...errors.map((f) => ({
       level: "ERROR",
-      location: rel(f.file),
+      location: rel(ROOT, f.file),
       rule: f.rule,
       message:
         f.rule === "barrel-file"
@@ -214,4 +150,4 @@ printReport({
   emptyText: "(no barrel files)",
   scope: { "files scanned": files.length, "barrels found": findings.length },
 });
-if (STRICT && errors.length > 0) process.exit(1);
+if (errors.length > 0) process.exit(1);

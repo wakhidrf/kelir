@@ -21,12 +21,13 @@
 // (suppressed findings are reported as ALLOW, never silent).
 //
 // Mode: --strict -> exit 1 when any ERROR. Default is report-only.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import { walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -206,17 +207,6 @@ const lineAt = (src, idx) =>
 // `kelir-docs.ts` must not be treated as kit-internal just because of its name prefix.
 const inKit = (p) => p.startsWith(KELIR + sep);
 
-function walk(dir, out = []) {
-  for (const e of readdirSync(dir)) {
-    if (e === "node_modules" || e === ".next" || e === ".git") continue;
-    const p = join(dir, e);
-    const s = statSync(p);
-    if (s.isDirectory()) walk(p, out);
-    else if (CODE_RE.test(e) || CSS_RE.test(e)) out.push(p);
-  }
-  return out;
-}
-
 // Blank comments + string/regex contents so signals come only from code.
 function blankNonCode(src) {
   return src
@@ -306,7 +296,9 @@ function commit(f, src, findings) {
   }
 }
 
-for (const f of walk(SRC)) {
+for (const f of walkSync(SRC).filter(
+  (p) => CODE_RE.test(p) || CSS_RE.test(p),
+)) {
   if (inKit(f)) {
     if (CODE_RE.test(f)) scope.kit++;
     continue;
@@ -550,4 +542,4 @@ printReport({
     "warn suppressed (.kelirrc)": suppressed.length,
   },
 });
-if (STRICT && err.length > 0) process.exit(1);
+if (err.length > 0 || (STRICT && warn.length > 0)) process.exit(1);

@@ -13,20 +13,23 @@
 //   - Lines marked 'kelir-allow: <reason>' = explicit per-line exception (a
 //     reason must be written in the comment), reported as ALLOW (not silent).
 //
-// Mode: --strict -> exit 1 when any ERROR. Scope is always printed.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+// Mode: exits 1 when any ERROR. Scope is always printed.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { allowReasonNear, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  lineAt,
+  rel,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-// ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const ROOT = findProjectRoot();
 const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
 const INTEGRATION = join(KELIR, "kelir-integration");
-const STRICT = process.argv.includes("--strict");
 
 // Gate matcher table. Each id MUST exist in index.json (fail-closed), so an
 // upstream rule rename is caught instead of silently weakening the filter.
@@ -224,20 +227,6 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
-const lineAt = (src, idx) => src.slice(0, idx).split("\n").length;
-
-function walk(dir, out = []) {
-  for (const e of readdirSync(dir)) {
-    if (e === "node_modules" || e === ".next") continue;
-    const p = join(dir, e);
-    const s = statSync(p);
-    if (s.isDirectory()) walk(p, out);
-    else if (CODE_EXT.test(e)) out.push(p);
-  }
-  return out;
-}
-
 // User-facing text: literal contents '...' "..." `...` (literal template
 // parts only) + JSX text nodes (outside {expression}).
 function copySpans(src) {
@@ -383,7 +372,7 @@ function looksLikeCode(text) {
 }
 
 const RULES = loadRuleMap(join(INTEGRATION, "antislop"));
-const files = walk(SRC).filter(
+const files = walkSync(SRC, { ext: CODE_EXT }).filter(
   (f) => !GENERATED.some((g) => f.startsWith(g)) && !SPEC.includes(f),
 );
 const coverage = { consumer: 0, kit: 0, tests: 0, noImport: 0 };
@@ -488,14 +477,14 @@ printReport({
   rows: [
     ...allowed.map((a) => ({
       level: "ALLOW",
-      location: `${rel(a.f)}:${a.line}`,
+      location: `${rel(ROOT, a.f)}:${a.line}`,
       rule: a.rule,
       message: `${a.target || "core"} - ${a.excerpt}`,
       suggestion: "allowed by kelir-allow",
     })),
     ...err.map((e) => ({
       level: "ERROR",
-      location: `${rel(e.f)}:${e.line}`,
+      location: `${rel(ROOT, e.f)}:${e.line}`,
       rule: e.rule,
       message: `${e.target || "core"} - ${e.excerpt}`,
       suggestion: "rewrite with the Kelir meaning",
@@ -511,4 +500,4 @@ printReport({
     "spec/corpus": SPEC.length,
   },
 });
-if (STRICT && err.length > 0) process.exit(1);
+if (err.length > 0) process.exit(1);

@@ -1,8 +1,9 @@
 // kelir-report.mjs - shared console table reporter for the Kelir gates.
 //
-// Uniform output across the six gates (kelir-alias, kelir-bury, kelir-split,
-// kelir-guard, kelir-hunt, kelir-slop) so every run reads the same way
-// (issue #114). Each gate builds normalized rows:
+// Uniform output across every gate (kelir-plant, kelir-guard, kelir-hunt,
+// kelir-slop, kelir-alias, kelir-bury, kelir-split, kelir-barrel, kelir-swr,
+// kelir-perf, kelir-gang) so every run reads the same way (issue #114). Each
+// gate builds normalized rows:
 //   { level, location, rule, message, suggestion }
 // and calls printReport with its counts + scope metrics.
 
@@ -46,7 +47,8 @@ function renderTable(columns, rows, emptyText) {
 const LEVEL_COLOR = { ERROR: RED, WARN: YELLOW, ALLOW: CYAN };
 
 // kelir-allow: <reason> — the generic per-line/per-file exception shared by
-// kelir-alias, kelir-bury, kelir-guard, kelir-hunt, kelir-slop and kelir-split.
+// every gate (kelir-plant, kelir-guard, kelir-hunt, kelir-slop, kelir-alias,
+// kelir-bury, kelir-split, kelir-barrel, kelir-swr, kelir-perf, kelir-gang).
 // The parser lives here (issue #118) so every gate reads the marker the same
 // way instead of re-implementing it with a subtly different regex. It is
 // line-ending agnostic: `core.autocrlf=true` (Windows) checks files out with

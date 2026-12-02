@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
@@ -51,7 +51,6 @@ function walk(dir, out = []) {
   return out;
 }
 
-const _rel = (path) => relative(ROOT, path).replace(/\\/g, "/");
 const files = walk(SRC).filter((path) => !path.startsWith(KELIR));
 const appFiles = files.filter((path) => path.startsWith(APP));
 const kitFiles = walk(KELIR);
@@ -306,4 +305,4 @@ printReport({
   emptyText: "(installation looks complete)",
 });
 
-if (STRICT && counts.error > 0) process.exit(1);
+if (counts.error > 0 || (STRICT && counts.warn > 0)) process.exit(1);

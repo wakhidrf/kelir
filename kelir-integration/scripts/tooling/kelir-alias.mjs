@@ -7,15 +7,20 @@
 //
 // No dependencies. Exits 1 when a violation is found.
 import { existsSync } from "node:fs";
-import { readdir, readFile } from "node:fs/promises";
-import { dirname, join, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
+import { join, sep } from "node:path";
 import { allowReasonNear, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  blankComments,
+  findProjectRoot,
+  lineAt,
+  listValue,
+  rel,
+  walkAsync,
+} from "../shared/kelir-util.mjs";
 
-// tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const ROOT = findProjectRoot();
 const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 
@@ -32,87 +37,13 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-const lineAt = (src, idx) => src.slice(0, idx).split("\n").length;
 const inKit = (p) => p === KIT || p.startsWith(KIT + sep);
+// --ignore <s> (repeatable): skip files/dirs whose path contains s.
+const IGNORE = listValue(process.argv.slice(2), "--ignore");
+const skipDir = (full) =>
+  inKit(full) || IGNORE.some((s) => rel(ROOT, full).includes(s));
 
-async function walk(dir, out = []) {
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (
-      entry.name === "node_modules" ||
-      entry.name === ".next" ||
-      entry.name === ".git"
-    ) {
-      continue;
-    }
-    const full = join(dir, entry.name);
-    if (inKit(full)) continue;
-    if (entry.isDirectory()) await walk(full, out);
-    else if (EXT_RE.test(entry.name)) out.push(full);
-  }
-  return out;
-}
-
-// Blank comments so imports inside comments are not reported. Strings are
-// preserved because the import specifier lives inside a string.
-function blankComments(src) {
-  const out = src.split("");
-  let i = 0;
-  let state = "code";
-  while (i < src.length) {
-    const c = src[i];
-    const two = src.slice(i, i + 2);
-    if (state === "code") {
-      if (two === "//") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "line";
-        i += 2;
-        continue;
-      }
-      if (two === "/*") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "block";
-        i += 2;
-        continue;
-      }
-      if (c === "'") state = "sq";
-      else if (c === '"') state = "dq";
-      else if (c === "`") state = "tpl";
-      i++;
-      continue;
-    }
-    if (state === "line") {
-      if (c === "\n") state = "code";
-      else out[i] = " ";
-      i++;
-      continue;
-    }
-    if (state === "block") {
-      if (two === "*/") {
-        out[i] = " ";
-        out[i + 1] = " ";
-        state = "code";
-        i += 2;
-      } else {
-        if (c !== "\n") out[i] = " ";
-        i++;
-      }
-      continue;
-    }
-    if (c === "\\") {
-      i += 2;
-      continue;
-    }
-    const quote = state === "sq" ? "'" : state === "dq" ? '"' : "`";
-    if (c === quote) state = "code";
-    i++;
-  }
-  return out.join("");
-}
-
-const files = await walk(SRC);
+const files = await walkAsync(SRC, { ext: EXT_RE, skipDir });
 const offenders = [];
 
 // kelir-allow: <reason> on the flagged line or up to 2 lines above it.

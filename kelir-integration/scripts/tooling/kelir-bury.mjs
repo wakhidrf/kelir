@@ -1,6 +1,6 @@
 // kelir-bury.mjs - dead-code gate (issue #110, #114).
 //
-//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc]
+//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--ignore=<s>]...
 //
 //   --tsc  also run `tsc --noUnusedLocals --noUnusedParameters`
 //
@@ -24,19 +24,25 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import {
+  findProjectRoot,
+  lineAt,
+  listValue,
+  rel,
+  walkSync,
+} from "../shared/kelir-util.mjs";
 
-// tooling/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(HERE, "..", "..", "..", "..", "..", "..");
+const ROOT = findProjectRoot();
 const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 const GENERATED = new Set([join(SRC, "views", "kelir-docs.ts")]);
 const RUN_TSC = process.argv.includes("--tsc");
+// --ignore <s> (repeatable): skip files/dirs whose path contains s.
+const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
 const ENTRY_RE =
   /^(?:page|layout|route|loading|error|global-error|not-found|template|default|proxy|middleware|instrumentation|robots|sitemap|manifest|icon|apple-icon|opengraph-image|twitter-image|favicon)\.(?:ts|tsx|js|jsx|mjs|mts)$/;
@@ -79,23 +85,10 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).split(sep).join("/");
-const lineOf = (src, index) => src.slice(0, index).split("\n").length;
 const inKit = (p) => p === KIT || p.startsWith(KIT + sep);
+const skipDir = (full) => IGNORE.some((s) => rel(ROOT, full).includes(s));
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next" || name === ".git")
-      continue;
-    const full = join(dir, name);
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (SOURCE_RE.test(name)) out.push(full);
-  }
-  return out;
-}
-
-const allFiles = walk(SRC);
+const allFiles = walkSync(SRC, { ext: SOURCE_RE, skipDir });
 const graphFiles = allFiles.filter(
   (file) =>
     !TEST_RE.test(file) && !NON_APP_RE.test(file) && !GENERATED.has(file),
@@ -187,7 +180,7 @@ for (const file of graphFiles) {
     const count = (allContent.match(new RegExp(`\\b${name}\\b`, "g")) ?? [])
       .length;
     if (count <= 1) {
-      deadExports.push({ file, line: lineOf(source, match.index), name });
+      deadExports.push({ file, line: lineAt(source, match.index), name });
     }
   }
 }
@@ -211,7 +204,7 @@ for (const file of graphFiles) {
     for (const match of source.matchAll(re)) {
       deadLogic.push({
         file,
-        line: lineOf(source, match.index),
+        line: lineAt(source, match.index),
         label,
         text: match[0],
       });
@@ -265,21 +258,29 @@ function push(item, rule, message, suggestion) {
 
 for (const file of deadFiles)
   push(
-    { file, line: 1, location: rel(file) },
+    { file, line: 1, location: rel(ROOT, file) },
     "dead-file",
     "unreachable from an entry point",
     "remove or wire it",
   );
 for (const e of deadExports)
   push(
-    { file: e.file, line: e.line, location: `${rel(e.file)}:${e.line}` },
+    {
+      file: e.file,
+      line: e.line,
+      location: `${rel(ROOT, e.file)}:${e.line}`,
+    },
     "dead-export",
     `export '${e.name}' is only referenced at its declaration`,
     "remove or export it",
   );
 for (const l of deadLogic)
   push(
-    { file: l.file, line: l.line, location: `${rel(l.file)}:${l.line}` },
+    {
+      file: l.file,
+      line: l.line,
+      location: `${rel(ROOT, l.file)}:${l.line}`,
+    },
     "dead-logic",
     `${l.label} -> ${l.text}`,
     "remove the dead branch",
