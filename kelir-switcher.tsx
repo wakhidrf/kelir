@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Select } from "./kelir-components/select";
+import { Select } from "./kelir-components/select/select";
 import type { Theme } from "./kelir-kit/kit-provider";
 import { useKelir } from "./kelir-provider";
 

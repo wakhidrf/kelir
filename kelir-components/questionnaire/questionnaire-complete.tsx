@@ -1,7 +1,7 @@
 import CheckIcon from "@mui/icons-material/Check";
 import Box from "@mui/material/Box";
 import { css } from "../../kelir-kit/kit-create-css";
-import { Button } from "../button";
+import { Button } from "../button/button";
 
 // Questionnaire complete screen (internal, P2 split §8): summary +
 // restart button owned by the kit. Local props, no §5.

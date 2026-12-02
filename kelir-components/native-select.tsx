@@ -2,8 +2,11 @@ import MuiInputBase from "@mui/material/InputBase";
 import MuiNativeSelect from "@mui/material/NativeSelect";
 import { css } from "../kelir-kit/kit-create-css";
 import type { NativeSelectProps } from "../kelir-kit/kit-forms-select";
-import { getControlMetrics, getControlSurfaceStyle } from "./input-styles";
-import { Typography } from "./typography";
+import {
+  getControlMetrics,
+  getControlSurfaceStyle,
+} from "./input/input-styles";
+import { Typography } from "./typography/typography";
 
 export function NativeSelect({
   options,

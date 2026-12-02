@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import { css } from "../../kelir-kit/kit-create-css";
-import { Button } from "../button";
+import { Button } from "../button/button";
 
 // Questionnaire navigation (internal, P2 split §8): back/skip/
 // next-submit buttons owned by the kit. Local props, no §5.
