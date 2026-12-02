@@ -68,8 +68,10 @@ import { fileURLToPath } from "node:url";
 import { loadConfig, skipBy } from "../kelir-config.mjs";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
+import { findProjectRoot, rel, walkSync } from "../shared/kelir-util.mjs";
 
 const EXTS = [".ts", ".tsx", ".mts", ".cts"];
+const EXTS_RE = /\.(?:ts|tsx|mts|cts)$/;
 const SKIP_FILES = new Set(["index.ts", "index.tsx", "index.mts", "index.cts"]);
 const EXCLUDE_DIRS = new Set([
   "node_modules",
@@ -188,20 +190,11 @@ const NEXT_CONVENTION = new Set([
 // Test files are conventionally flat / colocated - never grouped.
 const TEST_RE = /(\.|-)(test|spec)(-d)?\./;
 
-// Project root = --root, else nearest ancestor (from cwd) that contains src/.
-function findRoot(start) {
-  let cur = start;
-  for (;;) {
-    if (existsSync(join(cur, "src"))) return cur;
-    const up = dirname(cur);
-    if (up === cur) return null;
-    cur = up;
-  }
-}
+// Project root = --root, else nearest ancestor (from cwd) with a src/ dir.
 const ROOT = arg("root")
   ? resolve(process.cwd(), arg("root"))
-  : findRoot(process.cwd());
-if (!ROOT) {
+  : findProjectRoot(process.cwd());
+if (!ROOT || !existsSync(join(ROOT, "src"))) {
   console.error(
     "kelir-gang: no project root found (no ancestor with src/). Use --root=<project>.",
   );
@@ -221,7 +214,6 @@ if (kelirConfig.error) {
 for (const note of kelirConfig.invalid) console.warn(`kelir: ${note}`);
 const CONFIG_SKIPS = skipBy(kelirConfig, "kelir-gang");
 
-const rel = (p) => relative(process.cwd(), p).split(sep).join("/");
 const posix = (p) => p.split(sep).join("/");
 
 // A config override maps a file base name (no extension) to a family.
@@ -373,7 +365,7 @@ if (SMART) {
       if (existsSync(target)) {
         rows.push({
           level: "ERROR",
-          location: rel(dir),
+          location: rel(ROOT, dir),
           rule: "folder-collision",
           message: `cannot rename to '${good}': target exists`,
           suggestion: "rename or remove the existing folder",
@@ -384,7 +376,7 @@ if (SMART) {
     } else {
       rows.push({
         level: "WARN",
-        location: rel(dir),
+        location: rel(ROOT, dir),
         rule: "folder-name",
         message: `${reason}: '${name}'`,
         suggestion: "rename manually (no safe automatic name)",
@@ -439,9 +431,9 @@ for (const [oldDir, newDir] of dirRenames) {
   }
   rows.push({
     level: hasFlag("apply") ? "MOVED" : "PLAN",
-    location: rel(oldDir),
+    location: rel(ROOT, oldDir),
     rule: "folder",
-    message: `-> ${rel(newDir)}`,
+    message: `-> ${rel(ROOT, newDir)}`,
     suggestion: `rename folder (${badNameReason(basename(oldDir))})`,
   });
 }
@@ -452,9 +444,9 @@ for (const { dir, fam, files } of plan) {
     if (existsSync(target)) {
       rows.push({
         level: "ERROR",
-        location: rel(file),
+        location: rel(ROOT, file),
         rule: "collision",
-        message: `target exists: ${rel(target)}`,
+        message: `target exists: ${rel(ROOT, target)}`,
         suggestion: "rename or remove the existing file",
       });
       continue;
@@ -462,9 +454,9 @@ for (const { dir, fam, files } of plan) {
     movedMap.set(file, target);
     rows.push({
       level: hasFlag("apply") ? "MOVED" : "PLAN",
-      location: rel(file),
+      location: rel(ROOT, file),
       rule: "group",
-      message: `-> ${rel(target)}`,
+      message: `-> ${rel(ROOT, target)}`,
       suggestion: `family '${fam}' (${files.length} files)`,
     });
   }
@@ -492,14 +484,6 @@ function resolveSpec(fromFile, spec) {
 function rewriteImports() {
   if (!existsSync(ROOT)) return 0;
   let touched = 0;
-  const walk = (d) => {
-    for (const name of readdirSync(d)) {
-      if (EXCLUDE_DIRS.has(name)) continue;
-      const full = join(d, name);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (EXTS.includes(extname(name))) rewriteFile(full);
-    }
-  };
   const specRe = /(\bfrom\s*["']|\bimport\s*\(?\s*["'])([^"']+)(["'])/g;
   function rewriteFile(file) {
     const src = readFileSync(file, "utf8");
@@ -532,23 +516,16 @@ function rewriteImports() {
       touched++;
     }
   }
-  walk(ROOT);
+  walkSync(ROOT, { exclude: EXCLUDE_DIRS, ext: EXTS_RE }).forEach(rewriteFile);
   return touched;
 }
 
 // Snapshot every code file so a failed apply can be rolled back.
 function snapshotCode() {
   const snap = new Map();
-  const walk = (d) => {
-    for (const name of readdirSync(d)) {
-      if (EXCLUDE_DIRS.has(name)) continue;
-      const full = join(d, name);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (EXTS.includes(extname(name)))
-        snap.set(full, readFileSync(full, "utf8"));
-    }
-  };
-  if (existsSync(ROOT)) walk(ROOT);
+  if (!existsSync(ROOT)) return snap;
+  for (const file of walkSync(ROOT, { exclude: EXCLUDE_DIRS, ext: EXTS_RE }))
+    snap.set(file, readFileSync(file, "utf8"));
   return snap;
 }
 
@@ -602,7 +579,7 @@ if (hasFlag("apply") && collisions === 0 && movedMap.size > 0) {
 if (applyError) {
   rows.push({
     level: "ERROR",
-    location: rel(ROOT),
+    location: rel(ROOT, ROOT),
     rule: "apply",
     message: `apply failed, rolled back: ${applyError.message}`,
     suggestion: "fix the error and re-run",
@@ -621,7 +598,7 @@ printReport({
   },
   rows,
   scope: {
-    tree: rel(TREE),
+    tree: rel(ROOT, TREE),
     "candidate dirs": new Set(plan.map((p) => p.dir)).size,
     families: plan.length,
     files: movedMap.size,

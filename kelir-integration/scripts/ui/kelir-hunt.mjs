@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
-import { walkSync } from "../shared/kelir-util.mjs";
+import { rel, walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -201,7 +201,6 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
 const lineAt = (src, idx) =>
   idx < 0 ? 1 : src.slice(0, idx).split("\n").length;
 // `kelir-docs.ts` must not be treated as kit-internal just because of its name prefix.
@@ -501,28 +500,28 @@ printReport({
   rows: [
     ...allowed.map((a) => ({
       level: "ALLOW",
-      location: `${rel(a.f)}:${a.line}`,
+      location: `${rel(ROOT, a.f)}:${a.line}`,
       rule: a.rule,
       message: a.msg,
       suggestion: "allowed by kelir-allow",
     })),
     ...suppressed.map((s) => ({
       level: "ALLOW",
-      location: `${rel(s.f)}:${s.line}`,
+      location: `${rel(ROOT, s.f)}:${s.line}`,
       rule: s.rule,
       message: s.msg,
       suggestion: `${CONFIG_REASON} suppressed (config)`,
     })),
     ...warn.map((w) => ({
       level: "WARN",
-      location: `${rel(w.f)}:${w.line}`,
+      location: `${rel(ROOT, w.f)}:${w.line}`,
       rule: w.rule,
       message: w.msg,
       suggestion: "use the Kelir equivalent",
     })),
     ...err.map((e) => ({
       level: "ERROR",
-      location: `${rel(e.f)}:${e.line}`,
+      location: `${rel(ROOT, e.f)}:${e.line}`,
       rule: e.rule,
       message: e.msg,
       suggestion: "use the Kelir component",

@@ -37,7 +37,7 @@
 // Version: see kelir-version.mjs (bump the minor on rule changes that add
 // errors, so consumers can pin a known-good kit tag).
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import {
@@ -48,7 +48,7 @@ import {
   RESET,
 } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
-import { walkSync } from "../shared/kelir-util.mjs";
+import { rel, walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -376,7 +376,7 @@ function printExplain(rule) {
   const hits = [...err, ...warn].filter((e) => e.rule === rule);
   const byFile = new Map();
   for (const hit of hits) {
-    const key = rel(hit.file);
+    const key = rel(ROOT, hit.file);
     byFile.set(key, (byFile.get(key) ?? 0) + 1);
   }
   console.log("");
@@ -568,7 +568,6 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const rel = (p) => relative(ROOT, p).replace(/\\/g, "/");
 const inKelir = (p) => p.startsWith(KELIR);
 const warn = [];
 const err = [];
@@ -969,7 +968,7 @@ for (const f of walkSync(SRC, { ext: /\.(?:tsx?|jsx?|css|mdx?)$/ })) {
         if (name) kelirImports.add(name);
       }
   }
-  const exempt = EXEMPT_FILES.has(rel(f));
+  const exempt = EXEMPT_FILES.has(rel(ROOT, f));
   const blank = blankNonCode(src);
   const tags = scanJsxTags(blank);
   for (const { tag, attrs, index } of tags) {
@@ -1201,28 +1200,28 @@ printReport({
   rows: [
     ...allowed.map((a) => ({
       level: "ALLOW",
-      location: `${rel(a.file)}:${a.line}`,
+      location: `${rel(ROOT, a.file)}:${a.line}`,
       rule: a.rule,
       message: a.msg,
       suggestion: a.reason,
     })),
     ...suppressed.map((s) => ({
       level: "ALLOW",
-      location: `${rel(s.file)}:${s.line}`,
+      location: `${rel(ROOT, s.file)}:${s.line}`,
       rule: s.rule,
       message: s.msg,
       suggestion: `${CONFIG_REASON} suppressed (config)`,
     })),
     ...warn.map((w) => ({
       level: "WARN",
-      location: `${rel(w.file)}:${w.line}`,
+      location: `${rel(ROOT, w.file)}:${w.line}`,
       rule: w.rule,
       message: w.msg,
       suggestion: w.suggestion,
     })),
     ...err.map((e) => ({
       level: "ERROR",
-      location: `${rel(e.file)}:${e.line}`,
+      location: `${rel(ROOT, e.file)}:${e.line}`,
       rule: e.rule,
       message: e.msg,
       suggestion: e.suggestion,
@@ -1254,7 +1253,7 @@ if (fixes.length > 0) {
       { key: "count", label: "TAGS" },
     ],
     fixes.map((fix) => ({
-      location: `${rel(fix.file)}:${fix.line}`,
+      location: `${rel(ROOT, fix.file)}:${fix.line}`,
       change: `<${fix.tag}> -> <${fix.component}>`,
       count: fix.count,
     })),
@@ -1271,7 +1270,7 @@ if (skips.length > 0) {
       { key: "reason", label: "REASON" },
     ],
     skips.map((skip) => ({
-      location: rel(skip.file),
+      location: rel(ROOT, skip.file),
       tag: `<${skip.tag}> x${skip.count}`,
       reason: skip.reason,
     })),

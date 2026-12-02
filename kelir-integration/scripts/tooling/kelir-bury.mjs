@@ -1,8 +1,9 @@
 // kelir-bury.mjs - dead-code gate (issue #110, #114).
 //
-//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--ignore=<s>]...
+//   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--fix] [--ignore=<s>]... [--root=<dir>]
 //
 //   --tsc  also run `tsc --noUnusedLocals --noUnusedParameters`
+//   --fix  remove dead export declarations (dead files / logic stay report-only)
 //
 // Detects:
 //   A. Dead files   - unreachable from a Next.js entry point.
@@ -24,7 +25,7 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
@@ -33,14 +34,17 @@ import {
   lineAt,
   listValue,
   rel,
+  takeValue,
   walkSync,
 } from "../shared/kelir-util.mjs";
 
-const ROOT = findProjectRoot();
+const argv = process.argv.slice(2);
+const ROOT = takeValue(argv, "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 const GENERATED = new Set([join(SRC, "views", "kelir-docs.ts")]);
 const RUN_TSC = process.argv.includes("--tsc");
+const FIX = process.argv.includes("--fix");
 // --ignore <s> (repeatable): skip files/dirs whose path contains s.
 const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
@@ -229,6 +233,44 @@ if (RUN_TSC) {
 const rows = [];
 let allowedTotal = 0;
 
+// --fix: remove dead export declarations (dead files / logic stay report-only,
+// too risky to auto-delete). Snapshot + rollback on a write error.
+let fixedCount = 0;
+let deadExportsToReport = deadExports;
+let fixError = null;
+if (FIX && deadExports.length > 0) {
+  const byFile = new Map();
+  for (const e of deadExports) {
+    if (!byFile.has(e.file)) byFile.set(e.file, []);
+    byFile.get(e.file).push(e.line);
+  }
+  const snapshot = new Map();
+  const fixedKeys = new Set();
+  try {
+    for (const [file, lines] of byFile) {
+      snapshot.set(file, readFileSync(file, "utf8"));
+      const arr = readFileSync(file, "utf8").split(/\r?\n/);
+      const drop = new Set(lines);
+      writeFileSync(file, arr.filter((_, i) => !drop.has(i + 1)).join("\n"));
+      for (const ln of lines) fixedKeys.add(`${file}:${ln}`);
+    }
+    fixedCount = fixedKeys.size;
+    deadExportsToReport = deadExports.filter(
+      (e) => !fixedKeys.has(`${e.file}:${e.line}`),
+    );
+  } catch (e) {
+    for (const [p, c] of snapshot) {
+      try {
+        writeFileSync(p, c);
+      } catch {
+        /* best-effort rollback */
+      }
+    }
+    fixedCount = 0;
+    fixError = e;
+  }
+}
+
 function push(item, rule, message, suggestion) {
   const a = item.file
     ? allowFor(item.file, item.line)
@@ -263,7 +305,7 @@ for (const file of deadFiles)
     "unreachable from an entry point",
     "remove or wire it",
   );
-for (const e of deadExports)
+for (const e of deadExportsToReport)
   push(
     {
       file: e.file,
@@ -295,13 +337,27 @@ if (RUN_TSC)
       suggestion: "remove or use it",
     });
 
+if (fixError)
+  rows.push({
+    level: "ERROR",
+    location: "fix",
+    rule: "fix",
+    message: `fix failed, rolled back: ${fixError.message}`,
+    suggestion: "fix the error and re-run",
+  });
+
 const errors = rows.filter((r) => r.level === "ERROR").length;
 
 printReport({
   gate: "kelir-bury",
   version: TOOLS_VERSION,
   status: errors > 0 ? "FAIL" : "OK",
-  counts: { error: errors, warn: 0, allow: allowedTotal },
+  counts: {
+    error: errors,
+    warn: 0,
+    allow: allowedTotal,
+    ...(FIX ? { fixed: fixedCount } : {}),
+  },
   rows,
   emptyText: "(no dead code or logic detected)",
   scope: { "files scanned": allFiles.length, "graph files": graphFiles.length },

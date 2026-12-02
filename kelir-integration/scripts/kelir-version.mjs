@@ -6,4 +6,8 @@
 // bump the PATCH for message, suggestion, or allow-only changes. Consumers can
 // print the version from any gate (`kelir-guard`, `kelir-bury`, ...) to confirm
 // which rule set they are running.
+//
+// 1.6.0 - shared scripts/shared/kelir-util.mjs (one walk/rel/root); kelir-gang
+//         wired into kelir-all; --ignore honoured by alias/bury/split/barrel;
+//         .kelirrc wired into swr/perf/plant; uniform exit codes.
 export const TOOLS_VERSION = "1.6.0";

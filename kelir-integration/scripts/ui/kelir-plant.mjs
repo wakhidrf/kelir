@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 
@@ -19,6 +20,13 @@ const KELIR = join(SRC, "views", "kelir");
 const DESIGN = join(KELIR, "kelir-design");
 const COMPONENTS = join(KELIR, "kelir-components");
 const STRICT = process.argv.includes("--strict");
+// Per-project .kelirrc: WARN rules this project suppresses (reported as ALLOW).
+const config = loadConfig();
+if (config.error) {
+  console.error(`kelir-plant: ${config.error}`);
+  process.exit(2);
+}
+for (const note of config.invalid) console.warn(`kelir: ${note}`);
 const THEMES = [
   "atlassian",
   "aurora-ui",
@@ -36,8 +44,19 @@ const THEMES = [
 ];
 
 const rows = [];
-const add = (level, location, rule, message, suggestion) =>
+const add = (level, location, rule, message, suggestion) => {
+  if (level === "WARN" && suppressedBy(config, "kelir-plant", rule)) {
+    rows.push({
+      level: "ALLOW",
+      location,
+      rule,
+      message,
+      suggestion: CONFIG_REASON,
+    });
+    return;
+  }
   rows.push({ level, location, rule, message, suggestion });
+};
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -282,7 +301,7 @@ if (motionHooks.length === 0) {
 const counts = {
   error: rows.filter((row) => row.level === "ERROR").length,
   warn: rows.filter((row) => row.level === "WARN").length,
-  allow: 0,
+  allow: rows.filter((row) => row.level === "ALLOW").length,
 };
 const status = counts.error > 0 ? "FAIL" : "OK";
 
