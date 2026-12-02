@@ -17,10 +17,11 @@ import {
   lineAt,
   listValue,
   rel,
+  takeValue,
   walkAsync,
 } from "../shared/kelir-util.mjs";
 
-const ROOT = findProjectRoot();
+const ROOT = takeValue(process.argv.slice(2), "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 
@@ -77,19 +78,20 @@ printReport({
   rows: [
     ...allowed.map((o) => ({
       level: "ALLOW",
-      location: `${rel(o.file)}:${o.line}`,
+      location: `${rel(ROOT, o.file)}:${o.line}`,
       rule: "relative-import",
       message: `relative import '${o.spec}'`,
       suggestion: o.reason,
     })),
     ...blocked.map((o) => ({
       level: "ERROR",
-      location: `${rel(o.file)}:${o.line}`,
+      location: `${rel(ROOT, o.file)}:${o.line}`,
       rule: "relative-import",
       message: `relative import '${o.spec}'`,
       suggestion: "use the @/ alias (see tsconfig paths)",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(all imports use the @/ alias)",
   scope: { "files scanned": files.length },
 });

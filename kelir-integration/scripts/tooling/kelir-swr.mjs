@@ -499,21 +499,16 @@ const scope = {
   "focus refetch": metrics.focusRefetch,
 };
 
-if (JSON_OUT) {
-  console.log(
-    JSON.stringify({ counts: { errors, warns, allows }, rows, scope }, null, 2),
-  );
-} else {
-  rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
-  printReport({
-    gate: "kelir-swr",
-    version: TOOLS_VERSION,
-    status: failed ? "FAIL" : "OK",
-    counts: { error: errors, warn: warns, allow: allows },
-    rows,
-    emptyText: "(no SWR issues detected)",
-    scope,
-  });
-}
+rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
+printReport({
+  gate: "kelir-swr",
+  version: TOOLS_VERSION,
+  status: failed ? "FAIL" : "OK",
+  counts: { error: errors, warn: warns, allow: allows },
+  rows,
+  emptyText: "(no SWR issues detected)",
+  scope,
+  json: JSON_OUT,
+});
 
 process.exit(failed ? 1 : 0);

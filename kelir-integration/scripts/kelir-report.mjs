@@ -93,7 +93,14 @@ export function printReport({
   columns,
   scope,
   emptyText,
+  json,
 }) {
+  if (json) {
+    console.log(
+      JSON.stringify({ gate, version, status, counts, rows, scope }, null, 2),
+    );
+    return;
+  }
   console.log(`${BOLD}${gate} v${version}${RESET}`);
   console.log("");
 

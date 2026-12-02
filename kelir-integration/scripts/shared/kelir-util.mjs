@@ -6,7 +6,13 @@
 // root-relative path formatter, a line lookup, and a couple of tiny TS scanners.
 // They live here once (issue #114 follow-up) so a fix lands in one place and the
 // docs describe one behaviour instead of eleven.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+} from "node:fs";
 import { readdir } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,7 +49,17 @@ export function walkSync(
   { exclude = EXCLUDE_DIRS, ext = null, skipDir = null, safe = false } = {},
 ) {
   const out = [];
+  const seen = new Set();
   const rec = (dir) => {
+    // Symlink-cycle guard: never descend into a real directory twice.
+    let real;
+    try {
+      real = realpathSync(dir);
+    } catch {
+      real = dir;
+    }
+    if (seen.has(real)) return;
+    seen.add(real);
     let names;
     try {
       names = readdirSync(dir);
@@ -75,7 +91,16 @@ export async function walkAsync(
   { exclude = EXCLUDE_DIRS, ext = null, skipDir = null } = {},
 ) {
   const out = [];
+  const seen = new Set();
   const rec = async (dir) => {
+    let real;
+    try {
+      real = realpathSync(dir);
+    } catch {
+      real = dir;
+    }
+    if (seen.has(real)) return;
+    seen.add(real);
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       if (exclude.has(entry.name)) continue;
       const full = join(dir, entry.name);

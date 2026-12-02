@@ -527,6 +527,7 @@ printReport({
       suggestion: "use the Kelir component",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(no hunt violations)",
   scope: {
     "consumer UI files": scope.ui,

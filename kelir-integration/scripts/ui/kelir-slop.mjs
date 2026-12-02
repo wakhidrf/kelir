@@ -490,6 +490,7 @@ printReport({
       suggestion: "rewrite with the Kelir meaning",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(no anti-slop violations)",
   scope: {
     "consumer files": coverage.consumer,

@@ -3,7 +3,7 @@
 //   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--fix] [--ignore=<s>]... [--root=<dir>]
 //
 //   --tsc  also run `tsc --noUnusedLocals --noUnusedParameters`
-//   --fix  remove dead export declarations (dead files / logic stay report-only)
+//   --fix  remove dead exports and delete dead files (dead logic stays report-only)
 //
 // Detects:
 //   A. Dead files   - unreachable from a Next.js entry point.
@@ -25,7 +25,7 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
@@ -233,12 +233,14 @@ if (RUN_TSC) {
 const rows = [];
 let allowedTotal = 0;
 
-// --fix: remove dead export declarations (dead files / logic stay report-only,
-// too risky to auto-delete). Snapshot + rollback on a write error.
+// --fix: remove dead export declarations and delete dead files (dead logic stays
+// report-only - removing a branch needs a real parser). Snapshot + rollback on
+// any write error, so a partial fix never leaves the tree broken.
 let fixedCount = 0;
 let deadExportsToReport = deadExports;
+let deadFilesToReport = deadFiles;
 let fixError = null;
-if (FIX && deadExports.length > 0) {
+if (FIX && (deadExports.length > 0 || deadFiles.length > 0)) {
   const byFile = new Map();
   for (const e of deadExports) {
     if (!byFile.has(e.file)) byFile.set(e.file, []);
@@ -252,12 +254,18 @@ if (FIX && deadExports.length > 0) {
       const arr = readFileSync(file, "utf8").split(/\r?\n/);
       const drop = new Set(lines);
       writeFileSync(file, arr.filter((_, i) => !drop.has(i + 1)).join("\n"));
-      for (const ln of lines) fixedKeys.add(`${file}:${ln}`);
+      for (const ln of lines) fixedKeys.add(`export:${file}:${ln}`);
+    }
+    for (const file of deadFiles) {
+      snapshot.set(file, readFileSync(file, "utf8"));
+      unlinkSync(file);
+      fixedKeys.add(`file:${file}`);
     }
     fixedCount = fixedKeys.size;
     deadExportsToReport = deadExports.filter(
-      (e) => !fixedKeys.has(`${e.file}:${e.line}`),
+      (e) => !fixedKeys.has(`export:${e.file}:${e.line}`),
     );
+    deadFilesToReport = deadFiles.filter((f) => !fixedKeys.has(`file:${f}`));
   } catch (e) {
     for (const [p, c] of snapshot) {
       try {
@@ -298,7 +306,7 @@ function push(item, rule, message, suggestion) {
   });
 }
 
-for (const file of deadFiles)
+for (const file of deadFilesToReport)
   push(
     { file, line: 1, location: rel(ROOT, file) },
     "dead-file",
@@ -359,6 +367,7 @@ printReport({
     ...(FIX ? { fixed: fixedCount } : {}),
   },
   rows,
+  json: process.argv.includes("--json"),
   emptyText: "(no dead code or logic detected)",
   scope: { "files scanned": allFiles.length, "graph files": graphFiles.length },
 });

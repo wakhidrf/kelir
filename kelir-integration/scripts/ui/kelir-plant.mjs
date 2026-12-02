@@ -321,6 +321,7 @@ printReport({
     "anime imports": animeImports.length,
     "motion components": motionHooks.length,
   },
+  json: process.argv.includes("--json"),
   emptyText: "(installation looks complete)",
 });
 

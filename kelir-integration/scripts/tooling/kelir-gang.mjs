@@ -94,7 +94,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 
 function arg(name) {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
-  return hit ? hit.slice(name.length + 3) : undefined;
+  if (hit) return hit.slice(name.length + 3);
+  const i = process.argv.indexOf(`--${name}`);
+  if (i >= 0 && i + 1 < process.argv.length) return process.argv[i + 1];
+  return undefined;
 }
 function allArgs(name) {
   return process.argv
@@ -606,6 +609,7 @@ printReport({
     mode: hasFlag("apply") ? "apply" : "dry-run",
     "imports rewritten": touched,
   },
+  json: process.argv.includes("--json"),
   emptyText: `(no family has >= ${MIN} files)`,
 });
 if (collisions > 0 || applyError) process.exit(1);

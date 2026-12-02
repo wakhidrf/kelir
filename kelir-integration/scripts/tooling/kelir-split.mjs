@@ -21,10 +21,11 @@ import {
   listValue,
   readLines,
   rel,
+  takeValue,
   walkSync,
 } from "../shared/kelir-util.mjs";
 
-const ROOT = findProjectRoot();
+const ROOT = takeValue(process.argv.slice(2), "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 
 const EXT_RE = /\.(?:ts|tsx|mts|cts)$/;
@@ -108,6 +109,7 @@ printReport({
       suggestion: "split by responsibility - see the guide below",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: `(all files are <= ${MAX} lines)`,
   scope: { "files scanned": files.length, "line limit": MAX },
 });

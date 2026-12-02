@@ -65,9 +65,9 @@ translated to `--apply` and `--ignore` to `--skip`.
 | --------------- | --------------------------------------- | ---------------------------------------- |
 | `--strict`      | all (auto-added by the runner)          | WARN findings also fail (exit 1)         |
 | `--ignore <s>`  | alias, bury, split, barrel, swr, perf, gang | skip paths containing `<s>` (repeatable) |
-| `--root <dir>`  | bury, swr, perf, gang                   | project root (default: nearest with `src/` or cwd) |
-| `--json`        | swr, perf                               | machine-readable output                  |
-| `--fix`         | guard, bury                             | apply fixes (bury: dead exports only)    |
+| `--root <dir>`  | alias, bury, split, barrel, swr, perf, gang | project root (default: nearest with `src/`) |
+| `--json`        | all                                     | machine-readable output                  |
+| `--fix`         | guard, bury                             | apply fixes (bury: dead exports + dead files) |
 | `--apply`       | gang                                    | perform moves + import rewrites          |
 
 Exit codes: `0` clean, `1` findings (errors always; warnings under `--strict`),
@@ -104,6 +104,8 @@ hand — `tools/sync-antislop.mjs` is the only writer.
   `upstream.lock.json` offline (CI).
 - `antislop/index.json` is derived by `tools/build-antislop-index.mjs`; the
   slop gate reads it fail-closed (every matcher rule must exist there).
+  `build-antislop-index.mjs --check` runs in `npm run kelir-dev` so a stale
+  index fails CI offline.
 
 ## Versioning
 

@@ -29,10 +29,11 @@ import {
   findProjectRoot,
   listValue,
   rel,
+  takeValue,
   walkSync,
 } from "../shared/kelir-util.mjs";
 
-const ROOT = findProjectRoot();
+const ROOT = takeValue(process.argv.slice(2), "--root") ?? findProjectRoot();
 const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
 
@@ -147,6 +148,7 @@ printReport({
         "delete it and import directly from the specific file (no barrel)",
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(no barrel files)",
   scope: { "files scanned": files.length, "barrels found": findings.length },
 });

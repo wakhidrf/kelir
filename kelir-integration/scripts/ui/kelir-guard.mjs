@@ -1227,6 +1227,7 @@ printReport({
       suggestion: e.suggestion,
     })),
   ],
+  json: process.argv.includes("--json"),
   emptyText: "(no guard violations)",
   scope: {
     "consumer files scanned": scope.scanned,
