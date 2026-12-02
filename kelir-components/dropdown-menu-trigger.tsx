@@ -3,7 +3,7 @@
 import Box from "@mui/material/Box";
 import type * as React from "react";
 import { css } from "../kelir-kit/kit-create-css";
-import { Button } from "./button";
+import { Button } from "./button/button";
 
 type DropdownMenuTriggerProps = {
   trigger: string;

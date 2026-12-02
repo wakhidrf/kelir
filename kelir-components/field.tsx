@@ -2,7 +2,7 @@ import MuiFormControl from "@mui/material/FormControl";
 import MuiFormHelperText from "@mui/material/FormHelperText";
 import { css } from "../kelir-kit/kit-create-css";
 import type { FieldProps } from "../kelir-kit/kit-forms-input";
-import { Typography } from "./typography";
+import { Typography } from "./typography/typography";
 
 export function Field({
   label,
