@@ -30,13 +30,13 @@ kelir-integration/
 
 ```
 node src/views/kelir/kelir-integration/scripts/kelir-all.mjs \
-  [--profile=ui|extra|all] [--only=<gate>]... [--list] [--strict] [--fix] [--scope=]
+  [--profile=ui|extra|all] [--only=<gate>]... [--list] [--strict] [--warn-only] [--fix] [--scope=]
 ```
 
-- `ui`    - kelir-plant, kelir-guard, kelir-hunt, kelir-slop (`npm run kelir`).
+- `ui` - kelir-plant, kelir-guard, kelir-hunt, kelir-slop (`npm run kelir`).
 - `extra` - kelir-alias, kelir-bury, kelir-split, kelir-barrel, kelir-swr,
   kelir-perf, kelir-gang (`npm run kelir:extra`).
-- `all`   - every gate (default).
+- `all` - every gate (default).
 
 The runner always adds `--strict` so the summary agrees with each report, runs
 every selected gate (no short-circuit), then exits 1 if any failed. Extra
@@ -45,30 +45,31 @@ translated to `--apply` and `--ignore` to `--skip`.
 
 ## Gates
 
-| gate          | profile     | checks                          |
-| ------------- | ----------- | ------------------------------- |
-| kelir-plant   | ui, all     | installation                    |
-| kelir-guard   | ui, all     | patent contract                 |
-| kelir-hunt    | ui, all     | adoption outside the kit        |
-| kelir-slop    | ui, all     | anti-slop rules                 |
-| kelir-alias   | extra, all  | absolute imports (`@/`)         |
-| kelir-bury    | extra, all  | dead files / exports / logic    |
-| kelir-split   | extra, all  | file length (<= 100 lines)      |
-| kelir-barrel  | extra, all  | barrel files                    |
-| kelir-swr     | extra, all  | SWR misuse                      |
-| kelir-perf    | extra, all  | Next.js performance             |
-| kelir-gang    | extra, all  | file grouping (codemod)         |
+| gate         | profile    | checks                       |
+| ------------ | ---------- | ---------------------------- |
+| kelir-plant  | ui, all    | installation                 |
+| kelir-guard  | ui, all    | patent contract              |
+| kelir-hunt   | ui, all    | adoption outside the kit     |
+| kelir-slop   | ui, all    | anti-slop rules              |
+| kelir-alias  | extra, all | absolute imports (`@/`)      |
+| kelir-bury   | extra, all | dead files / exports / logic |
+| kelir-split  | extra, all | file length (<= 100 lines)   |
+| kelir-barrel | extra, all | barrel files                 |
+| kelir-swr    | extra, all | SWR misuse                   |
+| kelir-perf   | extra, all | Next.js performance          |
+| kelir-gang   | extra, all | file grouping (codemod)      |
 
 ## Shared flags
 
-| flag            | gates                                   | meaning                                  |
-| --------------- | --------------------------------------- | ---------------------------------------- |
-| `--strict`      | all (auto-added by the runner)          | WARN findings also fail (exit 1)         |
-| `--ignore <s>`  | alias, bury, split, barrel, swr, perf, gang | skip paths containing `<s>` (repeatable) |
-| `--root <dir>`  | alias, bury, split, barrel, swr, perf, gang | project root (default: nearest with `src/`) |
-| `--json`        | all                                     | machine-readable output                  |
-| `--fix`         | guard, bury                             | apply fixes (bury: dead exports + dead files) |
-| `--apply`       | gang                                    | perform moves + import rewrites          |
+| flag           | gates                                       | meaning                                                              |
+| -------------- | ------------------------------------------- | -------------------------------------------------------------------- |
+| `--strict`     | all (auto-added by the runner)              | WARN findings also fail (exit 1)                                     |
+| `--warn-only`  | all (runner)                                | drop `--strict`; WARN findings do not fail the run (ERRORs still do) |
+| `--ignore <s>` | alias, bury, split, barrel, swr, perf, gang | skip paths containing `<s>` (repeatable)                             |
+| `--root <dir>` | alias, bury, split, barrel, swr, perf, gang | project root (default: nearest with `src/`)                          |
+| `--json`       | all                                         | machine-readable output                                              |
+| `--fix`        | guard, bury                                 | apply fixes (bury: dead exports + dead files)                        |
+| `--apply`      | gang                                        | perform moves + import rewrites                                      |
 
 Exit codes: `0` clean, `1` findings (errors always; warnings under `--strict`),
 `2` bad usage / IO error.
@@ -79,7 +80,10 @@ A project opts out of WARN rules that are its legitimate style, and skips paths
 per gate:
 
 ```json
-{ "kelir-guard": { "warn": ["style"] }, "kelir-gang": { "skip": ["kelir-docs"] } }
+{
+  "kelir-guard": { "warn": ["style"] },
+  "kelir-gang": { "skip": ["kelir-docs"] }
+}
 ```
 
 Suppressed findings are reported as `ALLOW` (never silent) with reason

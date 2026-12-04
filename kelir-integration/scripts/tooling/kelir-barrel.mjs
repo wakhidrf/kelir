@@ -16,6 +16,10 @@
 // real code in this repo and must stay barrel-free too (the consolidation
 // removed its barrels; this gate is the regression guard). No kit exclusion.
 //
+// Next.js App Router special files (route/page/layout/default/loading/error/
+// global-error/not-found/template) are skipped: they must re-export handlers or
+// pages at the top level, so they are not barrels in the banned sense.
+//
 // Escape hatch: `kelir-allow: <reason>` in the first 3 lines exempts a file
 // (reported as ALLOW, never silent). A reason is required.
 //
@@ -41,6 +45,10 @@ const EXT_RE = /\.(?:ts|tsx|mts|cts)$/;
 const DECLARATION_RE = /\.d\.(?:ts|mts|cts)$/;
 const TEST_RE = /\.(?:test|spec|test-d)\.(?:ts|tsx|mts|cts)$/;
 const INDEX_RE = /^index\.(?:ts|tsx|mts|cts)$/;
+// Next.js App Router special files legitimately re-export HTTP methods / pages
+// from route.ts / page.tsx etc.; they are not barrels in the banned sense.
+const NEXT_SPECIAL_RE =
+  /^(?:route|page|layout|default|loading|error|global-error|not-found|template)\.(?:ts|tsx|mts|cts)$/;
 // Generated / vendored: not ours to edit.
 const GENERATED = [
   join(KELIR, "kelir-integration", "antislop"), // upstream mirror (do not touch)
@@ -102,6 +110,7 @@ const files = walkSync(SRC, { ext: EXT_RE, skipDir }).filter(
   (f) =>
     !DECLARATION_RE.test(f) &&
     !TEST_RE.test(f) &&
+    !NEXT_SPECIAL_RE.test(basename(f)) &&
     !GENERATED.some((g) => f.startsWith(g)),
 );
 

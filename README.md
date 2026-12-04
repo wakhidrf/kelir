@@ -38,8 +38,10 @@ Project Kelir is free and open source. If it saves you time, consider buying me 
 Next.js with TypeScript, plus these core packages:
 
 ```bash
-npm install @emotion/react @emotion/styled @mui/material @mui/icons-material
+npm install @emotion/react @emotion/styled @mui/material @mui/icons-material animejs@^4
 ```
+
+animejs@4 is required for theme and component motion.
 
 ### Add Kelir as a submodule
 
@@ -58,8 +60,10 @@ Place `KelirProvider` in the root layout. By default the theme is server-driven:
 // src/app/layout.tsx (Server Component)
 import { cookies } from "next/headers";
 import { KelirProvider } from "@/views/kelir/kelir-provider";
-import { THEME_COOKIE } from "@/views/kelir/kelir-styles";
-import type { Theme } from "@/views/kelir/kelir-types";
+import { ThemeAtmosphere } from "@/views/kelir/kelir-kit/theme-atmosphere";
+import { ThemeMotion } from "@/views/kelir/kelir-kit/theme-motion";
+import { THEME_COOKIE } from "@/views/kelir/kelir-design/kelir-styles";
+import type { Theme } from "@/views/kelir/kelir-kit/kit-provider";
 
 export default async function RootLayout({
   children,
@@ -73,12 +77,18 @@ export default async function RootLayout({
   return (
     <html lang="en" data-kelir-theme={theme} suppressHydrationWarning>
       <body>
-        <KelirProvider defaultTheme={theme}>{children}</KelirProvider>
+        <KelirProvider defaultTheme={theme}>
+          <ThemeAtmosphere />
+          <ThemeMotion />
+          {children}
+        </KelirProvider>
       </body>
     </html>
   );
 }
 ```
+
+ThemeAtmosphere and ThemeMotion are required by kelir-plant; both call useKelir() and must render inside KelirProvider.
 
 Persist the choice with a Server Action that writes the cookie:
 
@@ -87,8 +97,8 @@ Persist the choice with a Server Action that writes the cookie:
 "use server";
 
 import { cookies } from "next/headers";
-import { THEME_COOKIE } from "@/views/kelir/kelir-styles";
-import type { Theme } from "@/views/kelir/kelir-types";
+import { THEME_COOKIE } from "@/views/kelir/kelir-design/kelir-styles";
+import type { Theme } from "@/views/kelir/kelir-kit/kit-provider";
 
 export async function persistThemeCookie(theme: Theme) {
   const cookieStore = await cookies();
@@ -109,8 +119,8 @@ export async function persistThemeCookie(theme: Theme) {
 Import straight from the kit and lay out with kit primitives instead of styled `div`s:
 
 ```tsx
-import { Button } from "@/views/kelir/kelir-components/button";
-import { Stack } from "@/views/kelir/kelir-components/stack";
+import { Button } from "@/views/kelir/kelir-components/button/button";
+import { Stack } from "@/views/kelir/kelir-components/stack/stack";
 
 export default function Example() {
   return (
@@ -120,6 +130,8 @@ export default function Example() {
   );
 }
 ```
+
+Import the concrete file inside the component folder (for example `button/button`); barrels are not provided.
 
 ### Rules of the road
 
