@@ -59,6 +59,22 @@ translated to `--apply` and `--ignore` to `--skip`.
 | kelir-perf   | extra, all | Next.js performance          |
 | kelir-gang   | extra, all | file grouping (codemod)      |
 
+## Quality umbrella
+
+`kelir-quality` runs the client-app sub-checks under one namespace, one
+aggregated report, and one `--strict` exit for CI:
+
+```
+node src/views/kelir/kelir-integration/scripts/kelir-quality.mjs \
+  [--strict] [--warn-only] [--json] [--root <dir>] [--ignore <s>]...
+```
+
+It aggregates `kelir-swr` (data/caching + loading UX) and `kelir-perf`
+(render/network). Sub-gates stay separate scripts; the umbrella only combines
+their exit codes. `--warn-only` drops `--strict` so WARN findings do not fail the
+run (ERRORs still do). Infra/server metrics are out of scope: this gate measures
+client/app code only.
+
 ## Shared flags
 
 | flag           | gates                                       | meaning                                                              |

@@ -1,31 +1,23 @@
 "use client";
 
 import MuiBox from "@mui/material/Box";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import { css } from "../kelir-kit/kit-create-css";
 import type { ContentProps } from "../kelir-kit/kit-layout-shell";
 
-// Kit internal breakpoint (MUI md, same as Sidebar); not a consumer number.
-const DESKTOP_QUERY = "(min-width: 900px)";
-
 // The only sealed app-shell scroll area (P1b STYLE.md): fills the remaining
 // space + internal vertical scroll + responsive padding from tokens (roomy on
-// desktop, tight on mobile; `compact?` forces tight, default `false`) +
-// background. SSR-safe: noSsr + defaultMatches (server + first render =
-// desktop, correct after mount - no hydration mismatch, Sidebar pattern).
-// No ...rest to the DOM and no style passthrough.
+// desktop >= 900px, tight on mobile; `compact?` forces tight, default `false`).
+// The background is translucent (color-mix) so the fixed ThemeAtmosphere layer
+// (z-index -1) shows through instead of being covered by an opaque surface.
+// SSR-safe: padding is pure CSS (responsive `sx`), so server and first client
+// render agree - no useMediaQuery, no hydration mismatch. No ...rest to the DOM
+// and no style passthrough.
 export function Content({
   children,
   compact = false,
   id,
   "aria-label": ariaLabel,
 }: ContentProps) {
-  const isDesktop = useMediaQuery(DESKTOP_QUERY, {
-    defaultMatches: true,
-    noSsr: true,
-  });
-  const padding =
-    compact || !isDesktop ? css.layout.space.sm : css.layout.space.lg;
   return (
     <MuiBox
       id={id}
@@ -35,8 +27,10 @@ export function Content({
         minWidth: 0,
         minHeight: 0,
         overflowY: "auto",
-        padding,
-        backgroundColor: css.colors.background,
+        padding: compact
+          ? css.layout.space.sm
+          : { xs: css.layout.space.sm, md: css.layout.space.lg },
+        backgroundColor: `color-mix(in srgb, ${css.colors.background} 80%, transparent)`,
       }}
     >
       {children}

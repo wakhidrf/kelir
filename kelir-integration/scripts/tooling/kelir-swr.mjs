@@ -10,6 +10,9 @@
 //   ERROR  mutate-key-mismatch    mutate("literal") targets a key no useSWR reads
 //   WARN   optimistic-no-rollback optimistic mutate (revalidate:false), no rollback
 //   WARN   search-no-keep-previous search/pagination key without keepPreviousData
+//   WARN   list-no-keep-previous   list/table key without keepPreviousData
+//   WARN   loading-null-no-skeleton SWR isLoading + `return null`, no Skeleton/Empty
+//   WARN   blocking-loading-overlay SWR + full-screen LoadingOverlay, no Skeleton
 //   WARN   no-config              useSWR without a config object
 //   WARN   focus-refetch          revalidateOnFocus:true -> refetch on every focus
 //   WARN   search-no-debounce     dynamic search key with no debounce
@@ -31,6 +34,7 @@ import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { allowReasonNear, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
+  blankComments,
   findProjectRoot,
   lineAt,
   listValue,
@@ -283,6 +287,9 @@ const metrics = {
   optimisticMutates: 0,
   keepPreviousData: 0,
   focusRefetch: 0,
+  listNoKeep: 0,
+  loadingNull: 0,
+  blockingOverlay: 0,
 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
@@ -302,6 +309,38 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   const fileHasDebounce = /debounce/i.test(text);
   const fileHasSearch = /\b(?:search|query|keyword|filter|term)\b/i.test(text);
+  // File-level loading-UX heuristics (code only: strings/comments blanked so a
+  // codeSnippet string cannot trip them). Only fire on real SWR consumers.
+  const code = blankComments(text);
+  const fileHasSwr = /\buseSWR\b/.test(code);
+  const fileHasIsLoading = /\bisLoading\b/.test(code);
+  const fileHasReturnNull = /\breturn\s+null\b/.test(code);
+  const fileHasSkeleton = /\b(?:Skeleton|Empty)\b/.test(code);
+  const fileHasLoadingOverlay = /\bLoadingOverlay\b/.test(code);
+  if (fileHasSwr && fileHasIsLoading && fileHasReturnNull && !fileHasSkeleton) {
+    metrics.loadingNull += 1;
+    push(
+      file,
+      text,
+      0,
+      "WARN",
+      "loading-null-no-skeleton",
+      "SWR isLoading path returns null with no Skeleton/Empty fallback",
+      "render the view's Skeleton (or Empty) while loading instead of returning null",
+    );
+  }
+  if (fileHasSwr && fileHasLoadingOverlay && !fileHasSkeleton) {
+    metrics.blockingOverlay += 1;
+    push(
+      file,
+      text,
+      0,
+      "WARN",
+      "blocking-loading-overlay",
+      "full-screen LoadingOverlay is the only loading UX on an SWR view",
+      "use a per-view Skeleton + keepPreviousData instead of a blocking overlay",
+    );
+  }
 
   // useSWR(...)
   const swrRe = /\buseSWR\b/g;
@@ -351,6 +390,26 @@ for (const file of files) {
         "search-no-keep-previous",
         "search/pagination key without keepPreviousData:true",
         "add keepPreviousData: true to avoid empty flashes and refetches while typing",
+      );
+    }
+
+    const isListKey =
+      /(list|table|items?|rows?|data|collection|results?)/i.test(keyExpr);
+    if (
+      isListKey &&
+      !isSearchKey &&
+      key.kind !== "static" &&
+      !/keepPreviousData\s*:\s*true/.test(cfgExpr)
+    ) {
+      metrics.listNoKeep += 1;
+      push(
+        file,
+        text,
+        m.index,
+        "WARN",
+        "list-no-keep-previous",
+        "list/table key without keepPreviousData:true",
+        "add keepPreviousData: true to avoid empty flashes on refetch/navigation",
       );
     }
 
@@ -497,6 +556,9 @@ const scope = {
   "optimistic mutate": metrics.optimisticMutates,
   keepPreviousData: metrics.keepPreviousData,
   "focus refetch": metrics.focusRefetch,
+  "list no keep": metrics.listNoKeep,
+  "loading null": metrics.loadingNull,
+  "blocking overlay": metrics.blockingOverlay,
 };
 
 rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
