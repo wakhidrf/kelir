@@ -3,14 +3,15 @@ import Box from "@mui/material/Box";
 import MuiInputBase from "@mui/material/InputBase";
 import { css } from "../kelir-kit/kit-create-css";
 import type { ComboboxProps } from "../kelir-kit/kit-forms-select";
+import {
+  convexShadow,
+  neumorphicBg,
+  surfaceBlur,
+  textPrimary,
+  textSecondary,
+} from "../kelir-kit/kit-surface-tokens";
 import { getInputStyle, inputRootSx } from "./input/input-styles";
 import { Label } from "./label";
-
-const convexShadow = css.shadows.convex;
-const neumorphicBg = css.colors.surface;
-const surfaceBlur = css.motion.blur.backdrop;
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
 
 export function Combobox({
   options,

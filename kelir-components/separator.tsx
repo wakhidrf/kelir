@@ -1,8 +1,7 @@
 import MuiDivider from "@mui/material/Divider";
 import { css } from "../kelir-kit/kit-create-css";
 import type { SeparatorProps } from "../kelir-kit/kit-data-display-data";
-
-const textSecondary = css.colors.textSecondary;
+import { textSecondary } from "../kelir-kit/kit-surface-tokens";
 
 // Sealed separator (P1c STYLE.md §6): MUI base for multi-platform; only
 // contract props — no ...rest to the DOM, no consumer style/sx/className/variant

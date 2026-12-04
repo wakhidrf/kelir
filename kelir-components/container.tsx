@@ -1,6 +1,7 @@
 import MuiBox from "@mui/material/Box";
 import { css } from "../kelir-kit/kit-create-css";
 import type { ContainerProps } from "../kelir-kit/kit-layout";
+import { MD_QUERY } from "../kelir-kit/kit-surface-tokens";
 
 const maxWidths = {
   sm: "640px",
@@ -22,9 +23,6 @@ const paddingBlocks = {
   none: "0",
   ...paddings,
 } as const;
-
-// Kit responsive breakpoint (single source: heroCollapse token 768px).
-const MD_QUERY = `@media (min-width: ${css.layout.breakpoints.heroCollapse})`;
 
 // Sealed page width container (P1b STYLE.md): maxWidth + auto margin +
 // gutter from the css.layout tokens. `paddingBlockMd?` = vertical breathing

@@ -2,9 +2,7 @@ import Box from "@mui/material/Box";
 import MuiCheckbox from "@mui/material/Checkbox";
 import { css } from "../kelir-kit/kit-create-css";
 import type { CheckboxProps } from "../kelir-kit/kit-forms-choice";
-
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
+import { textPrimary, textSecondary } from "../kelir-kit/kit-surface-tokens";
 
 // Binary choice sealed (Gel.2 STYLE.md §6): MUI-based; semantic `onChange`
 // (boolean, not event); label text slot owned by the kit. No ...rest,

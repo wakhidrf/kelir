@@ -4,12 +4,13 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import { css } from "../kelir-kit/kit-create-css";
 import type { DialogProps } from "../kelir-kit/kit-misc-overlay";
-
-const convexShadow = css.shadows.convex;
-const neumorphicBg = css.colors.surface;
-const surfaceBlur = css.motion.blur.backdrop;
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
+import {
+  convexShadow,
+  neumorphicBg,
+  surfaceBlur,
+  textPrimary,
+  textSecondary,
+} from "../kelir-kit/kit-surface-tokens";
 
 // Dialog sealed (P1c STYLE.md §6): MUI-based for multi-platform; contract
 // props only - no ...rest to the DOM, no consumer style/sx/className.
