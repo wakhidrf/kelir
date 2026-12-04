@@ -13,6 +13,7 @@
 //           `npm run kelir`.
 //   extra - non-UI tooling (kelir-swr, kelir-perf) + code hygiene
 //           (kelir-alias, kelir-bury, kelir-split, kelir-barrel). `npm run kelir:extra`.
+//   quality - client-app quality only (kelir-swr, kelir-perf). `npm run kelir:quality`.
 //   all   - every gate (default; backward compatible).
 //
 // `--only=<gate>` (repeatable) overrides the profile's selection; `--list`
@@ -95,13 +96,13 @@ const GATES = [
     id: "kelir-swr",
     file: "tooling/kelir-swr.mjs",
     checks: "SWR misuse",
-    profiles: ["extra", "all"],
+    profiles: ["extra", "quality", "all"],
   },
   {
     id: "kelir-perf",
     file: "tooling/kelir-perf.mjs",
     checks: "Next.js performance",
-    profiles: ["extra", "all"],
+    profiles: ["extra", "quality", "all"],
   },
   {
     id: "kelir-gang",
@@ -116,7 +117,7 @@ const GATES = [
   },
 ];
 
-const PROFILES = ["ui", "extra", "all"];
+const PROFILES = ["ui", "extra", "quality", "all"];
 
 const argv = process.argv.slice(2);
 const profileArg = argv

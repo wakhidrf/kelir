@@ -59,21 +59,21 @@ translated to `--apply` and `--ignore` to `--skip`.
 | kelir-perf   | extra, all | Next.js performance          |
 | kelir-gang   | extra, all | file grouping (codemod)      |
 
-## Quality umbrella
+## Quality profile & one-command check
 
-`kelir-quality` runs the client-app sub-checks under one namespace, one
-aggregated report, and one `--strict` exit for CI:
+`quality` is a profile of the same runner (client-app checks only — `kelir-swr`
+data/caching + loading UX, `kelir-perf` render/network):
 
 ```
-node src/views/kelir/kelir-integration/scripts/kelir-quality.mjs \
+node src/views/kelir/kelir-integration/scripts/kelir-all.mjs --profile=quality \
   [--strict] [--warn-only] [--json] [--root <dir>] [--ignore <s>]...
 ```
 
-It aggregates `kelir-swr` (data/caching + loading UX) and `kelir-perf`
-(render/network). Sub-gates stay separate scripts; the umbrella only combines
-their exit codes. `--warn-only` drops `--strict` so WARN findings do not fail the
-run (ERRORs still do). Infra/server metrics are out of scope: this gate measures
-client/app code only.
+`npm run kelir:quality` wraps it. For one aggregated CI exit across UI + quality
+
+- hygiene, use `npm run kelir:check` (= `kelir` + `kelir:quality` + `kelir:extra`).
+  `--warn-only` drops `--strict` so WARN findings do not fail the run (ERRORs still
+  do). Infra/server metrics are out of scope: these gates measure client/app code only.
 
 ## Shared flags
 
@@ -110,6 +110,13 @@ Suppressed findings are reported as `ALLOW` (never silent) with reason
 A line carrying `kelir-allow: <reason>` (or up to 2 lines above the finding,
 first 3 lines for split/barrel) downgrades a finding to `ALLOW`. A reason is
 required; `ALLOW` never fails `--strict`.
+
+## Gradual adoption
+
+New consumer? Run `npm run kelir:check` for the full picture, or start with
+`--warn-only` (WARN findings do not fail the build; ERRORs still do) and tighten
+later. Suppress a rule a project legitimately breaks via `.kelirrc` `warn`, or a
+single line via `kelir-allow: <reason>` — both surface as `ALLOW`, never silent.
 
 ## Antislop mirror
 
