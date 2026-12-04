@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import { CONFIG_REASON, loadConfig, suppressedBy } from "../kelir-config.mjs";
 import { parseAllowReason, printReport } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
-import { rel, walkSync } from "../shared/kelir-util.mjs";
+import { lineAt, rel, walkSync } from "../shared/kelir-util.mjs";
 
 // ui/ -> scripts/ -> kelir-integration/ -> kelir/ -> views/ -> src/ -> <project>
 const ROOT = join(
@@ -201,8 +201,6 @@ if (!existsSync(SRC)) {
   process.exit(2);
 }
 
-const lineAt = (src, idx) =>
-  idx < 0 ? 1 : src.slice(0, idx).split("\n").length;
 // `kelir-docs.ts` must not be treated as kit-internal just because of its name prefix.
 const inKit = (p) => p.startsWith(KELIR + sep);
 
