@@ -177,6 +177,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+### Codemods
+
+Two tooling codemods rewrite imports for you, both **dry-run by default** (add
+`--apply` to write, transactional with rollback):
+
+```bash
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-alias.mjs   # relative → @/
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs # delete barrels, rewrite importers
+```
+
 ### Rules of the road
 
 - You provide content, options, data, and handlers; the theme owns every visual.

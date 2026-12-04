@@ -39,3 +39,30 @@ barrels are not provided.
 3. Replace any `size="large"` / `"small"` with `lg` / `sm`.
 4. Change `Select` `onChange` handlers to accept the value directly.
 5. Run `npm run kelir` and `npm run kelir:extra` to confirm the contract gates pass.
+
+## Codemods (dry-run → apply)
+
+Two tooling codemods rewrite imports for you. Both are **dry-run by default**
+(they only print a plan and exit non-zero when work is pending); add `--apply`
+to write changes. `--apply` is transactional: a mid-run failure rolls every
+edit back, so the tree is left exactly as it was.
+
+```bash
+# 1. See what would change (no writes)
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-alias.mjs
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs
+
+# 2. Apply when the plan looks right
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-alias.mjs --apply
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs --apply
+```
+
+- **`kelir-alias --apply`** rewrites every relative import (`./`, `../`) under
+  `src/` to the `@/` alias. The kit at `src/views/kelir` is exempt (it uses
+  relative imports internally by design).
+- **`kelir-barrel --apply`** deletes barrel files (`index.*` and pure
+  re-export files) and rewrites importers to the concrete file each symbol came
+  from. It is conservative: a barrel that uses `export *`, a default export, or
+  a namespace import is left in place and reported for a manual fix.
+
+Re-run the gates (`npm run kelir:extra`) after applying to confirm a clean tree.

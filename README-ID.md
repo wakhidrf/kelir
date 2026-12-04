@@ -177,6 +177,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+### Codemod
+
+Dua codemod tooling menulis ulang impor untuk Anda, keduanya **dry-run secara
+bawaan** (tambahkan `--apply` untuk menulis, transaksional dengan rollback):
+
+```bash
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-alias.mjs   # relatif → @/
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs # hapus barrel, tulis ulang importer
+```
+
 ### Aturan main
 
 - Anda mengisi konten, opsi, data, dan handler; tema memiliki semua visual.
