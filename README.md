@@ -133,6 +133,50 @@ export default function Example() {
 
 Import the concrete file inside the component folder (for example `button/button`); barrels are not provided.
 
+### Recipes
+
+Copy-paste starting points (all values are kit tokens, no raw CSS):
+
+**Responsive hero** — centered on mobile, split row on desktop, no raw media query:
+
+```tsx
+import { Stack } from "@/views/kelir/kelir-components/stack/stack";
+import { Typography } from "@/views/kelir/kelir-components/typography/typography";
+
+export function Hero() {
+  return (
+    <Stack
+      direction="column"
+      directionMd="row"
+      align="center"
+      alignMd="start"
+      justify="center"
+      justifyMd="space-between"
+      gap="lg"
+      minHeight="screen"
+    >
+      <Typography variant="hero">Your headline</Typography>
+      <Typography variant="body-md">Supporting copy.</Typography>
+    </Stack>
+  );
+}
+```
+
+**App shell** — `Content` is translucent, so the active `ThemeAtmosphere` shows through:
+
+```tsx
+import { Shell } from "@/views/kelir/kelir-components/shell";
+import { Content } from "@/views/kelir/kelir-components/content";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <Shell>
+      <Content>{children}</Content>
+    </Shell>
+  );
+}
+```
+
 ### Rules of the road
 
 - You provide content, options, data, and handlers; the theme owns every visual.

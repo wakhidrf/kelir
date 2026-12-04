@@ -133,6 +133,50 @@ export default function Contoh() {
 
 Impor file konkret di dalam folder komponen (misalnya `button/button`); barrel tidak disediakan.
 
+### Resep
+
+Titik awal siap-tempel (semua nilai token kit, tanpa CSS mentah):
+
+**Hero responsif** — pusat di ponsel, baris terbagi di desktop, tanpa media query mentah:
+
+```tsx
+import { Stack } from "@/views/kelir/kelir-components/stack/stack";
+import { Typography } from "@/views/kelir/kelir-components/typography/typography";
+
+export function Hero() {
+  return (
+    <Stack
+      direction="column"
+      directionMd="row"
+      align="center"
+      alignMd="start"
+      justify="center"
+      justifyMd="space-between"
+      gap="lg"
+      minHeight="screen"
+    >
+      <Typography variant="hero">Judul utama</Typography>
+      <Typography variant="body-md">Teks pendukung.</Typography>
+    </Stack>
+  );
+}
+```
+
+**App shell** — `Content` tembus, jadi `ThemeAtmosphere` aktif terlihat:
+
+```tsx
+import { Shell } from "@/views/kelir/kelir-components/shell";
+import { Content } from "@/views/kelir/kelir-components/content";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <Shell>
+      <Content>{children}</Content>
+    </Shell>
+  );
+}
+```
+
 ### Aturan main
 
 - Anda mengisi konten, opsi, data, dan handler; tema memiliki semua visual.
