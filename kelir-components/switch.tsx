@@ -2,8 +2,7 @@ import Box from "@mui/material/Box";
 import MuiSwitch from "@mui/material/Switch";
 import { css } from "../kelir-kit/kit-create-css";
 import type { SwitchProps } from "../kelir-kit/kit-forms-choice";
-
-const textPrimary = css.colors.textPrimary;
+import { textPrimary } from "../kelir-kit/kit-surface-tokens";
 
 // Sealed switch (Gel.2 STYLE.md §6): MUI base; `onChange` semantics
 // (boolean); text slot label owned by the kit. No ...rest, no consumer style.

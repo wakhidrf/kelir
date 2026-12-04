@@ -5,8 +5,8 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import Box from "@mui/material/Box";
 import type { AccordionProps } from "../kelir-kit/kit-actions";
 import { css } from "../kelir-kit/kit-create-css";
+import { textPrimary } from "../kelir-kit/kit-surface-tokens";
 
-const textPrimary = css.colors.textPrimary;
 const onPrimary = css.on.primary;
 
 // Accordion sealed (Gel.3c-6 STYLE.md §6): `summary` text slot, `details`

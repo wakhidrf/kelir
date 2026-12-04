@@ -38,8 +38,10 @@ Project Kelir gratis dan sumber terbuka. Jika ia menghemat waktu Anda, boleh mem
 Next.js dengan TypeScript, plus paket inti berikut:
 
 ```bash
-npm install @emotion/react @emotion/styled @mui/material @mui/icons-material
+npm install @emotion/react @emotion/styled @mui/material @mui/icons-material animejs@^4
 ```
+
+animejs@4 diperlukan untuk motion tema dan komponen.
 
 ### Tambahkan Kelir sebagai submodule
 
@@ -58,8 +60,10 @@ Taruh `KelirProvider` di root layout. Bawaannya tema bersifat server-driven: lay
 // src/app/layout.tsx (Server Component)
 import { cookies } from "next/headers";
 import { KelirProvider } from "@/views/kelir/kelir-provider";
-import { THEME_COOKIE } from "@/views/kelir/kelir-styles";
-import type { Theme } from "@/views/kelir/kelir-types";
+import { ThemeAtmosphere } from "@/views/kelir/kelir-kit/theme-atmosphere";
+import { ThemeMotion } from "@/views/kelir/kelir-kit/theme-motion";
+import { THEME_COOKIE } from "@/views/kelir/kelir-design/kelir-styles";
+import type { Theme } from "@/views/kelir/kelir-kit/kit-provider";
 
 export default async function RootLayout({
   children,
@@ -73,12 +77,18 @@ export default async function RootLayout({
   return (
     <html lang="id" data-kelir-theme={theme} suppressHydrationWarning>
       <body>
-        <KelirProvider defaultTheme={theme}>{children}</KelirProvider>
+        <KelirProvider defaultTheme={theme}>
+          <ThemeAtmosphere />
+          <ThemeMotion />
+          {children}
+        </KelirProvider>
       </body>
     </html>
   );
 }
 ```
+
+ThemeAtmosphere dan ThemeMotion diwajibkan oleh kelir-plant; keduanya memanggil useKelir() dan harus dirender di dalam KelirProvider.
 
 Simpan pilihan itu dengan Server Action yang menulis cookie:
 
@@ -87,8 +97,8 @@ Simpan pilihan itu dengan Server Action yang menulis cookie:
 "use server";
 
 import { cookies } from "next/headers";
-import { THEME_COOKIE } from "@/views/kelir/kelir-styles";
-import type { Theme } from "@/views/kelir/kelir-types";
+import { THEME_COOKIE } from "@/views/kelir/kelir-design/kelir-styles";
+import type { Theme } from "@/views/kelir/kelir-kit/kit-provider";
 
 export async function persistThemeCookie(theme: Theme) {
   const cookieStore = await cookies();
@@ -109,8 +119,8 @@ export async function persistThemeCookie(theme: Theme) {
 Impor langsung dari kit dan tata letak dengan primitif kit, bukan `div` ber-style:
 
 ```tsx
-import { Button } from "@/views/kelir/kelir-components/button";
-import { Stack } from "@/views/kelir/kelir-components/stack";
+import { Button } from "@/views/kelir/kelir-components/button/button";
+import { Stack } from "@/views/kelir/kelir-components/stack/stack";
 
 export default function Contoh() {
   return (
@@ -119,6 +129,62 @@ export default function Contoh() {
     </Stack>
   );
 }
+```
+
+Impor file konkret di dalam folder komponen (misalnya `button/button`); barrel tidak disediakan.
+
+### Resep
+
+Titik awal siap-tempel (semua nilai token kit, tanpa CSS mentah):
+
+**Hero responsif** — pusat di ponsel, baris terbagi di desktop, tanpa media query mentah:
+
+```tsx
+import { Stack } from "@/views/kelir/kelir-components/stack/stack";
+import { Typography } from "@/views/kelir/kelir-components/typography/typography";
+
+export function Hero() {
+  return (
+    <Stack
+      direction="column"
+      directionMd="row"
+      align="center"
+      alignMd="start"
+      justify="center"
+      justifyMd="space-between"
+      gap="lg"
+      minHeight="screen"
+    >
+      <Typography variant="hero">Judul utama</Typography>
+      <Typography variant="body-md">Teks pendukung.</Typography>
+    </Stack>
+  );
+}
+```
+
+**App shell** — `Content` tembus, jadi `ThemeAtmosphere` aktif terlihat:
+
+```tsx
+import { Shell } from "@/views/kelir/kelir-components/shell";
+import { Content } from "@/views/kelir/kelir-components/content";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <Shell>
+      <Content>{children}</Content>
+    </Shell>
+  );
+}
+```
+
+### Codemod
+
+Dua codemod tooling menulis ulang impor untuk Anda, keduanya **dry-run secara
+bawaan** (tambahkan `--apply` untuk menulis, transaksional dengan rollback):
+
+```bash
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-alias.mjs   # relatif → @/
+node src/views/kelir/kelir-integration/scripts/tooling/kelir-barrel.mjs # hapus barrel, tulis ulang importer
 ```
 
 ### Aturan main

@@ -11,10 +11,8 @@ export const gaps = {
   "4xl": css.layout.space["4xl"],
 } as const;
 
-// Kit responsive thresholds (single source: layout tokens) - `mobile` 600px for
-// `columnsSm`, `heroCollapse` 768px for `columnsMd`. The md rule is written
-// after sm so it wins when both match.
-export const SM_QUERY = `@media (min-width: ${css.layout.breakpoints.mobile})`;
+// Kit responsive threshold (single source: layout tokens) - `heroCollapse` 768px
+// for `columnsMd`.
 export const MD_QUERY = `@media (min-width: ${css.layout.breakpoints.heroCollapse})`;
 
 export const columnsCss = (n: number) => `repeat(${n}, minmax(0, 1fr))`;

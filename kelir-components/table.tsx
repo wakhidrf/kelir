@@ -6,9 +6,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import { css } from "../kelir-kit/kit-create-css";
 import type { TableProps } from "../kelir-kit/kit-data-display-data";
-
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
+import { textPrimary, textSecondary } from "../kelir-kit/kit-surface-tokens";
 
 // One notch tighter: dense tables (many columns) without changing the kit's
 // color/anti-aliasing tokens. Size test: a six-column data table at desktop

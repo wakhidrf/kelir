@@ -53,5 +53,3 @@ export const layout: KelirLayoutTokens = {
     toast: "500",
   },
 } as const;
-
-export type LayoutSpaceName = keyof KelirSpace;

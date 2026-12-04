@@ -4,9 +4,7 @@ import MuiRadio from "@mui/material/Radio";
 import MuiRadioGroup from "@mui/material/RadioGroup";
 import { css } from "../kelir-kit/kit-create-css";
 import type { RadioGroupProps } from "../kelir-kit/kit-forms-select";
-
-const textPrimary = css.colors.textPrimary;
-const textSecondary = css.colors.textSecondary;
+import { textPrimary, textSecondary } from "../kelir-kit/kit-surface-tokens";
 
 // Sealed single choice (Gel.2 STYLE.md §6): MUI base; `onChange` semantics
 // (string); option label/value owned by the kit. No ...rest, no consumer style.

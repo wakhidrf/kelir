@@ -37,6 +37,11 @@ export interface StackProps {
     | "screen";
   align?: "start" | "center" | "end" | "stretch";
   justify?: "start" | "center" | "end" | "space-between";
+  // Alignment at widths >= 768px (token heroCollapse); none = `align`/`justify`
+  // apply at all widths (legacy behavior). Lets a hero be centered on mobile and
+  // start-aligned on desktop without raw CSS.
+  alignMd?: "start" | "center" | "end" | "stretch";
+  justifyMd?: "start" | "center" | "end" | "space-between";
   wrap?: boolean;
   id?: string;
   "aria-label"?: string;

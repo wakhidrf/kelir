@@ -2,7 +2,7 @@
 //
 //   node src/views/kelir/kelir-integration/scripts/kelir-all.mjs [--profile=ui|extra|all]
 //                                              [--only=<gate>]... [--list]
-//                                              [--strict] [--fix] [--scope=views,app]
+//                                              [--strict] [--warn-only] [--fix] [--scope=views,app]
 //
 // `npm run kelir` used to chain the gates with `&&`, so the first red gate
 // hid the rest. This runner runs the selected gates in order, prints every
@@ -13,14 +13,17 @@
 //           `npm run kelir`.
 //   extra - non-UI tooling (kelir-swr, kelir-perf) + code hygiene
 //           (kelir-alias, kelir-bury, kelir-split, kelir-barrel). `npm run kelir:extra`.
+//   quality - client-app quality only (kelir-swr, kelir-perf). `npm run kelir:quality`.
 //   all   - every gate (default; backward compatible).
 //
 // `--only=<gate>` (repeatable) overrides the profile's selection; `--list`
 // prints the gate order without running. Arguments are forwarded to every
 // gate, so gate flags work unchanged (`--fix`, `--dry-run`, `--scope=`, ...).
 //
-// The runner always adds `--strict`: a gate without it prints FAIL and still
-// exits 0, which would make the summary disagree with the report above it.
+// The runner always adds `--strict` so the summary agrees with each report: a
+// gate without it prints FAIL and still exits 0, which would make the summary
+// disagree with the report above it. `--warn-only` is the opt-out: it drops
+// `--strict` so WARN findings do not fail the aggregate run (ERRORs still do).
 //
 // No dependencies.
 import { spawnSync } from "node:child_process";
@@ -93,13 +96,13 @@ const GATES = [
     id: "kelir-swr",
     file: "tooling/kelir-swr.mjs",
     checks: "SWR misuse",
-    profiles: ["extra", "all"],
+    profiles: ["extra", "quality", "all"],
   },
   {
     id: "kelir-perf",
     file: "tooling/kelir-perf.mjs",
     checks: "Next.js performance",
-    profiles: ["extra", "all"],
+    profiles: ["extra", "quality", "all"],
   },
   {
     id: "kelir-gang",
@@ -114,7 +117,7 @@ const GATES = [
   },
 ];
 
-const PROFILES = ["ui", "extra", "all"];
+const PROFILES = ["ui", "extra", "quality", "all"];
 
 const argv = process.argv.slice(2);
 const profileArg = argv
@@ -125,9 +128,20 @@ const only = argv
   .map((a) => a.slice("--only=".length));
 const forward = argv.filter(
   (a) =>
-    !a.startsWith("--only=") && !a.startsWith("--profile=") && a !== "--list",
+    !a.startsWith("--only=") &&
+    !a.startsWith("--profile=") &&
+    a !== "--list" &&
+    a !== "--warn-only",
 );
-if (!forward.includes("--strict")) forward.push("--strict");
+const warnOnly = argv.includes("--warn-only");
+if (warnOnly) {
+  // Warnings must not fail the aggregate: drop any --strict so gates exit 0 on
+  // WARN-only findings (ERRORs still exit 1).
+  const i = forward.indexOf("--strict");
+  if (i >= 0) forward.splice(i, 1);
+} else if (!forward.includes("--strict")) {
+  forward.push("--strict");
+}
 
 if (profileArg && !PROFILES.includes(profileArg)) {
   console.error(`kelir-all: unknown profile '${profileArg}'.`);
@@ -169,6 +183,7 @@ const results = [];
 console.log(`${BOLD}kelir-all v${TOOLS_VERSION}${RESET}`);
 console.log(
   `Profile: ${profile} (${selected.length} gate(s))` +
+    (warnOnly ? " [warn-only]" : "") +
     (forward.length > 0 ? ` with ${forward.join(" ")}` : "") +
     ".",
 );
