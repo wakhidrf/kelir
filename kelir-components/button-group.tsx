@@ -23,6 +23,10 @@ export function ButtonGroup({
         color: css.colors.textPrimary,
         fontFamily: "inherit",
         gap: css.layout.space.sm,
+        "& .MuiButton-root": {
+          color: css.colors.textPrimary,
+          backgroundColor: css.colors.surface,
+        },
       }}
     >
       {children}
