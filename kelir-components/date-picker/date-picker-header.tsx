@@ -36,7 +36,7 @@ export function CalendarHeader({
         type="button"
         aria-label="Previous month"
         onClick={() => onChangeMonth(-1)}
-        style={navButtonStyle}
+        sx={navButtonStyle}
       >
         ‹
       </Box>
@@ -48,7 +48,7 @@ export function CalendarHeader({
           onClick={() =>
             setPickerMode((m) => (m === "months" ? "days" : "months"))
           }
-          style={modeButtonStyle}
+          sx={modeButtonStyle}
         >
           {MONTHS[month]} ▾
         </Box>
@@ -59,7 +59,7 @@ export function CalendarHeader({
           onClick={() =>
             setPickerMode((m) => (m === "years" ? "days" : "years"))
           }
-          style={modeButtonStyle}
+          sx={modeButtonStyle}
         >
           {year} ▾
         </Box>
@@ -69,7 +69,7 @@ export function CalendarHeader({
         type="button"
         aria-label="Next month"
         onClick={() => onChangeMonth(1)}
-        style={navButtonStyle}
+        sx={navButtonStyle}
       >
         ›
       </Box>

@@ -42,8 +42,7 @@ export function Button({
       aria-describedby={ariaDescribedby}
       startIcon={startIcon}
       endIcon={endIcon}
-      style={getStyles()}
-      sx={getButtonSx(variant, size)}
+      sx={{ ...getStyles(), ...getButtonSx(variant, size) }}
     >
       {children}
       {endContent ? (

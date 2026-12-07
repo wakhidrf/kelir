@@ -45,8 +45,7 @@ export function Combobox({
               placeholder={placeholder}
               fullWidth
               {...inputRootProps}
-              style={getInputStyle("md")}
-              sx={inputRootSx}
+              sx={{ ...getInputStyle("md"), ...inputRootSx }}
             />
           </Box>
         );

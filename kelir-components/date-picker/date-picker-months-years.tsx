@@ -36,7 +36,7 @@ export function MonthsView({
             onSetMonthYear(index, year);
             setPickerMode("days");
           }}
-          style={getOptionButtonStyle(index === month)}
+          sx={getOptionButtonStyle(index === month)}
         >
           {name.slice(0, 3)}
         </Box>
@@ -83,7 +83,7 @@ export function YearsView({
             onSetMonthYear(month, y);
             setPickerMode("days");
           }}
-          style={getOptionButtonStyle(y === year)}
+          sx={getOptionButtonStyle(y === year)}
         >
           {y}
         </Box>

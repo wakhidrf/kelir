@@ -34,7 +34,7 @@ export function NativeSelect({
         // (Gel.2 finding on Checkbox/Switch). NativeSelect renders its own
         // <select>; aria on the root is enough for the listbox role.
         aria-label={ariaLabel ?? label}
-        input={<MuiInputBase fullWidth style={getControlSurfaceStyle(size)} />}
+        input={<MuiInputBase fullWidth sx={getControlSurfaceStyle(size)} />}
         sx={{
           "&.Mui-focused": {
             "& .MuiInputBase-root": {
