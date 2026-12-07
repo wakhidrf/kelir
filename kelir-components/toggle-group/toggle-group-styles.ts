@@ -34,7 +34,7 @@ export function buttonSx(joined: boolean, size: KitSize) {
     fontSize: "14px",
     textTransform: "none",
     borderRadius: joined ? 0 : css.radius.button,
-    color: joined ? css.colors.textSecondary : css.colors.textPrimary,
+    color: joined ? css.colors.textPrimary : css.colors.textPrimary,
     backgroundColor: joined ? "transparent" : css.colors.surface,
     ...(joined
       ? {

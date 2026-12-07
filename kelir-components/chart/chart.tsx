@@ -4,6 +4,7 @@ import type { ChartProps } from "../../kelir-kit/kit-data-display-data";
 import { BarChart } from "./chart-bar";
 import { ChartLegend } from "./chart-legend";
 import { LineChart } from "./chart-line";
+import { RadialChart } from "./chart-radial";
 import { convexShadow, neumorphicBg, textPrimary } from "./chart-styles";
 import { getSeriesLabel, getValue } from "./chart-utils";
 
@@ -61,7 +62,9 @@ export function Chart<TDatum extends object = ChartRow>({
         </Box>
       )}
       <Box sx={{ position: "relative", height: 180 }}>
-        {type === "bar" ? (
+        {type === "radial" ? (
+          <RadialChart value={allValues[0] ?? 0} max={maxValue} />
+        ) : type === "bar" ? (
           <BarChart
             rows={rows}
             seriesKeys={seriesKeys}

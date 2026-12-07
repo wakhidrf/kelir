@@ -55,7 +55,11 @@ export interface TypographyProps {
   // variant's default color. Subset of KitIdentity (text-tone roles).
   tone?: Extract<
     KitIdentity,
-    "primary" | "secondary" | "brand-accent" | "brand-ink"
+    | "primary"
+    | "secondary"
+    | "secondary-accessible"
+    | "brand-accent"
+    | "brand-ink"
   >;
   // Identity font: text = the active theme's font (default), brand = the
   // brand font registered via KelirProvider.brandFont.

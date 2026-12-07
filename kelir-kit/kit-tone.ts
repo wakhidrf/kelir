@@ -28,4 +28,5 @@ export type KitIdentity =
   | "inherit"
   | "brand-accent"
   | "brand-ink"
-  | "muted";
+  | "muted"
+  | "secondary-accessible";

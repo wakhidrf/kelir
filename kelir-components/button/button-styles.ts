@@ -57,7 +57,7 @@ export function getButtonStyles(
   };
 
   if (isPrimary) {
-    base.background = css.control.background;
+    base.background = `var(--kelir-brand-accent, ${css.control.background})`;
     base.border = "1px solid transparent";
     base.boxShadow = convexShadow;
     base.color = css.on.primary;

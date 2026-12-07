@@ -22,6 +22,8 @@ export function styleFor(
   const style: React.CSSProperties = { ...variantStyles[variant] };
   if (tone === "primary") style.color = css.colors.textPrimary;
   else if (tone === "secondary") style.color = css.colors.textSecondary;
+  else if (tone === "secondary-accessible")
+    style.color = css.colors.textPrimary;
   else if (tone === "brand-accent")
     style.color = "var(--kelir-brand-accent, inherit)";
   else if (tone === "brand-ink")
