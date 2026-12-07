@@ -115,6 +115,12 @@ const GATES = [
     applyFlag: "--apply",
     skipFlag: "--skip",
   },
+  {
+    id: "kelir-migration-check",
+    file: "tooling/kelir-migration-check.mjs",
+    checks: "old import paths",
+    profiles: ["extra", "all"],
+  },
 ];
 
 const PROFILES = ["ui", "extra", "quality", "all"];
