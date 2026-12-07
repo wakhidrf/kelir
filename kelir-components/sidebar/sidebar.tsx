@@ -33,6 +33,11 @@ export function Sidebar({
   const resolved =
     mode === "auto" ? (!mounted || isDesktop ? "docked" : "overlay") : mode;
 
+  const resolvedTriggerVariant =
+    triggerVariant === "none" && mode === "auto" && resolved === "overlay"
+      ? "hamburger"
+      : triggerVariant;
+
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);
   const overlayOpen = open ?? uncontrolled;
   const presence = usePresence(overlayOpen, 220);
@@ -57,7 +62,7 @@ export function Sidebar({
         footer={footer}
         overlayOpen={presence}
         overlayHeight={overlayHeight}
-        triggerVariant={triggerVariant}
+        triggerVariant={resolvedTriggerVariant}
         id={id}
         ariaLabel={ariaLabel}
         mounted={mounted}

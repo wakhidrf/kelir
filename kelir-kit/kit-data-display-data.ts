@@ -22,7 +22,7 @@ export interface ChartProps<TDatum extends object = Record<string, unknown>> {
   data: TDatum[];
   categories: string[];
   dataKey: string;
-  type?: "bar" | "line" | "area";
+  type?: "bar" | "line" | "area" | "radial";
   title?: string;
 }
 
