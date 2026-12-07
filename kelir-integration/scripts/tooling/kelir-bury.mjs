@@ -44,7 +44,7 @@ const SRC = join(ROOT, "src");
 const KIT = join(SRC, "views", "kelir");
 const GENERATED = new Set([join(SRC, "views", "kelir-docs.ts")]);
 const RUN_TSC = process.argv.includes("--tsc");
-const FIX = process.argv.includes("--fix");
+const FIX = process.argv.includes("--fix") || process.argv.includes("--apply");
 // --ignore <s> (repeatable): skip files/dirs whose path contains s.
 const IGNORE = listValue(process.argv.slice(2), "--ignore");
 
