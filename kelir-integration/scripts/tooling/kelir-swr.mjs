@@ -607,15 +607,27 @@ if (APPLY) {
   }
 }
 
+const applied = APPLY && !applyError;
+const status = applyError ? "FAIL" : applied ? "OK" : failed ? "FAIL" : "OK";
+
 rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
 printReport({
   gate: "kelir-swr",
   version: TOOLS_VERSION,
-  status: failed ? "FAIL" : "OK",
-  counts: { error: errors, warn: warns, allow: allows },
+  status,
+  counts: {
+    error: applied ? 0 : errors,
+    warn: warns,
+    allow: allows,
+    ...(fixedCount > 0 ? { fixed: fixedCount } : {}),
+  },
   rows,
   emptyText: "(no SWR issues detected)",
-  scope,
+  scope: {
+    ...scope,
+    "files fixed": fixedCount,
+    mode: APPLY ? "apply" : "dry-run",
+  },
   json: JSON_OUT,
 });
 
