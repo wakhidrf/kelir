@@ -22,7 +22,7 @@ export function Marker({
   };
 
   return (
-    <MuiBox id={id} aria-label={ariaLabel} style={container}>
+    <MuiBox id={id} aria-label={ariaLabel} sx={container}>
       {variant === "status" && (
         <MuiBox
           component="span"

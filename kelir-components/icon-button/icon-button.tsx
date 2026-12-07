@@ -45,8 +45,8 @@ export function IconButton({
       id={id}
       aria-label={ariaLabel}
       aria-describedby={ariaDescribedby}
-      style={getIconButtonStyles({ variant, shape, size })}
       sx={{
+        ...getIconButtonStyles({ variant, shape, size }),
         // Icon ~16px (xs) / ~18px (sm) / ~28px (lg..3xl); md without rule = MUI default.
         ...(size === "md"
           ? null

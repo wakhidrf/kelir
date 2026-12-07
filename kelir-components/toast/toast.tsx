@@ -59,7 +59,7 @@ export function Toast({
       autoHideDuration={autoHideDuration}
       id={id}
       aria-label={ariaLabel}
-      style={stacked ? stackedSnackbarStyle : undefined}
+      sx={stacked ? stackedSnackbarStyle : undefined}
     >
       <SnackbarContent
         message={

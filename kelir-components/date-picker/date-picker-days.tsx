@@ -51,7 +51,7 @@ export function DaysView({
             key={cell.key}
             type="button"
             onClick={() => onSelectDay(day)}
-            style={getDayButtonStyle(day, value, year, month, today)}
+            sx={getDayButtonStyle(day, value, year, month, today)}
           >
             {day}
           </Box>

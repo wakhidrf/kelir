@@ -46,16 +46,14 @@ export function Select({
         displayEmpty
         id={id}
         aria-label={ariaLabel ?? label}
-        input={<KelirSelectInput style={getControlSurfaceStyle(size)} />}
-        style={width ? { width } : undefined}
+        input={<KelirSelectInput sx={getControlSurfaceStyle(size)} />}
+        sx={{ ...getSelectSx(size), ...(width ? { width } : {}) }}
         renderValue={(v) =>
           v === "" ? (
             <Box component="span">{placeholder ?? selectedLabel ?? ""}</Box>
           ) : (
             ((selectedLabel ?? v) as string)
-          )
-        }
-        sx={getSelectSx(size)}
+          )}
         onOpen={() => {
           if (anchorRef.current) {
             setMenuWidth(anchorRef.current.getBoundingClientRect().width);
@@ -67,8 +65,7 @@ export function Select({
           <MenuItem
             key={option.value}
             value={option.value}
-            style={getMenuItemStyle()}
-            sx={getMenuItemSx()}
+            sx={{ ...getMenuItemStyle(), ...getMenuItemSx() }}
           >
             {option.label}
           </MenuItem>

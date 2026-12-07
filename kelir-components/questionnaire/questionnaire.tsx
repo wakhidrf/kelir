@@ -1,5 +1,6 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import type { QuestionnaireProps } from "../../kelir-kit/kit-questionnaire";
 import { QuestionnaireComplete } from "./questionnaire-complete";
 import { QuestionnaireItem } from "./questionnaire-item";
@@ -45,9 +46,9 @@ export function Questionnaire({
   } = state;
 
   return (
-    <div style={questionnaireSurfaceStyle}>
+      <Box component="div" sx={questionnaireSurfaceStyle}>
       {total === 0 ? (
-        <div style={questionnaireEmptyStyle}>No questions to display.</div>
+        <Box component="div" sx={questionnaireEmptyStyle}>No questions to display.</Box>
       ) : completed ? (
         <QuestionnaireComplete
           answeredCount={answeredCount}
@@ -80,6 +81,6 @@ export function Questionnaire({
           </>
         )
       )}
-    </div>
+    </Box>
   );
 }

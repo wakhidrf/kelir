@@ -35,8 +35,7 @@ export function Input({
       disabled={disabled}
       id={id}
       aria-label={ariaLabel}
-      style={getInputStyle(size)}
-      sx={inputRootSx}
+      sx={{ ...inputRootSx, ...getInputStyle(size) }}
     />
   );
 }
