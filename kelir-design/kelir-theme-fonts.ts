@@ -2,7 +2,7 @@
 // kelir-styles.ts (SRP, <= 100 lines); the @font-face table itself lives in
 // ./kelir-theme-font-faces, and kelir-styles.ts composes both into the sheet.
 //
-// The stacks come from kelir-dev/design/<theme>.md. Every theme sets its mono
+// The stacks come from the design spec per theme. Every theme sets its mono
 // face to JetBrains Mono; only four add a display face on top of it.
 
 import type { Theme } from "../kelir-kit/kit-provider";
