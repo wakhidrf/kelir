@@ -1,0 +1,362 @@
+{
+  "version": "v7",
+  "generated": "2026-12-07",
+  "componentCount": 87,
+  "components": [
+    {
+      "n": "Accordion",
+      "p": "summary, details (konten: teks atau elemen), expanded?, defaultExpanded?, onChange?, disabled?, active? (ringkasan aktif: latar primary, teks on-primary, bayang concave)"
+    },
+    {
+      "n": "Alert",
+      "p": "title, children, tone (error\\|warning\\|info\\|success), onClose"
+    },
+    {
+      "n": "AlertDialog",
+      "p": "open, title, description, cancelText, confirmText, onCancel, onConfirm"
+    },
+    {
+      "n": "AspectRatio",
+      "p": "ratio, plain? (tanpa permukaan kit untuk logo/ilustrasi, default false), maxWidth? (batas lebar px), maxWidthMobileVw? (batas lebar vw di bawah 600px), children"
+    },
+    {
+      "n": "Attachment",
+      "p": "name, size, type, url, status (uploading\\|success\\|error\\|idle), progress, onRemove"
+    },
+    {
+      "n": "Avatar",
+      "p": "src?, alt?, fallbackText?, size? (small\\|medium\\|large\\|xl\\|2xl\\|3xl → 32/40/48/96/128/160 px), frame? (logo berbingkai: latar surface + ring primary tebal + padding; default false), color?/borderColor? (swatch fill/ring; default primary/strong)"
+    },
+    {
+      "n": "Swatch",
+      "p": "color, borderColor?, size? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl → 20/28/32/40/48/56/64 px), id?, aria-label? (chip warna; tanpa ikon/avatar)"
+    },
+    {
+      "n": "Badge",
+      "p": "children: string, variant? (primary\\|secondary\\|destructive\\|outline, default primary)"
+    },
+    {
+      "n": "Breadcrumb",
+      "p": "items: {label, href?, active?}[]"
+    },
+    {
+      "n": "Bubble",
+      "p": "variant (sent\\|received), align (start\\|end), reactions, collapsible, children"
+    },
+    {
+      "n": "Button",
+      "p": "children: string, startIcon?/endIcon? (ikon Kelir), endContent? (simpul ujung baris, dorong kanan; bebas font-size slot ikon), variant (primary\\|secondary\\|destructive\\|outline\\|ghost), align? (start\\|center\\|end, default center), size? (sm\\|md\\|lg, default md = hari ini; sm = padding rapat + ikon 18px, lg = lega + ikon 28px), onClick, type (button\\|submit, default button; reset disengaja tidak ada → kelir-request), form? (id <form> luar; submit native + validasi), disabled"
+    },
+    {
+      "n": "IconButton",
+      "p": "icon (wajib), aria-label (wajib), variant?, shape? (rounded\\|circle\\|square, default rounded), size? (sm\\|md\\|lg, default md = hari ini; sm = padding 6 + ikon 18px, lg = padding 14 + ikon 28px), onClick, disabled, type?"
+    },
+    {
+      "n": "Icon",
+      "p": "children (elemen ikon, ReactElement), tone? (inherit\\|primary\\|secondary\\|accent, default inherit), size? (sm\\|md\\|lg, default md = 20px; sm 16px, lg 28px), id?, aria-label? (tanpa label = dekoratif, aria-hidden milik kit)"
+    },
+    {
+      "n": "ButtonGroup",
+      "p": "children (tombol Kelir), disabled?"
+    },
+    {
+      "n": "Calendar",
+      "p": "value, onChange"
+    },
+    {
+      "n": "Card",
+      "p": "title, subtitle, headerActions, headerAlign? (start\\|center\\|end, default start; judul + subjudul), scrollable? (isi scroll internal, header/footer tetap; default false), fill? (stretch ke tinggi baris grid; default false), overflow? (hidden\\|visible, default hidden; kartu scrollable tetap memotong), flag? (danger\\|warn; strip status absolut di sisi kartu, default tanpa strip), footer, children"
+    },
+    {
+      "n": "Carousel",
+      "p": "items, autoPlay, interval"
+    },
+    {
+      "n": "Chart",
+      "p": "data, categories, dataKey, type (bar\\|line\\|area), title"
+    },
+    {
+      "n": "Checkbox",
+      "p": "checked, defaultChecked, onChange, label, disabled"
+    },
+    {
+      "n": "Collapsible",
+      "p": "trigger, children, defaultOpen, open?, onOpenChange?"
+    },
+    {
+      "n": "Combobox",
+      "p": "options, value?, defaultValue?, onChange?, label?, placeholder?, disabled?"
+    },
+    {
+      "n": "Command",
+      "p": "placeholder, groups: {heading, items: {label, value, icon?, onSelect?}[]}[]"
+    },
+    {
+      "n": "ContextMenu",
+      "p": "trigger, menuItems: {label, icon?, onClick?}[], truncate? (elipsis trigger + title teks-penuh milik kit, default false), maxWidth? (data px; lebar trigger bila truncate)"
+    },
+    {
+      "n": "DataTable",
+      "p": "columns: {header, accessorKey}[], data, paginated?, rowsPerPage?, title?"
+    },
+    {
+      "n": "DatePicker",
+      "p": "value, onChange, placeholder"
+    },
+    {
+      "n": "Dialog",
+      "p": "open, onClose, title, children, actions"
+    },
+    {
+      "n": "Direction",
+      "p": "dir (ltr\\|rtl), children"
+    },
+    {
+      "n": "Drawer",
+      "p": "open, onClose, title, children, height? (full\\|auto, default full)"
+    },
+    {
+      "n": "DropdownMenu",
+      "p": "trigger, triggerVariant? (text                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | button, default text; button = pemicu Button outline milik kit), items: {label, icon?, onClick?, divider?}[], truncate?(elipsis trigger + title teks-penuh milik kit, defaultfalse; hanya varian text), maxWidth?(data px; lebar triggertextbilatruncate)"
+    },
+    {
+      "n": "Empty",
+      "p": "title, description, action, icon"
+    },
+    {
+      "n": "Field",
+      "p": "label?, helperText?, error?, children (kontrol)"
+    },
+    {
+      "n": "HoverCard",
+      "p": "trigger, children"
+    },
+    {
+      "n": "Input",
+      "p": "value, defaultValue, onChange, placeholder, type (text\\|password\\|email\\|number\\|search\\|tel\\|url), disabled, size (small\\|medium)"
+    },
+    {
+      "n": "InputGroup",
+      "p": "prefix?, suffix?, children"
+    },
+    {
+      "n": "InputOtp",
+      "p": "value, onChange, length?"
+    },
+    {
+      "n": "Item",
+      "p": "title, description?, media?, action?"
+    },
+    {
+      "n": "Kbd",
+      "p": "children"
+    },
+    {
+      "n": "Label",
+      "p": "children, htmlFor"
+    },
+    {
+      "n": "Marker",
+      "p": "variant (status\\|note\\|border\\|separator), tone (primary\\|secondary\\|error\\|success\\|warning), children"
+    },
+    {
+      "n": "Menubar",
+      "p": "menus: {trigger, items: {label, onClick?}[]}[]"
+    },
+    {
+      "n": "Message",
+      "p": "avatar?, sender, time?, text, align? (start\\|end)"
+    },
+    {
+      "n": "MessageScroller",
+      "p": "children, onLoadMore?, hasMore?, maxHeight?"
+    },
+    {
+      "n": "NativeSelect",
+      "p": "options: {label, value}[], value, defaultValue, onChange, label?, disabled?, size? (small\\|medium)"
+    },
+    {
+      "n": "NavigationMenu",
+      "p": "items: {label, href?, onClick?, active?}[]"
+    },
+    {
+      "n": "Pagination",
+      "p": "count, page?, defaultPage?, onChange?, disabled?"
+    },
+    {
+      "n": "Popover",
+      "p": "trigger, children, open?, onClose?"
+    },
+    {
+      "n": "Progress",
+      "p": "value, variant (determinate\\|indeterminate)"
+    },
+    {
+      "n": "RadioGroup",
+      "p": "options: {label, value}[], value, defaultValue, onChange, disabled?"
+    },
+    {
+      "n": "Resizable",
+      "p": "panels, directions? (horizontal\\|vertical)"
+    },
+    {
+      "n": "ScrollArea",
+      "p": "maxHeight?, children"
+    },
+    {
+      "n": "Select",
+      "p": "options: {label, value}[], value, defaultValue, onChange (string), label?, placeholder?, disabled?, size? (small\\|medium), width? (lebar trigger tetap; px atau panjang CSS)"
+    },
+    {
+      "n": "Separator",
+      "p": "label?, orientation? (horizontal\\|vertical)"
+    },
+    {
+      "n": "Sheet",
+      "p": "open, onClose, title, children"
+    },
+    {
+      "n": "Sidebar",
+      "p": "header?, footer?, children, mode? (auto\\|docked\\|overlay, default auto), open?, defaultOpen?, onOpenChange?, triggerVariant? (none\\|hamburger\\|chevron, overlay saja; union gaya tombol, bukan slot — none = tombol sendiri pakai elemen native), overlayHeight? (full\\|auto, overlay saja), aria-label (wajib; nama landmark nav), napas dalam sm di docked setara overlay"
+    },
+    {
+      "n": "Skeleton",
+      "p": "variant? (text\\|rectangular\\|circular\\|rounded), width?/height? (pengecualian tercatat §4), animation? (pulse\\|wave\\|false, status)"
+    },
+    {
+      "n": "Slider",
+      "p": "value, defaultValue, onChange, min?, max?, step?, disabled?"
+    },
+    {
+      "n": "Spinner",
+      "p": "size? (small\\|medium\\|large)"
+    },
+    {
+      "n": "Switch",
+      "p": "checked, defaultChecked, onChange, label?, disabled?"
+    },
+    {
+      "n": "Table",
+      "p": "headers, rows, density? (default\\|compact; compact = sel 12px, kepala 11px, pad 8px 12px, min-width 600px)"
+    },
+    {
+      "n": "Tabs",
+      "p": "items: {label, content, value}[], value?, defaultValue?, onChange?"
+    },
+    {
+      "n": "Textarea",
+      "p": "label?, error?, helperText?, value, defaultValue, onChange, placeholder, rows?, disabled?"
+    },
+    {
+      "n": "Toast",
+      "p": "message, tone? (info\\|success\\|warning\\|error; aksen strip sisi kiri dari token, tanpa = netral), actionButton?, open, onClose, autoHideDuration?"
+    },
+    {
+      "n": "Toggle",
+      "p": "pressed?, defaultPressed?, onPressedChange?, children, disabled?"
+    },
+    {
+      "n": "ToggleGroup",
+      "p": "options: {label, value, icon?}[], value, defaultValue, onChange, variant? (separated\\|joined; joined = satu pil menyatu rapat untuk segmented kecil, default separated), size? (sm\\|md\\|lg; ukuran segmented, default md), disabled?"
+    },
+    {
+      "n": "Tooltip",
+      "p": "title, children"
+    },
+    {
+      "n": "Typography",
+      "p": "variant visual (hero\\|display\\|title\\|h1\\|h2\\|h3\\|stat\\|body-md\\|body-sm\\|caption\\|label-caps\\|label; hero = judul besar fluid, stat = angka besar, keduanya dari token skala), tone? (primary\\|secondary; warna teks dari token), font? (text\\|brand; brand = font merek dari KelirProvider.brandFont, default text), variantMd? (varian pada lebar >= 768px, token heroCollapse), variantMobile? (varian di bawah 600px, token layout.mobile), as? semantik (h1\\|h2\\|h3\\|h4\\|h5\\|h6\\|p\\|span\\|div), level? (1\\|2\\|3\\|4\\|5\\|6; hanya menambah role heading + aria-level bila elemen non-heading; bila as sudah heading, level bawaan elemen berlaku), align? (start\\|center\\|end\\|justify, default start), truncate? (elipsis satu-baris, default false), breakAll? (pecah kata panjang, default false), tracking? (normal\\|wide; renggang 6 px milik kit, default normal), segments? (deretan segmen teks inline ber-token: tiap segmen punya teks, bisa bertone (muted/primary) atau berskala kecil, dan bisa pindah baris; menggantikan children), children"
+    },
+    {
+      "n": "Questionnaire",
+      "p": "questions: {id, type(single\\|multiple\\|freeform), title, description?, options?, placeholder?, required?, skippable?}[], value?, defaultValue?, onChange?, onComplete?, submitLabel?, skipLabel?, nextLabel?, backLabel?, completedLabel?"
+    },
+    {
+      "n": "Stack",
+      "p": "gap? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl), direction? (row\\|column), directionMd? (row\\|column; arah pada lebar >= 768px, token heroCollapse), gapMd? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl; jarak pada lebar >= 768px, token heroCollapse), reverseMd? (balik urutan anak pada lebar >= 768px, token heroCollapse; default false), minHeight? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl\\|screen; ruang tetap dari skala space, screen = 100dvh), align? (start\\|center\\|end\\|stretch, default stretch), justify? (start\\|center\\|end\\|space-between, default start), alignMd? (start\\|center\\|end\\|stretch; alignment pada lebar >= 768px, token heroCollapse), justifyMd? (start\\|center\\|end\\|space-between; alignment pada lebar >= 768px, token heroCollapse), wrap? (flex-wrap, default false), children"
+    },
+    {
+      "n": "Grid",
+      "p": "columns? (1\\|2\\|3\\|4\\|6\\|12, bukan angka bebas), minItem? (sm\\|md; auto-fit lebar minimum item dari token 200px/320px, menggantikan columns*), columnsSm?/columnsMd? (jumlah kolom pada lebar >= 600px / >= 768px dari token layout; columnsMd menang bila keduanya cocok), gap? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl), template? (auto\\|aside; aside = panel tetap + isi fleksibel, satu kolom di bawah ambang), asideWidth? (sm\\|md\\|lg = 240/280/320px), collapse? (md\\|lg = 768/900px), pinned? (panel aside+isi tinggi tetap 680px, maks 100dvh-48px, scroll internal; desktop), children"
+    },
+    {
+      "n": "Spacer",
+      "p": "size? (xs\\|sm\\|md\\|lg)"
+    },
+    {
+      "n": "Container",
+      "p": "children, maxWidth? (sm\\|md\\|lg\\|xl, default xl), padding? (sm\\|md\\|lg\\|xl\\|2xl, default xl), paddingBlock? (none\\|sm\\|md\\|lg\\|xl\\|2xl; napas vertikal, default none), paddingBlockMd? (none\\|sm\\|md\\|lg\\|xl\\|2xl; napas vertikal pada lebar >= 768px, token heroCollapse), clip? (potong isi meluap, default false)"
+    },
+    {
+      "n": "Image",
+      "p": "src, alt?, height? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl\\|5xl\\|6xl\\|7xl, default md), fluid? (isi lebar wadah, tinggi auto; default false), maxHeight? (xs\\|sm\\|md\\|lg\\|xl\\|2xl\\|3xl\\|4xl\\|5xl\\|6xl\\|7xl; batas tinggi), maxWidth? (batas lebar dalam px), fit? (contain\\|cover, default contain), radius? (none\\|sm\\|md\\|lg, default none), fill? (isi penuh wadah ber-posisi), priority? (muat awal), sizes? (petunjuk ukuran tampil)"
+    },
+    {
+      "n": "FlexItem",
+      "p": "children, grow? (isi sisa ruang, default false), shrink? (false = tolak susut, default true), clip? (pemotong luapan, default false), offsetY? (sm\\|md\\|lg; tarik naik dari skala space, default tanpa offset)"
+    },
+    {
+      "n": "Shell",
+      "p": "children, stacked? (kolom TopBar + konten; default baris sidebar + konten, false)"
+    },
+    {
+      "n": "Content",
+      "p": "children, compact? (padding rapat, default false; desktop lega, mobile rapat, latar background tembus (atmosphere terlihat), scroll internal)"
+    },
+    {
+      "n": "TopBar",
+      "p": "left?, right? (slot ujung-ke-ujung, landmark header), variant? (raised\\|flat, default raised; raised = surface + border bawah + shadow ala Kelir, flat = transparan untuk baris aksi konten)"
+    },
+    {
+      "n": "Tile",
+      "p": "children, tone? (primary\\|secondary\\|plain, default primary), size? (sm\\|md\\|lg → 32/48/64 px milik kit; tanpa = ubin-ikon fleksibel)"
+    },
+    {
+      "n": "Banner",
+      "p": "children, tone? (danger\\|warn\\|neutral, default neutral; spanduk tengah, teks mewarisi warna)"
+    },
+    {
+      "n": "Link",
+      "p": "children, href (wajib), external? (ikon buka-baru + target blank + rel noopener, default false), icon? (auto\\|none; none = teks tanpa ikon)"
+    },
+    {
+      "n": "LoadingOverlay",
+      "p": "open (wajib), label?, progress? (slot teks), children? (slot media), nama aksesibel milik kit (aria-label > label > progress > \"Memuat\"); kartu berdenyut + backdrop milik kit, tanpa dismiss"
+    },
+    {
+      "n": "TruncatedText",
+      "p": "text (wajib), maxWidth? (data px; tanpa = selebar wadah), elipsis satu-baris + title teks-penuh milik kit"
+    },
+    {
+      "n": "List",
+      "p": "items (wajib, slot simpul per butir), ordered? (daftar bernomor, default false = bullet), penanda/jarak/warna milik kit"
+    },
+    {
+      "n": "Quote",
+      "p": "children (slot isi kutipan), variant? (default\\|plain; plain = tanpa batang/latar/bayangan, italic, lebar baca 800px), align? (start\\|center), batang aksen + latar + radius + bayangan milik kit"
+    },
+    {
+      "n": "CodeBlock",
+      "p": "code (wajib), language? (label bahasa; tanpa = \"code\"), copyLabel?/copiedLabel? (default \"Copy\"/\"Copied\"), tombol salin + perilaku clipboard milik kit"
+    },
+    {
+      "n": "Positioned",
+      "p": "children, anchor? (top-start\\|top-center\\|top-end\\|center-start; titik tetap dari token space), visibility? (always\\|mobile\\|desktop; token layout.mobile 600px), elevate? (naikkan di atas konten; default true, matikan bila wadah memuat pemicu sidebar sendiri)"
+    },
+    {
+      "n": "PageFrame",
+      "p": "children (isi utama), header? (slot tengah), footer? (slot tengah + garis pemisah), overlays? (slot pemicu bertitik tetap); tepi halaman, lebar isi, napas main/footer dari token layout.page"
+    },
+    {
+      "n": "Toaster",
+      "p": "maxVisible? (jumlah butir tampil serentak, default 1), position? (top-start\\|top-end\\|bottom-start\\|bottom-end, default bottom-end), id?; antrean FIFO + batas + live region milik kit, tanpa style/sx/className"
+    }
+  ],
+  "rules": [
+    "Whitelist props only — no style/className/...rest.",
+    "Values are semantic tokens (xs|sm|md|lg|xl), never raw px.",
+    "Import concrete file: @/views/kelir/kelir-components/<name>/<name>.",
+    "No barrel imports (no index.ts).",
+    "Motion: transform/opacity only, honour prefers-reduced-motion."
+  ]
+}
