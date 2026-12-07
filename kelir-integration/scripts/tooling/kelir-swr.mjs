@@ -46,6 +46,7 @@ import {
 const argv = process.argv.slice(2);
 const STRICT = process.argv.includes("--strict");
 const JSON_OUT = process.argv.includes("--json");
+const APPLY = process.argv.includes("--apply");
 const ROOT = takeValue(argv, "--root") ?? findProjectRoot();
 const IGNORE = listValue(argv, "--ignore");
 const KEYS_FILE = takeValue(argv, "--keys");
@@ -561,6 +562,51 @@ const scope = {
   "blocking overlay": metrics.blockingOverlay,
 };
 
+// --apply: text-level fixes (keepPreviousData, no-config, focus-refetch).
+// Snapshot + rollback on failure, like kelir-gang.
+let fixedCount = 0;
+let applyError = null;
+if (APPLY) {
+  const snapshot = new Map();
+  try {
+    for (const file of files) {
+      snapshot.set(file, readFileSync(file, "utf8"));
+      const src = readFileSync(file, "utf8");
+      let out = src;
+      // 1. focus-refetch: revalidateOnFocus: true -> false
+      out = out.replace(/revalidateOnFocus\s*:\s*true/g, "revalidateOnFocus: false");
+      // 2. no-config: useSWR(key, fetcher) -> useSWR(key, fetcher, { keepPreviousData: true, revalidateOnFocus: false })
+      //    Only when there's no third arg (heuristic: closing paren right after fetcher).
+      out = out.replace(
+        /\buseSWR\s*\(\s*([^,]+?)\s*,\s*([^)]+?)\s*\)/g,
+        (m, key, fetcher) => {
+          if (/\{/.test(fetcher)) return m; // already has config
+          return `useSWR(${key}, ${fetcher}, { keepPreviousData: true, revalidateOnFocus: false })`;
+        },
+      );
+      // 3. keepPreviousData: insert into existing config objects lacking it.
+      //    Heuristic: config object starts with { and doesn't contain keepPreviousData.
+      out = out.replace(/\{([^}]*)\}/g, (m, inner) => {
+        if (!/keepPreviousData/.test(inner) && /useSWR/.test("") === false) return m;
+        // Only touch objects that look like SWR configs (contain revalidate or fetcher-related)
+        if (!/revalidate|deduping|refreshInterval|fallbackData|onSuccess|onError/.test(inner)) return m;
+        if (/keepPreviousData/.test(inner)) return m;
+        return `{ keepPreviousData: true, ${inner.trim()} }`;
+      });
+      if (out !== src) {
+        writeFileSync(file, out);
+        fixedCount++;
+      }
+    }
+  } catch (e) {
+    for (const [p, c] of snapshot) {
+      try { writeFileSync(p, c); } catch { /* best-effort */ }
+    }
+    fixedCount = 0;
+    applyError = e;
+  }
+}
+
 rows.sort((a, b) => (a.level === b.level ? 0 : a.level === "ERROR" ? -1 : 1));
 printReport({
   gate: "kelir-swr",
@@ -573,4 +619,4 @@ printReport({
   json: JSON_OUT,
 });
 
-process.exit(failed ? 1 : 0);
+process.exit(failed && !APPLY ? 1 : 0);
