@@ -64,7 +64,7 @@ const SRC = join(ROOT, "src");
 const KELIR = join(SRC, "views", "kelir");
 const KELIR_COMP = join(KELIR, "kelir-components");
 const STRICT = process.argv.includes("--strict");
-const FIX = process.argv.includes("--fix");
+const FIX = process.argv.includes("--fix") || process.argv.includes("--apply");
 const DRY_RUN = process.argv.includes("--dry-run");
 const NO_CONFIG = process.argv.includes("--no-config");
 
