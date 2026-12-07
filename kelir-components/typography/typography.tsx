@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import MuiTypography from "@mui/material/Typography";
 import type { TypographyProps } from "../../kelir-kit/kit-typography-props";
 import {
@@ -74,9 +75,9 @@ export function Typography({
               entry.seg.break ? (
                 <br key={entry.id} />
               ) : (
-                <span key={entry.id} style={segmentStyle(entry.seg)}>
+                <Box component="span" key={entry.id} sx={segmentStyle(entry.seg)}>
                   {entry.seg.text}
-                </span>
+                </Box>
               ),
             )
         : children}
