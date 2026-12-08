@@ -203,6 +203,8 @@ const GENERATED = [
   join(INTEGRATION, "antislop"), // upstream mirror (do not touch)
   join(SRC, "views", "kelir-docs.ts"), // from README/CHANGELOG
 ];
+// Tooling: Kelir's own scripts (not consumer UI, not editable by consumers).
+const TOOLING = [join(INTEGRATION, "scripts")];
 // Spec files: carry their own rulebook / slop corpus to test the gate.
 const SPEC = [
   fileURLToPath(import.meta.url), // this gate (matcher table + literal allow)
@@ -373,7 +375,7 @@ function looksLikeCode(text) {
 
 const RULES = loadRuleMap(join(INTEGRATION, "antislop"));
 const files = walkSync(SRC, { ext: CODE_EXT }).filter(
-  (f) => !GENERATED.some((g) => f.startsWith(g)) && !SPEC.includes(f),
+  (f) => !GENERATED.some((g) => f.startsWith(g)) && !TOOLING.some((g) => f.startsWith(g)) && !SPEC.includes(f),
 );
 const coverage = { consumer: 0, kit: 0, tests: 0, noImport: 0 };
 const err = [];
@@ -498,6 +500,7 @@ printReport({
     "tests skipped": coverage.tests,
     "without kelir import": coverage.noImport,
     "generated/vendor": GENERATED.length,
+    "tooling skipped": TOOLING.length,
     "spec/corpus": SPEC.length,
   },
 });
