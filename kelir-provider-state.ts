@@ -17,15 +17,22 @@ import { useSwitcherRegistry } from "./kelir-switcher-registry";
 export function useKelirThemeState(defaultTheme: Theme, themeMode: ThemeMode) {
   // Cookie mode: server-driven — the provider starts at the theme the server
   // already rendered. Client mode: the pre-paint inline script owns the first
-  // paint, so state starts at the default and adopts localStorage after mount.
+  // paint, so state starts from the stored theme (read lazily on the client)
+  // to keep React's first render in agreement with the painted DOM — no flash.
+  // On the server (no window) we keep the default so SSR stays deterministic.
   const isClient = themeMode === "client";
-  const [themeName, setThemeName] = React.useState<Theme>(defaultTheme);
+  const [themeName, setThemeName] = React.useState<Theme>(() =>
+    isClient && typeof window !== "undefined"
+      ? readStoredTheme(defaultTheme)
+      : defaultTheme,
+  );
   const [mounted, setMounted] = React.useState(false);
   const { registerSwitcher, unregisterSwitcher, switcherCountRef } =
     useSwitcherRegistry(isClient);
 
-  // Client mode only: after mount, bring React state (and the theme-dependent
-  // font preloads) into agreement with the stored theme the script applied.
+  // Client mode only: mark as mounted so the attribute-sync layout effect is
+  // allowed to run after the initial commit (the pre-paint script already
+  // stamped the stored theme, so we must not overwrite it with the default).
   React.useEffect(() => {
     if (!isClient) return;
     setThemeName(readStoredTheme(defaultTheme));

@@ -149,7 +149,11 @@ const metrics = { files: files.length, tsx: 0, tags: 0, dns: 0 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
   const line = lineAt(text, idx);
-  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
+  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, {
+    root: ROOT,
+    file,
+    relPath: rel(ROOT, file),
+  });
   const suppressed = suppressedBy(config, "kelir-perf", rule);
   rows.push({
     level: reason || suppressed ? "ALLOW" : level,
@@ -192,6 +196,25 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   const isTsx = /\.tsx$/.test(file);
   if (isTsx) metrics.tsx += 1;
+
+  // Loading primitive (Spinner/loading.svg/LoadingOverlay) without Skeleton ->
+  // global full-screen loading UX; prefer per-view Skeleton (issues #208/#209).
+  if (
+    isTsx &&
+    /Spinner|loading\.svg|LoadingOverlay/.test(text) &&
+    !/Skeleton/.test(text)
+  ) {
+    const m = /Spinner|loading\.svg|LoadingOverlay/.exec(text);
+    push(
+      file,
+      text,
+      m ? m.index : 0,
+      "WARN",
+      "global-loading-primitive",
+      "Spinner/loading.svg/LoadingOverlay used without a Skeleton fallback (global loading UX)",
+      "replace with a per-view Skeleton for data-loading states (see kelir-docs)",
+    );
+  }
 
   // 2) DNS lookups without a cache on a hot path.
   if (

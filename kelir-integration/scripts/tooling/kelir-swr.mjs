@@ -13,6 +13,7 @@
 //   WARN   list-no-keep-previous   list/table key without keepPreviousData
 //   WARN   loading-null-no-skeleton SWR isLoading + `return null`, no Skeleton/Empty
 //   ERROR  blocking-loading-overlay SWR + full-screen LoadingOverlay, no Skeleton
+//   WARN   loading-primitive-no-skeleton SWR view uses loading.svg/Spinner without Skeleton
 //   WARN   no-config              useSWR without a config object
 //   WARN   focus-refetch          revalidateOnFocus:true -> refetch on every focus
 //   WARN   search-no-debounce     dynamic search key with no debounce
@@ -291,11 +292,16 @@ const metrics = {
   listNoKeep: 0,
   loadingNull: 0,
   blockingOverlay: 0,
+  loadingPrimitive: 0,
 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
   const line = lineAt(text, idx);
-  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
+  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, {
+    root: ROOT,
+    file,
+    relPath: rel(ROOT, file),
+  });
   const suppressed = suppressedBy(config, "kelir-swr", rule);
   rows.push({
     level: reason || suppressed ? "ALLOW" : level,
@@ -318,6 +324,7 @@ for (const file of files) {
   const fileHasReturnNull = /\breturn\s+null\b/.test(code);
   const fileHasSkeleton = /\b(?:Skeleton|Empty)\b/.test(code);
   const fileHasLoadingOverlay = /\bLoadingOverlay\b/.test(code);
+  const fileHasLoadingPrimitive = /loading\.svg|\bSpinner\b/.test(code);
   if (fileHasSwr && fileHasIsLoading && fileHasReturnNull && !fileHasSkeleton) {
     metrics.loadingNull += 1;
     push(
@@ -340,6 +347,18 @@ for (const file of files) {
       "blocking-loading-overlay",
       "full-screen LoadingOverlay is the only loading UX on an SWR view",
       "use a per-view Skeleton + keepPreviousData instead of a blocking overlay",
+    );
+  }
+  if (fileHasSwr && fileHasLoadingPrimitive && !fileHasSkeleton) {
+    metrics.loadingPrimitive += 1;
+    push(
+      file,
+      text,
+      0,
+      "WARN",
+      "loading-primitive-no-skeleton",
+      "loading.svg/Spinner used for data loading without a Skeleton fallback",
+      "replace loading.svg/Spinner with a per-view Skeleton (see kelir-docs Skeleton patterns)",
     );
   }
 
@@ -560,6 +579,7 @@ const scope = {
   "list no keep": metrics.listNoKeep,
   "loading null": metrics.loadingNull,
   "blocking overlay": metrics.blockingOverlay,
+  "loading primitive": metrics.loadingPrimitive,
 };
 
 // --apply: text-level fixes (keepPreviousData, no-config, focus-refetch).
@@ -574,7 +594,10 @@ if (APPLY) {
       const src = readFileSync(file, "utf8");
       let out = src;
       // 1. focus-refetch: revalidateOnFocus: true -> false
-      out = out.replace(/revalidateOnFocus\s*:\s*true/g, "revalidateOnFocus: false");
+      out = out.replace(
+        /revalidateOnFocus\s*:\s*true/g,
+        "revalidateOnFocus: false",
+      );
       // 2. no-config: useSWR(key, fetcher) -> useSWR(key, fetcher, { keepPreviousData: true, revalidateOnFocus: false })
       //    Only when there's no third arg (heuristic: closing paren right after fetcher).
       out = out.replace(
@@ -587,9 +610,15 @@ if (APPLY) {
       // 3. keepPreviousData: insert into existing config objects lacking it.
       //    Heuristic: config object starts with { and doesn't contain keepPreviousData.
       out = out.replace(/\{([^}]*)\}/g, (m, inner) => {
-        if (!/keepPreviousData/.test(inner) && /useSWR/.test("") === false) return m;
+        if (!/keepPreviousData/.test(inner) && /useSWR/.test("") === false)
+          return m;
         // Only touch objects that look like SWR configs (contain revalidate or fetcher-related)
-        if (!/revalidate|deduping|refreshInterval|fallbackData|onSuccess|onError/.test(inner)) return m;
+        if (
+          !/revalidate|deduping|refreshInterval|fallbackData|onSuccess|onError/.test(
+            inner,
+          )
+        )
+          return m;
         if (/keepPreviousData/.test(inner)) return m;
         return `{ keepPreviousData: true, ${inner.trim()} }`;
       });
@@ -600,7 +629,11 @@ if (APPLY) {
     }
   } catch (e) {
     for (const [p, c] of snapshot) {
-      try { writeFileSync(p, c); } catch { /* best-effort */ }
+      try {
+        writeFileSync(p, c);
+      } catch {
+        /* best-effort */
+      }
     }
     fixedCount = 0;
     applyError = e;
