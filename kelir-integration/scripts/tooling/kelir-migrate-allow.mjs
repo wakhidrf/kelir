@@ -58,20 +58,33 @@ for (const e of entries) {
 
 if (APPLY) {
   const rcPath = join(ROOT, ".kelirrc");
-  let existing = { allow: [] };
+  let existing = {};
   if (existsSync(rcPath)) {
-    try { existing = JSON.parse(readFileSync(rcPath, "utf8")); } catch { existing = { allow: [] }; }
+    try { existing = JSON.parse(readFileSync(rcPath, "utf8")); } catch { existing = {}; }
   }
-  if (!Array.isArray(existing.allow)) existing.allow = [];
-  const seen = new Set(existing.allow.map((e) => `${e.file}:${e.line}`));
-  for (const e of entries) {
-    if (!seen.has(`${e.file}:${e.line}`)) {
-      existing.allow.push(e);
-      seen.add(`${e.file}:${e.line}`);
+  if (typeof existing !== "object" || Array.isArray(existing)) existing = {};
+  if (GATE) {
+    if (typeof existing[GATE] !== "object" || Array.isArray(existing[GATE])) existing[GATE] = {};
+    if (!Array.isArray(existing[GATE].allow)) existing[GATE].allow = [];
+    const seen = new Set(existing[GATE].allow.map((e) => `${e.file}:${e.line}`));
+    for (const e of entries) {
+      if (!seen.has(`${e.file}:${e.line}`)) {
+        existing[GATE].allow.push(e);
+        seen.add(`${e.file}:${e.line}`);
+      }
+    }
+  } else {
+    if (!Array.isArray(existing.allow)) existing.allow = [];
+    const seen = new Set(existing.allow.map((e) => `${e.file}:${e.line}`));
+    for (const e of entries) {
+      if (!seen.has(`${e.file}:${e.line}`)) {
+        existing.allow.push(e);
+        seen.add(`${e.file}:${e.line}`);
+      }
     }
   }
   writeFileSync(rcPath, JSON.stringify(existing, null, 2) + "\n");
-  console.log(`\nWrote ${existing.allow.length} suppression(s) to ${rcPath}`);
+  console.log(`\nWrote suppressions to ${rcPath}`);
 } else {
   console.log("\nRun with --apply to write .kelirrc.");
 }

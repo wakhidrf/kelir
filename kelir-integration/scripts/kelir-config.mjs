@@ -128,7 +128,29 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
       invalid.push(`${gate}: expected an object like { "warn": ["rule-id"] }`);
       continue;
     }
+    // Per-gate allow entries (richer form: reason + location), preferred over
+    // the legacy top-level "allow" array (issue #212).
+    if (body.allow !== undefined) {
+      if (!Array.isArray(body.allow)) {
+        invalid.push(`${gate}.allow: expected an array of { file, line, reason, rule? }`);
+      } else {
+        for (const entry of body.allow) {
+          if (typeof entry !== "object" || !entry.file || !entry.reason) {
+            invalid.push(`${gate}.allow: entry missing file or reason`);
+            continue;
+          }
+          allow.push({
+            file: String(entry.file).replace(/\\/g, "/"),
+            line: entry.line ?? "*",
+            reason: String(entry.reason).trim(),
+            gate,
+            rule: entry.rule ? String(entry.rule).trim() : undefined,
+          });
+        }
+      }
+    }
     for (const [level, rules] of Object.entries(body)) {
+      if (level === "allow") continue;
       if (!SUPPRESSIBLE_LEVELS.has(level)) {
         invalid.push(
           `${gate}.${level}: only "warn" or "skip" are accepted; ERROR rules stay visible`,
