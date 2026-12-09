@@ -14,6 +14,7 @@
 //   WARN   loading-null-no-skeleton SWR isLoading + `return null`, no Skeleton/Empty
 //   ERROR  blocking-loading-overlay SWR + full-screen LoadingOverlay, no Skeleton
 //   WARN   loading-primitive-no-skeleton SWR view uses loading.svg/Spinner without Skeleton
+//   WARN   text-loading-inconsistent    text-only loading state in an SWR view without Skeleton
 //   WARN   no-config              useSWR without a config object
 //   WARN   focus-refetch          revalidateOnFocus:true -> refetch on every focus
 //   WARN   search-no-debounce     dynamic search key with no debounce
@@ -293,6 +294,7 @@ const metrics = {
   loadingNull: 0,
   blockingOverlay: 0,
   loadingPrimitive: 0,
+  textLoading: 0,
 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
@@ -301,6 +303,8 @@ function push(file, text, idx, level, rule, message, suggestion) {
     root: ROOT,
     file,
     relPath: rel(ROOT, file),
+    gate: "kelir-swr",
+    rule,
   });
   const suppressed = suppressedBy(config, "kelir-swr", rule);
   rows.push({
@@ -325,6 +329,7 @@ for (const file of files) {
   const fileHasSkeleton = /\b(?:Skeleton|Empty)\b/.test(code);
   const fileHasLoadingOverlay = /\bLoadingOverlay\b/.test(code);
   const fileHasLoadingPrimitive = /loading\.svg|\bSpinner\b/.test(code);
+  const fileHasTextLoading = /Loading\.{2,3}|>\s*Loading\b/.test(code);
   if (fileHasSwr && fileHasIsLoading && fileHasReturnNull && !fileHasSkeleton) {
     metrics.loadingNull += 1;
     push(
@@ -359,6 +364,18 @@ for (const file of files) {
       "loading-primitive-no-skeleton",
       "loading.svg/Spinner used for data loading without a Skeleton fallback",
       "replace loading.svg/Spinner with a per-view Skeleton (see kelir-docs Skeleton patterns)",
+    );
+  }
+  if (fileHasSwr && fileHasTextLoading && !fileHasSkeleton) {
+    metrics.textLoading += 1;
+    push(
+      file,
+      text,
+      0,
+      "WARN",
+      "text-loading-inconsistent",
+      "text-only loading state in an SWR view without a Skeleton fallback",
+      "replace 'Loading...' text with a per-view Skeleton (see kelir-docs LOADING.md)",
     );
   }
 
@@ -580,6 +597,7 @@ const scope = {
   "loading null": metrics.loadingNull,
   "blocking overlay": metrics.blockingOverlay,
   "loading primitive": metrics.loadingPrimitive,
+  "text loading": metrics.textLoading,
 };
 
 // --apply: text-level fixes (keepPreviousData, no-config, focus-refetch).

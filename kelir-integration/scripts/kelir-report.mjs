@@ -7,7 +7,6 @@
 //   { level, location, rule, message, suggestion }
 // and calls printReport with its counts + scope metrics.
 
-
 import { loadConfig, allowByConfig } from "./kelir-config.mjs";
 const ESC = String.fromCharCode(27);
 const ANSI = new RegExp(`${ESC}\\[[0-9;]*m`, "g");
@@ -81,7 +80,14 @@ export function allowReasonNear(lines, line, radius = 2, ctx = {}) {
   // Inline kelir-allow comments are no longer supported.
   if (ctx.root && ctx.file) {
     const config = loadConfig({ root: ctx.root });
-    const reason = allowByConfig(config, ctx.relPath ?? ctx.file, line);
+    const reason = allowByConfig(
+      config,
+      ctx.relPath ?? ctx.file,
+      line,
+      ctx.gate,
+      ctx.rule,
+    );
+
     if (reason) return reason;
   }
   return null;

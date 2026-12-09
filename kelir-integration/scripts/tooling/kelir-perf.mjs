@@ -153,6 +153,8 @@ function push(file, text, idx, level, rule, message, suggestion) {
     root: ROOT,
     file,
     relPath: rel(ROOT, file),
+    gate: "kelir-perf",
+    rule,
   });
   const suppressed = suppressedBy(config, "kelir-perf", rule);
   rows.push({
@@ -202,7 +204,8 @@ for (const file of files) {
   if (
     isTsx &&
     /Spinner|loading\.svg|LoadingOverlay/.test(text) &&
-    !/Skeleton/.test(text)
+    !/Skeleton/.test(text) &&
+    !/spinner\.tsx$/.test(file)
   ) {
     const m = /Spinner|loading\.svg|LoadingOverlay/.exec(text);
     push(

@@ -53,7 +53,13 @@ export function configPath(root = ROOT) {
 export function loadConfig({ root = ROOT, enabled = true } = {}) {
   const path = enabled ? configPath(root) : null;
   if (!path)
-    return { path: null, warn: new Map(), skip: new Map(), invalid: [], allow: [] };
+    return {
+      path: null,
+      warn: new Map(),
+      skip: new Map(),
+      invalid: [],
+      allow: [],
+    };
 
   let raw;
   try {
@@ -98,7 +104,9 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
   for (const [gate, body] of Object.entries(json)) {
     if (gate === "allow") {
       if (!Array.isArray(body)) {
-        invalid.push(`allow: expected an array of { file, line, reason }`);
+        invalid.push(
+          `allow: expected an array of { file, line, reason, gate?, rule? }`,
+        );
         continue;
       }
       for (const entry of body) {
@@ -110,6 +118,8 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
           file: String(entry.file).replace(/\\/g, "/"),
           line: entry.line ?? "*",
           reason: String(entry.reason).trim(),
+          gate: entry.gate ? String(entry.gate).trim() : undefined,
+          rule: entry.rule ? String(entry.rule).trim() : undefined,
         });
       }
       continue;
@@ -149,12 +159,14 @@ export function skipBy(config, gate) {
 }
 
 // Check if a finding at file:line is suppressed by .kelirrc "allow" entries.
-export function allowByConfig(config, file, line) {
+export function allowByConfig(config, file, line, gate, rule) {
   if (!config?.allow) return null;
   const normFile = String(file ?? "").replace(/\\\\/g, "/");
   for (const entry of config.allow) {
     if (entry.file !== normFile) continue;
     if (entry.line !== "*" && Number(entry.line) !== line) continue;
+    if (entry.gate && gate && entry.gate !== gate) continue;
+    if (entry.rule && rule && entry.rule !== rule) continue;
     if (entry.reason) return entry.reason;
   }
   return null;

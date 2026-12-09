@@ -11,6 +11,9 @@ import { findProjectRoot } from "../shared/kelir-util.mjs";
 
 const argv = process.argv.slice(2);
 const APPLY = argv.includes("--apply");
+const GATE = argv.includes("--gate")
+  ? argv[argv.indexOf("--gate") + 1]
+  : (argv.find((a) => a.startsWith("--gate="))?.split("=")[1] ?? null);
 const ROOT = findProjectRoot();
 const SRC = join(ROOT, "src");
 
@@ -38,6 +41,7 @@ for (const file of walk(SRC)) {
       file: relative(ROOT, file).replace(/\\/g, "/"),
       line: i + 1,
       reason,
+      ...(GATE ? { gate: GATE } : {}),
     });
   }
 }

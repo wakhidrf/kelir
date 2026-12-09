@@ -552,7 +552,12 @@ function allowReason(file, line) {
     }
     sourceCache.set(file, src);
   }
-  return allowReasonNear(src.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
+  return allowReasonNear(src.split(/\r?\n/), line, 2, {
+    root: ROOT,
+    file,
+    relPath: rel(ROOT, file),
+    gate: "kelir-guard",
+  });
 }
 
 // Preflight (issue #72): the guard assumes the kit lives at

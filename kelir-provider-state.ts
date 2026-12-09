@@ -15,11 +15,7 @@ import type { Theme, ThemeMode } from "./kelir-kit/kit-provider";
 import { useSwitcherRegistry } from "./kelir-switcher-registry";
 
 export function useKelirThemeState(defaultTheme: Theme, themeMode: ThemeMode) {
-  // Cookie mode: server-driven — the provider starts at the theme the server
-  // already rendered. Client mode: the pre-paint inline script owns the first
-  // paint, so state starts from the stored theme (read lazily on the client)
-  // to keep React's first render in agreement with the painted DOM — no flash.
-  // On the server (no window) we keep the default so SSR stays deterministic.
+  // Cookie mode: server-driven. Client mode: lazy-init from stored theme (no flash).
   const isClient = themeMode === "client";
   const [themeName, setThemeName] = React.useState<Theme>(() =>
     isClient && typeof window !== "undefined"
