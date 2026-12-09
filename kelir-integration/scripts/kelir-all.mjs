@@ -121,6 +121,12 @@ const GATES = [
     checks: "old import paths",
     profiles: ["extra", "all"],
   },
+  {
+    id: "kelir-migrate-allow",
+    file: "tooling/kelir-migrate-allow.mjs",
+    checks: "inline allow migration",
+    profiles: ["extra", "all"],
+  },
 ];
 
 const PROFILES = ["ui", "extra", "quality", "all"];
