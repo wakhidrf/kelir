@@ -9,6 +9,7 @@ self-contained; it never references private development documents.
 - [SECURITY.md](SECURITY.md) — vulnerability reporting and hardening.
 - [VERSIONING.md](VERSIONING.md) — SemVer, compatibility matrix, and upgrades.
 - [ADR.md](ADR.md) — architecture decision records.
+- [LOADING.md](LOADING.md) — loading patterns (Skeleton, per-path, SWR).
 
 ## Source Layout
 

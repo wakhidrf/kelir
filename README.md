@@ -177,6 +177,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+**Per-path Skeleton loading** — show a Skeleton while SWR data loads; never a global Spinner/loading.svg:
+
+```tsx
+import { Skeleton } from "@/views/kelir/kelir-components/skeleton/skeleton";
+import useSWR from "swr";
+
+export function UserCard({ id }: { id: string }) {
+  const { data, isLoading } = useSWR(`/api/users/${id}`, fetcher, {
+    keepPreviousData: true,
+    revalidateOnFocus: false,
+  });
+  if (isLoading) return <Skeleton variant="rectangular" width="100%" height={120} />;
+  return <div>{data?.name}</div>;
+}
+```
+
 ### Codemods
 
 Two tooling codemods rewrite imports for you, both **dry-run by default** (add
