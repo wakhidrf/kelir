@@ -71,15 +71,4 @@ export interface SheetProps {
   "aria-label"?: string;
 }
 
-// 77. LoadingOverlay - sealed fullscreen loading overlay based on MUI (#54).
-// `open` FULLY CONTROLLED (required); `label?`/`progress?` TEXT slots; `children?` media slot (consumer-owned animation).
-// Kit-owned pulsing center card + dim backdrop (fixed pulse rhythm, no prop; backdrop = MUI default).
-// No onClose (loading can't be dismissed; Escape/backdrop doesn't close). No ...rest/style/sx/MUI slotProps.
-export interface LoadingOverlayProps {
-  open: boolean;
-  label?: string;
-  progress?: string;
-  children?: React.ReactNode;
-  id?: string;
-  "aria-label"?: string;
-}
+

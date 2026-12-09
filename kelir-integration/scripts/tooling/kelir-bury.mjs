@@ -27,7 +27,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
-import { matchAllowReason, printReport } from "../kelir-report.mjs";
+import { printReport } from "../kelir-report.mjs";
 import { loadConfig, allowByConfig } from "../kelir-config.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
@@ -337,14 +337,19 @@ for (const l of deadLogic)
     "remove the dead branch",
   );
 if (RUN_TSC)
-  for (const u of unused)
-    rows.push({
-      level: "ERROR",
-      location: "tsc",
-      rule: "unused",
-      message: u.trim(),
-      suggestion: "remove or use it",
-    });
+  for (const u of unused) {
+    const m = u.match(/^(.+?)\((\d+),\d+\)/);
+    const file = m ? resolve(ROOT, m[1]) : null;
+    const line = m ? parseInt(m[2], 10) : 1;
+    const loc = file ? `${rel(ROOT, file)}:${line}` : "tsc";
+    push(
+      file ? { file, line, location: loc } : { file: null, line: 1, location: loc },
+      "unused-param",
+      u.trim(),
+      "remove or use it; if intentionally unused, add an entry to .kelirrc",
+      "ERROR",
+    );
+  }
 
 if (fixError)
   rows.push({

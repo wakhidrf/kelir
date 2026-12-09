@@ -1,5 +1,20 @@
 # Changelog
 
+## [8.0.0] - 2026-12-09
+
+### Breaking Changes
+
+- Removed inline `kelir-allow: <reason>` comments. Use `.kelirrc` with `"allow"` entries instead. Run `kelir-migrate-allow --apply` to migrate.
+- Removed `LoadingOverlay` component. Use `Skeleton` for data-loading states.
+- Unused parameters (via `--tsc`) are now ERROR instead of WARN.
+
+### Added
+
+- `.kelirrc` supports per-line suppressions with reasons (`"allow"` array).
+- `kelir-migrate-allow` migration tool.
+- Empty directory pruning in `kelir-bury --fix`.
+- Unused parameter detection with file:line reporting in `kelir-bury --tsc`.
+
 ## [7.0.0] - 2026-11-22
 
 ### Added

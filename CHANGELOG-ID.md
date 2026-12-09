@@ -1,5 +1,20 @@
 # Changelog
 
+## [8.0.0] - 2026-12-09
+
+### Perubahan Breaking
+
+- Komentar inline `kelir-allow: <reason>` dihapus. Gunakan `.kelirrc` dengan entri `"allow"` sebagai gantinya. Jalankan `kelir-migrate-allow --apply` untuk migrasi.
+- Komponen `LoadingOverlay` dihapus. Gunakan `Skeleton` untuk state loading data.
+- Parameter tidak terpakai (via `--tsc`) sekarang ERROR bukan WARN.
+
+### Ditambahkan
+
+- `.kelirrc` mendukung suppression per-baris dengan alasan (array `"allow"`).
+- Tool migrasi `kelir-migrate-allow`.
+- Pemangkasan folder kosong di `kelir-bury --fix`.
+- Deteksi parameter tidak terpakai dengan pelaporan file:baris di `kelir-bury --tsc`.
+
 ## [7.0.0] - 2026-11-22
 
 ### Baru
