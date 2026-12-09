@@ -46,6 +46,9 @@ function renderTable(columns, rows, emptyText) {
   }
 }
 
+export function printTable(columns, rows, emptyText) {
+  renderTable(columns, rows, emptyText);
+}
 const LEVEL_COLOR = { ERROR: RED, WARN: YELLOW, ALLOW: CYAN };
 
 // kelir-allow: <reason> — the generic per-line/per-file exception shared by
@@ -73,14 +76,9 @@ export function parseAllowReason(line) {
   return reason || null;
 }
 
-// Reason on `line` or up to `radius` lines above it (1-based line numbers).
 export function allowReasonNear(lines, line, radius = 2, ctx = {}) {
-  // Inline kelir-allow (backward compat, takes precedence).
-  for (let i = line; i >= Math.max(1, line - radius); i--) {
-    const reason = parseAllowReason(lines[i - 1]);
-    if (reason) return reason;
-  }
-  // .kelirrc suppression (centralized config).
+  // .kelirrc suppression (centralized config, issue #204 major version).
+  // Inline kelir-allow comments are no longer supported.
   if (ctx.root && ctx.file) {
     const config = loadConfig({ root: ctx.root });
     const reason = allowByConfig(config, ctx.relPath ?? ctx.file, line);
