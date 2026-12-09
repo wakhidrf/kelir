@@ -12,7 +12,7 @@
 //   WARN   search-no-keep-previous search/pagination key without keepPreviousData
 //   WARN   list-no-keep-previous   list/table key without keepPreviousData
 //   WARN   loading-null-no-skeleton SWR isLoading + `return null`, no Skeleton/Empty
-//   WARN   blocking-loading-overlay SWR + full-screen LoadingOverlay, no Skeleton
+//   ERROR  blocking-loading-overlay SWR + full-screen LoadingOverlay, no Skeleton
 //   WARN   no-config              useSWR without a config object
 //   WARN   focus-refetch          revalidateOnFocus:true -> refetch on every focus
 //   WARN   search-no-debounce     dynamic search key with no debounce
@@ -295,7 +295,7 @@ const metrics = {
 
 function push(file, text, idx, level, rule, message, suggestion) {
   const line = lineAt(text, idx);
-  const reason = allowReasonNear(text.split(/\r?\n/), line);
+  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
   const suppressed = suppressedBy(config, "kelir-swr", rule);
   rows.push({
     level: reason || suppressed ? "ALLOW" : level,
@@ -336,7 +336,7 @@ for (const file of files) {
       file,
       text,
       0,
-      "WARN",
+      "ERROR",
       "blocking-loading-overlay",
       "full-screen LoadingOverlay is the only loading UX on an SWR view",
       "use a per-view Skeleton + keepPreviousData instead of a blocking overlay",

@@ -3,7 +3,7 @@
 //   node src/views/kelir/kelir-integration/scripts/tooling/kelir-bury.mjs [--tsc] [--fix] [--ignore=<s>]... [--root=<dir>]
 //
 //   --tsc  also run `tsc --noUnusedLocals --noUnusedParameters`
-//   --fix  remove dead exports and delete dead files (dead logic stays report-only)
+//   --fix  remove dead exports, delete dead files, prune empty dirs (dead logic stays report-only)
 //
 // Detects:
 //   A. Dead files   - unreachable from a Next.js entry point.
@@ -25,9 +25,10 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { matchAllowReason, printReport } from "../kelir-report.mjs";
+import { loadConfig, allowByConfig } from "../kelir-config.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
   findProjectRoot,
@@ -279,7 +280,7 @@ if (FIX && (deadExports.length > 0 || deadFiles.length > 0)) {
   }
 }
 
-function push(item, rule, message, suggestion) {
+function push(item, rule, message, suggestion, level = "ERROR") {
   const a = item.file
     ? allowFor(item.file, item.line)
     : { found: false, reason: "" };
@@ -355,6 +356,7 @@ if (fixError)
   });
 
 const errors = rows.filter((r) => r.level === "ERROR").length;
+const warns = rows.filter((r) => r.level === "WARN").length;
 
 printReport({
   gate: "kelir-bury",

@@ -552,7 +552,7 @@ function allowReason(file, line) {
     }
     sourceCache.set(file, src);
   }
-  return allowReasonNear(src.split(/\r?\n/), line);
+  return allowReasonNear(src.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
 }
 
 // Preflight (issue #72): the guard assumes the kit lives at

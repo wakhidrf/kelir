@@ -149,7 +149,7 @@ const metrics = { files: files.length, tsx: 0, tags: 0, dns: 0 };
 
 function push(file, text, idx, level, rule, message, suggestion) {
   const line = lineAt(text, idx);
-  const reason = allowReasonNear(text.split(/\r?\n/), line);
+  const reason = allowReasonNear(text.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
   const suppressed = suppressedBy(config, "kelir-perf", rule);
   rows.push({
     level: reason || suppressed ? "ALLOW" : level,
