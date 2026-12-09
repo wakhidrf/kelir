@@ -53,7 +53,7 @@ export function configPath(root = ROOT) {
 export function loadConfig({ root = ROOT, enabled = true } = {}) {
   const path = enabled ? configPath(root) : null;
   if (!path)
-    return { path: null, warn: new Map(), skip: new Map(), invalid: [] };
+    return { path: null, warn: new Map(), skip: new Map(), invalid: [], allow: [] };
 
   let raw;
   try {
@@ -94,7 +94,26 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
   const warn = new Map();
   const skip = new Map();
   const invalid = [];
+  const allow = [];
   for (const [gate, body] of Object.entries(json)) {
+    if (gate === "allow") {
+      if (!Array.isArray(body)) {
+        invalid.push(`allow: expected an array of { file, line, reason }`);
+        continue;
+      }
+      for (const entry of body) {
+        if (typeof entry !== "object" || !entry.file || !entry.reason) {
+          invalid.push(`allow: entry missing file or reason`);
+          continue;
+        }
+        allow.push({
+          file: String(entry.file).replace(/\\/g, "/"),
+          line: entry.line ?? "*",
+          reason: String(entry.reason).trim(),
+        });
+      }
+      continue;
+    }
     if (body === null || typeof body !== "object" || Array.isArray(body)) {
       invalid.push(`${gate}: expected an object like { "warn": ["rule-id"] }`);
       continue;
@@ -116,7 +135,7 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
       target.set(gate, set);
     }
   }
-  return { path, warn, skip, invalid };
+  return { path, warn, skip, invalid, allow };
 }
 
 // True when `rule` of `gate` is suppressed for this project.
@@ -129,5 +148,16 @@ export function skipBy(config, gate) {
   return [...(config?.skip?.get(gate) ?? [])];
 }
 
-// "..." reason stored on suppressed rows (always visible in the report).
+// Check if a finding at file:line is suppressed by .kelirrc "allow" entries.
+export function allowByConfig(config, file, line) {
+  if (!config?.allow) return null;
+  const normFile = String(file ?? "").replace(/\\\\/g, "/");
+  for (const entry of config.allow) {
+    if (entry.file !== normFile) continue;
+    if (entry.line !== "*" && Number(entry.line) !== line) continue;
+    if (entry.reason) return entry.reason;
+  }
+  return null;
+}
+
 export const CONFIG_REASON = ".kelirrc";

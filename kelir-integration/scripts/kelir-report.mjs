@@ -7,6 +7,8 @@
 //   { level, location, rule, message, suggestion }
 // and calls printReport with its counts + scope metrics.
 
+
+import { loadConfig, allowByConfig } from "./kelir-config.mjs";
 const ESC = String.fromCharCode(27);
 const ANSI = new RegExp(`${ESC}\\[[0-9;]*m`, "g");
 export const RESET = "\x1b[0m";
@@ -72,18 +74,20 @@ export function parseAllowReason(line) {
 }
 
 // Reason on `line` or up to `radius` lines above it (1-based line numbers).
-export function allowReasonNear(lines, line, radius = 2) {
+export function allowReasonNear(lines, line, radius = 2, ctx = {}) {
+  // Inline kelir-allow (backward compat, takes precedence).
   for (let i = line; i >= Math.max(1, line - radius); i--) {
     const reason = parseAllowReason(lines[i - 1]);
     if (reason) return reason;
   }
+  // .kelirrc suppression (centralized config).
+  if (ctx.root && ctx.file) {
+    const config = loadConfig({ root: ctx.root });
+    const reason = allowByConfig(config, ctx.relPath ?? ctx.file, line);
+    if (reason) return reason;
+  }
   return null;
 }
-
-export function printTable(columns, rows, emptyText) {
-  renderTable(columns, rows, emptyText);
-}
-
 export function printReport({
   gate,
   version,

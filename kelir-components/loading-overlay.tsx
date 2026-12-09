@@ -15,6 +15,7 @@ import type { LoadingOverlayProps } from "../kelir-kit/kit-misc-overlay";
 // label > progress > "Loading"), set on the role=dialog paper - not the MUI
 // presentation root ignored by AT (Dialog precedent puts it on the root,
 // corrected here).
+/** @deprecated Use Skeleton for data-loading states instead of a blocking overlay. LoadingOverlay will be removed in a future major version. */
 export function LoadingOverlay({
   open,
   label,

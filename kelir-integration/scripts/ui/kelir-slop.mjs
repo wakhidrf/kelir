@@ -406,7 +406,7 @@ for (const f of files) {
   const rules = MATCHERS.filter((m) => !isKit || kitAllows(m));
   const lines = src.split(/\r?\n/);
   // Parsing lives in kelir-report.mjs so CRLF checkouts keep working (issue #118).
-  const allowedLine = (ln) => allowReasonNear(lines, ln) !== null;
+  const allowedLine = (ln) => allowReasonNear(lines, ln, 2, { root: ROOT, file: f, relPath: rel(ROOT, f) }) !== null;
   const hits = [];
 
   // Code rules (and "both") against the raw source.

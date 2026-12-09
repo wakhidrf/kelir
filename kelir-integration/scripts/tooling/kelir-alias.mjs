@@ -62,8 +62,8 @@ const offenders = [];
 
 // kelir-allow: <reason> on the flagged line or up to 2 lines above it.
 // Parsing lives in kelir-report.mjs so CRLF checkouts keep working (issue #118).
-function allowReason(source, line) {
-  return allowReasonNear(source.split(/\r?\n/), line);
+function allowReason(source, line, file) {
+  return allowReasonNear(source.split(/\r?\n/), line, 2, { root: ROOT, file, relPath: rel(ROOT, file) });
 }
 
 for (const file of files) {
@@ -75,7 +75,7 @@ for (const file of files) {
       file,
       line,
       spec: match[2],
-      reason: allowReason(source, line),
+      reason: allowReason(source, line, file),
     });
   }
 }
