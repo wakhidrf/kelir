@@ -8,9 +8,11 @@
 // No dependencies. Follows the uniform CLI convention.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { findProjectRoot } from "../shared/kelir-util.mjs";
 
 const ROOT =
-  process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? process.cwd();
+  process.argv.find((a) => a.startsWith("--root="))?.slice(7) ??
+  findProjectRoot();
 const SRC = join(ROOT, "src");
 
 // Old -> new path mappings from MIGRATION.md.
