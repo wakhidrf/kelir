@@ -14,6 +14,18 @@ export interface FieldProps {
   "aria-label"?: string;
 }
 
+// 29. Form — sealed form wrapper based on MUI (P1c STYLE.md §6).
+// `onSubmit` BEHAVIOR (semantic, receives form data object, not raw event);
+// `children` (Field, Input, Button type=submit, etc.); `disabled?` MEANING.
+// No ...rest/style/sx/className — visual from kit tokens only.
+export interface FormProps {
+  onSubmit: (data: Record<string, unknown>) => void;
+  children: React.ReactNode;
+  disabled?: boolean;
+  id?: string;
+  "aria-label"?: string;
+}
+
 // 30. Input — sealed text field based on MUI (P1c STYLE.md §6).
 // CONTENT (`value`/`defaultValue`/`placeholder`), BEHAVIOR (`onChange`
 // semantic, accepts a string, not an event; `type`; `disabled`), MEANING
