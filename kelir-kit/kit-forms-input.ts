@@ -28,19 +28,22 @@ export interface FormProps {
 
 // 30. Input — sealed text field based on MUI (P1c STYLE.md §6).
 // CONTENT (`value`/`defaultValue`/`placeholder`), BEHAVIOR (`onChange`
-// semantic, accepts a string, not an event; `type`; `disabled`), MEANING
-// (`size`).
+// semantic, accepts a string or FileList, not an event; `type`; `disabled`),
+// MEANING (`size`). `type="file"` exposes `hidden?`, `multiple?`, `accept?`.
 // No style/sx/className/raw colors/fonts — everything from kit tokens.
 export interface InputProps {
   value?: string;
   defaultValue?: string;
-  onChange?: (value: string) => void;
+  onChange?: (value: string | FileList) => void;
   placeholder?: string;
-  type?: "text" | "password" | "email" | "number" | "search" | "tel" | "url";
+  type?: "text" | "password" | "email" | "number" | "search" | "tel" | "url" | "file";
   disabled?: boolean;
   size?: KitSize;
   id?: string;
   "aria-label"?: string;
+  hidden?: boolean;
+  multiple?: boolean;
+  accept?: string;
 }
 
 // 31. InputGroup — sealed adornment group (Gel.3c-3 STYLE.md §6).
