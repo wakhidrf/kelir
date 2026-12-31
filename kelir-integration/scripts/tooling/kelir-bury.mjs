@@ -35,7 +35,7 @@ import {
 } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { allowByConfig, loadConfig } from "../kelir-config.mjs";
-import { printReport } from "../kelir-report.mjs";
+import { printReport, matchAllowReason } from "../kelir-report.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
   findProjectRoot,
