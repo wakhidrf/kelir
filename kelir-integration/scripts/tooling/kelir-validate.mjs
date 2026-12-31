@@ -29,35 +29,62 @@ function push(rule, line, msg) {
 const lines = text.split(/\r?\n/);
 
 // 1. Relative imports (skip if file is inside kelir kit — kit uses relative imports internally)
-const inKit = file.includes("kelir-components") || file.includes("kelir-kit") || file.includes("kelir-design");
+const inKit =
+  file.includes("kelir-components") ||
+  file.includes("kelir-kit") ||
+  file.includes("kelir-design");
 if (!inKit) {
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/(?:from|import)\s*\(?["'](\.{1,2}\/[^"']+)["']/);
-    if (m) push("relative-import", i + 1, `relative import '${m[1]}' — use @/ alias`);
+    if (m)
+      push(
+        "relative-import",
+        i + 1,
+        `relative import '${m[1]}' — use @/ alias`,
+      );
   }
 }
 
 // 2. Barrel imports
 for (let i = 0; i < lines.length; i++) {
   const m = lines[i].match(/from\s+["']@\/[^"']*\/index["']/);
-  if (m) push("barrel-import", i + 1, "barrel import (index) — import concrete file");
+  if (m)
+    push(
+      "barrel-import",
+      i + 1,
+      "barrel import (index) — import concrete file",
+    );
 }
 
 // 3. style={{ or className=
 for (let i = 0; i < lines.length; i++) {
-  if (/style=\{\{/.test(lines[i])) push("raw-style", i + 1, "style={{...}} — use sx with tokens");
-  if (/className=/.test(lines[i])) push("raw-classname", i + 1, "className — not allowed in sealed components");
+  if (/style=\{\{/.test(lines[i]))
+    push("raw-style", i + 1, "style={{...}} — use sx with tokens");
+  if (/className=/.test(lines[i]))
+    push(
+      "raw-classname",
+      i + 1,
+      "className — not allowed in sealed components",
+    );
 }
 
 // 4. ...rest passthrough
 for (let i = 0; i < lines.length; i++) {
-  if (/\.\.\.rest|\.\.\.props|\.\.\.otherProps/.test(lines[i])) push("rest-passthrough", i + 1, "...rest passthrough — not allowed");
+  if (/\.\.\.rest|\.\.\.props|\.\.\.otherProps/.test(lines[i]))
+    push("rest-passthrough", i + 1, "...rest passthrough — not allowed");
 }
 
 // 5. Raw px in sx (width: 12, height: 32, etc.)
 for (let i = 0; i < lines.length; i++) {
-  const m = lines[i].match(/(?:width|height|gap|padding|margin|borderRadius)\s*:\s*(\d+)/);
-  if (m) push("raw-px", i + 1, `raw px value '${m[1]}' — use semantic token (xs|sm|md|lg|xl)`);
+  const m = lines[i].match(
+    /(?:width|height|gap|padding|margin|borderRadius)\s*:\s*(\d+)/,
+  );
+  if (m)
+    push(
+      "raw-px",
+      i + 1,
+      `raw px value '${m[1]}' — use semantic token (xs|sm|md|lg|xl)`,
+    );
 }
 
 console.log(`kelir-validate: ${file}`);

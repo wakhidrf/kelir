@@ -6,19 +6,31 @@
 // Reports any old paths found with suggested new paths.
 //
 // No dependencies. Follows the uniform CLI convention.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readdirSync } from "node:fs";
 
-const ROOT = process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? process.cwd();
+const ROOT =
+  process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? process.cwd();
 const SRC = join(ROOT, "src");
 
 // Old -> new path mappings from MIGRATION.md.
 const MIGRATIONS = [
-  { old: "@/views/kelir/kelir-styles", new: "@/views/kelir/kelir-design/kelir-styles" },
-  { old: "@/views/kelir/kelir-types", new: "@/views/kelir/kelir-kit/kit-provider" },
-  { old: "@/views/kelir/kelir-components/button\"", new: "@/views/kelir/kelir-components/button/button" },
-  { old: "@/views/kelir/kelir-components/alert-dialog", new: "@/views/kelir/kelir-components/alert/alert-dialog" },
+  {
+    old: "@/views/kelir/kelir-styles",
+    new: "@/views/kelir/kelir-design/kelir-styles",
+  },
+  {
+    old: "@/views/kelir/kelir-types",
+    new: "@/views/kelir/kelir-kit/kit-provider",
+  },
+  {
+    old: '@/views/kelir/kelir-components/button"',
+    new: "@/views/kelir/kelir-components/button/button",
+  },
+  {
+    old: "@/views/kelir/kelir-components/alert-dialog",
+    new: "@/views/kelir/kelir-components/alert/alert-dialog",
+  },
 ];
 
 if (!existsSync(SRC)) {
@@ -34,7 +46,10 @@ function walk(dir) {
     if (entry.isDirectory()) {
       if (entry.name === "node_modules" || entry.name === ".next") continue;
       out.push(...walk(full));
-    } else if (EXT_RE.test(entry.name) && !full.includes("kelir-migration-check")) {
+    } else if (
+      EXT_RE.test(entry.name) &&
+      !full.includes("kelir-migration-check")
+    ) {
       out.push(full);
     }
   }
@@ -53,7 +68,9 @@ for (const file of files) {
   }
 }
 
-console.log(`kelir-migration-check: ${files.length} files scanned, ${findings.length} old import(s) found`);
+console.log(
+  `kelir-migration-check: ${files.length} files scanned, ${findings.length} old import(s) found`,
+);
 if (findings.length > 0) {
   for (const f of findings) {
     console.log(`  ${f.file.replace(ROOT + "\\", "")}: ${f.old} -> ${f.new}`);

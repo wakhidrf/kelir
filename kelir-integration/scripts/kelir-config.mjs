@@ -132,7 +132,9 @@ export function loadConfig({ root = ROOT, enabled = true } = {}) {
     // the legacy top-level "allow" array (issue #212).
     if (body.allow !== undefined) {
       if (!Array.isArray(body.allow)) {
-        invalid.push(`${gate}.allow: expected an array of { file, line, reason, rule? }`);
+        invalid.push(
+          `${gate}.allow: expected an array of { file, line, reason, rule? }`,
+        );
       } else {
         for (const entry of body.allow) {
           if (typeof entry !== "object" || !entry.file || !entry.reason) {

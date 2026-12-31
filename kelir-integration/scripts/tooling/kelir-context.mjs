@@ -7,12 +7,20 @@
 // Output: kelir-docs/ai-context.json (or --out path).
 //
 // No dependencies. Follows the uniform CLI convention.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { readdirSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
 
-const ROOT = process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? process.cwd();
-const OUT = process.argv.find((a) => a.startsWith("--out="))?.slice(6) ?? join(ROOT, "src", "views", "kelir", "kelir-docs", "ai-context.json");
+const ROOT =
+  process.argv.find((a) => a.startsWith("--root="))?.slice(7) ?? process.cwd();
+const OUT =
+  process.argv.find((a) => a.startsWith("--out="))?.slice(6) ??
+  join(ROOT, "src", "views", "kelir", "kelir-docs", "ai-context.json");
 const CONTRACT = join(ROOT, "kelir-dev", "test", "CONTRACT.md");
 
 if (!existsSync(CONTRACT)) {

@@ -28,7 +28,11 @@ export function AtmosphereStack({
   useParallax(parallaxRef, parallax);
 
   return (
-    <Box ref={parallaxRef} sx={{ position: "absolute", inset: 0 }} suppressHydrationWarning>
+    <Box
+      ref={parallaxRef}
+      sx={{ position: "absolute", inset: 0 }}
+      suppressHydrationWarning
+    >
       {config.layers
         .map((layer, index) => ({ id: `layer-${index}`, layer, index }))
         .map(({ id, layer, index }) => (

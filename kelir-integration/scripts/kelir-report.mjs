@@ -7,7 +7,8 @@
 //   { level, location, rule, message, suggestion }
 // and calls printReport with its counts + scope metrics.
 
-import { loadConfig, allowByConfig } from "./kelir-config.mjs";
+import { allowByConfig, loadConfig } from "./kelir-config.mjs";
+
 const ESC = String.fromCharCode(27);
 const ANSI = new RegExp(`${ESC}\\[[0-9;]*m`, "g");
 export const RESET = "\x1b[0m";

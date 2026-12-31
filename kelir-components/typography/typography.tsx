@@ -75,7 +75,11 @@ export function Typography({
               entry.seg.break ? (
                 <br key={entry.id} />
               ) : (
-                <Box component="span" key={entry.id} sx={segmentStyle(entry.seg)}>
+                <Box
+                  component="span"
+                  key={entry.id}
+                  sx={segmentStyle(entry.seg)}
+                >
                   {entry.seg.text}
                 </Box>
               ),

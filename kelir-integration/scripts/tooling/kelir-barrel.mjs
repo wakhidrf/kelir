@@ -243,35 +243,41 @@ if (APPLY && errors.length > 0) {
   try {
     for (const plan of plans) {
       if (plan.importers.some((i) => i.unsupported)) {
-        skipped.push({ barrel: plan.barrel, reason: "default/namespace importer" });
+        skipped.push({
+          barrel: plan.barrel,
+          reason: "default/namespace importer",
+        });
         continue;
       }
       // Rewrite each importer's clause(s) that point at this barrel.
       for (const imp of plan.importers) {
         const src = readFileSync(imp.file, "utf8");
-        const out = src.replace(IMPORT_FROM_RE, (full, typeKw, clause, spec) => {
-          const abs = resolveSpec(imp.file, spec);
-          if (abs !== plan.barrel) return full;
-          const names = clause
-            .slice(1, -1)
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
-          const groups = new Map(); // targetFile -> [names]
-          for (const name of names) {
-            const target = plan.symbolMap.get(name);
-            if (!target) return full; // unknown symbol: leave for manual fix
-            if (!groups.has(target)) groups.set(target, []);
-            groups.get(target).push(name);
-          }
-          const typePrefix = typeKw ? "type " : "";
-          return [...groups]
-            .map(
-              ([target, ns]) =>
-                `import ${typePrefix}{ ${ns.join(", ")} } from "@/${posix(relative(SRC, target))}";`,
-            )
-            .join("\n");
-        });
+        const out = src.replace(
+          IMPORT_FROM_RE,
+          (full, typeKw, clause, spec) => {
+            const abs = resolveSpec(imp.file, spec);
+            if (abs !== plan.barrel) return full;
+            const names = clause
+              .slice(1, -1)
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean);
+            const groups = new Map(); // targetFile -> [names]
+            for (const name of names) {
+              const target = plan.symbolMap.get(name);
+              if (!target) return full; // unknown symbol: leave for manual fix
+              if (!groups.has(target)) groups.set(target, []);
+              groups.get(target).push(name);
+            }
+            const typePrefix = typeKw ? "type " : "";
+            return [...groups]
+              .map(
+                ([target, ns]) =>
+                  `import ${typePrefix}{ ${ns.join(", ")} } from "@/${posix(relative(SRC, target))}";`,
+              )
+              .join("\n");
+          },
+        );
         if (out !== src) {
           writeFileSync(imp.file, out);
           fixed++;

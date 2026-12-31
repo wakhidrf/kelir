@@ -21,7 +21,9 @@ if (!name || !/^[A-Z][A-Za-z0-9]*$/.test(name)) {
   process.exit(2);
 }
 
-const outDir = process.argv.find((a) => a.startsWith("--out="))?.slice(6) ?? "src/views/kelir/kelir-components";
+const outDir =
+  process.argv.find((a) => a.startsWith("--out="))?.slice(6) ??
+  "src/views/kelir/kelir-components";
 const kebab = name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
 const folder = join(outDir, kebab);
 const file = join(folder, `${kebab}.tsx`);

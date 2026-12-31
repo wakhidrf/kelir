@@ -53,7 +53,8 @@ export function Select({
             <Box component="span">{placeholder ?? selectedLabel ?? ""}</Box>
           ) : (
             ((selectedLabel ?? v) as string)
-          )}
+          )
+        }
         onOpen={() => {
           if (anchorRef.current) {
             setMenuWidth(anchorRef.current.getBoundingClientRect().width);

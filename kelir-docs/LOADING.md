@@ -51,7 +51,13 @@ export function UserRowSkeleton() {
   );
 }
 
-export function UserList({ isLoading, rows }: { isLoading: boolean; rows: User[] }) {
+export function UserList({
+  isLoading,
+  rows,
+}: {
+  isLoading: boolean;
+  rows: User[];
+}) {
   if (isLoading) {
     return (
       <>

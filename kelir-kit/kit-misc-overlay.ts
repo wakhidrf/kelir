@@ -70,5 +70,3 @@ export interface SheetProps {
   id?: string;
   "aria-label"?: string;
 }
-
-
