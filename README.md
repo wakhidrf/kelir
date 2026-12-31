@@ -188,7 +188,8 @@ export function UserCard({ id }: { id: string }) {
     keepPreviousData: true,
     revalidateOnFocus: false,
   });
-  if (isLoading) return <Skeleton variant="rectangular" width="100%" height={120} />;
+  if (isLoading)
+    return <Skeleton variant="rectangular" width="100%" height={120} />;
   return <div>{data?.name}</div>;
 }
 ```

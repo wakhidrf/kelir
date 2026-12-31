@@ -25,10 +25,17 @@
 //
 // No dependencies. Exits 1 when a finding is present.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  rmdirSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
+import { allowByConfig, loadConfig } from "../kelir-config.mjs";
 import { printReport } from "../kelir-report.mjs";
-import { loadConfig, allowByConfig } from "../kelir-config.mjs";
 import { TOOLS_VERSION } from "../kelir-version.mjs";
 import {
   findProjectRoot,
@@ -343,7 +350,9 @@ if (RUN_TSC)
     const line = m ? parseInt(m[2], 10) : 1;
     const loc = file ? `${rel(ROOT, file)}:${line}` : "tsc";
     push(
-      file ? { file, line, location: loc } : { file: null, line: 1, location: loc },
+      file
+        ? { file, line, location: loc }
+        : { file: null, line: 1, location: loc },
       "unused-param",
       u.trim(),
       "remove or use it; if intentionally unused, add an entry to .kelirrc",

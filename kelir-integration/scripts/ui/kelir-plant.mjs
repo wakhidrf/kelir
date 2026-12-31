@@ -234,7 +234,6 @@ if (themeFiles.length === 0) {
   );
 }
 
-// kelir-allow: JSON.parse is a language construct, not copy
 const packageJson = existsSync(join(ROOT, "package.json"))
   ? JSON.parse(read(join(ROOT, "package.json")))
   : {};

@@ -46,9 +46,11 @@ export function Questionnaire({
   } = state;
 
   return (
-      <Box component="div" sx={questionnaireSurfaceStyle}>
+    <Box component="div" sx={questionnaireSurfaceStyle}>
       {total === 0 ? (
-        <Box component="div" sx={questionnaireEmptyStyle}>No questions to display.</Box>
+        <Box component="div" sx={questionnaireEmptyStyle}>
+          No questions to display.
+        </Box>
       ) : completed ? (
         <QuestionnaireComplete
           answeredCount={answeredCount}

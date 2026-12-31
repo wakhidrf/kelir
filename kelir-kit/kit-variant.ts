@@ -3,8 +3,4 @@
 // bespoke variant set. primary/secondary/destructive = solid roles; outline =
 // bordered low-emphasis; ghost = borderless low-emphasis. Closed, no free strings.
 export type KitVariant =
-  | "primary"
-  | "secondary"
-  | "destructive"
-  | "outline"
-  | "ghost";
+  "primary" | "secondary" | "destructive" | "outline" | "ghost";

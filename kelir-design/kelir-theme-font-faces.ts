@@ -23,11 +23,7 @@ export interface FontFace {
 
 /** Families a theme can pull in. */
 export type FontKey =
-  | "jetbrains-mono"
-  | "playfair-display"
-  | "poppins"
-  | "exo-2"
-  | "roboto";
+  "jetbrains-mono" | "playfair-display" | "poppins" | "exo-2" | "roboto";
 
 // Paths are relative to this file and static, which is what lets the bundler
 // emit them. Files are the latin subsets, licensed SIL OFL 1.1 (see

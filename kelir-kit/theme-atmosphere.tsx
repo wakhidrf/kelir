@@ -27,8 +27,12 @@ export function ThemeAtmosphere() {
         overflow: "hidden",
       }}
     >
-       {previous ? (
-         <Box ref={previousRef} sx={{ position: "absolute", inset: 0 }} suppressHydrationWarning>
+      {previous ? (
+        <Box
+          ref={previousRef}
+          sx={{ position: "absolute", inset: 0 }}
+          suppressHydrationWarning
+        >
           <AtmosphereStack
             config={previous}
             parallax={false}
@@ -37,7 +41,11 @@ export function ThemeAtmosphere() {
           />
         </Box>
       ) : null}
-      <Box ref={currentRef} sx={{ position: "absolute", inset: 0 }} suppressHydrationWarning>
+      <Box
+        ref={currentRef}
+        sx={{ position: "absolute", inset: 0 }}
+        suppressHydrationWarning
+      >
         <AtmosphereStack
           config={current}
           parallax={PARALLAX.has(theme)}
